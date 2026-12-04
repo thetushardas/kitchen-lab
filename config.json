@@ -16,7 +16,7 @@
     "anthropic": "claude-sonnet-5-5",
     "openai": "gpt-4.1"
   },
-  "openai_base_url": "https://api.openai.com/v1",
+  "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
   "rss_queries": [
     "kitchen appliances India buying guide",
     "small kitchen organisation ideas",
