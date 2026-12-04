@@ -1,0 +1,98 @@
+name: NichePilot autopilot
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # every day 03:17 UTC (~08:47 IST)
+  workflow_dispatch: {}          # "Run workflow" button
+  push:
+    branches: [main]             # first upload / config edits: rebuild + deploy only
+
+permissions:
+  contents: write                # commit new articles
+  pages: write                   # deploy site
+  id-token: write
+  models: read                   # free GitHub Models AI
+  issues: write                  # stall alerts
+
+concurrency:
+  group: nichepilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: First-time setup (unpacks the uploaded zip, once)
+        run: |
+          Z=$(ls ./*.zip 2>/dev/null | head -n1 || true)
+          if [ ! -d pipeline ] && [ -n "$Z" ]; then
+            mkdir /tmp/x && unzip -q "$Z" -d /tmp/x
+            SRC=$(dirname "$(find /tmp/x -maxdepth 3 -name config.json | head -n1)")
+            cp -a "$SRC"/. ./
+            git checkout -- .github 2>/dev/null || true
+            rm -f "$Z"
+            git config user.name "nichepilot-bot"
+            git config user.email "nichepilot-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "NichePilot: install project files"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python tests/test_offline.py
+
+      - name: Research, write, check, publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODELS_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NP_PROVIDER: ${{ vars.NP_PROVIDER }}
+          NP_MODEL: ${{ vars.NP_MODEL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python pipeline/run.py ${{ github.event_name == 'push' && '--build-only' || '' }}
+
+      - name: Save new content to the repository
+        run: |
+          git config user.name "nichepilot-bot"
+          git config user.email "nichepilot-bot@users.noreply.github.com"
+          git add -A content reports
+          if ! git diff --cached --quiet; then
+            git commit -m "NichePilot: automated run $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Alert me only if the system has stalled
+        if: ${{ always() && github.event_name != 'push' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STALLED=$(python3 -c "import json;print(json.load(open('reports/status.json'))['consecutive_empty_runs']>=3)" 2>/dev/null || echo True)
+          if [ "${{ job.status }}" != "success" ] || [ "$STALLED" = "True" ]; then
+            if [ -z "$(gh issue list --state open --label nichepilot-alert --json number -q '.[0].number')" ]; then
+              gh label create nichepilot-alert --color B60205 2>/dev/null || true
+              gh issue create --label nichepilot-alert --title "NichePilot needs attention" \
+                --body "The autopilot has failed or published nothing for several runs. Open the latest Actions run for details. Common causes: AI quota/token problem, or topics being rejected by the quality gate."
+            fi
+          fi
