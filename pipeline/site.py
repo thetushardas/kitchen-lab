@@ -1,0 +1,224 @@
+"""Static site generator: content/articles/*.json -> public/"""
+import html, shutil, urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+
+E = html.escape
+
+CSS = """:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2430;--muted:#667085;--line:#e6e2d8;--accent:#b4491f;--accent2:#fdf0e9}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1b1f26;--ink:#eceff4;--muted:#9aa4b2;--line:#2b313b;--accent:#f08a5d;--accent2:#2a211d}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.brand{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+.links a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+.hero{padding:54px 0 26px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:640px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding:18px 0 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-family:system-ui,sans-serif}
+.card h2,.card h3{font-family:Georgia,serif;font-size:20px;line-height:1.3;margin:6px 0 8px}
+.card h2 a,.card h3 a{color:var(--ink);text-decoration:none}.card p{color:var(--muted);font-size:15px;margin:0}
+.tag{display:inline-block;font:700 12px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font:14px system-ui}
+.article{max-width:740px;margin:0 auto;padding:36px 20px 60px}.article h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:8px 0 10px}
+.article h2{margin-top:2em;font-size:26px;line-height:1.3}.article h3{margin-top:1.6em;font-size:21px}
+.article table{border-collapse:collapse;width:100%;font:15px system-ui;display:block;overflow-x:auto}
+.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.article blockquote{border-left:4px solid var(--accent);margin:1.4em 0;padding:2px 18px;background:var(--accent2)}
+.box{background:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:32px 0;font-family:system-ui,sans-serif;font-size:15px}
+.box ul{margin:8px 0 8px 18px;padding:0}.calc label{display:block;font:600 14px system-ui;margin:14px 0 4px}.calc input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px system-ui}.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.calc .row{grid-template-columns:1fr}}.result{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--accent2);border:1px solid var(--line);font:16px/1.6 system-ui}.result b{font-size:22px}
+.small{font:13px/1.5 system-ui;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0;font:14px/1.6 system-ui;color:var(--muted)}
+footer a{color:var(--muted);margin-right:16px}"""
+
+
+def _slug(s):
+    return "".join(c if c.isalnum() else "-" for c in s.lower()).strip("-")
+
+
+class Site:
+    def __init__(self, conf, out):
+        self.c, self.out = conf, Path(out)
+        u = urllib.parse.urlparse(conf["site_url"])
+        self.origin = f"{u.scheme}://{u.netloc}"
+        self.base = u.path.rstrip("/")
+
+    def u(self, path=""):
+        return f"{self.base}/{path}"
+
+    def abs(self, path=""):
+        return f"{self.origin}{self.base}/{path}"
+
+    def write(self, path, text):
+        p = self.out / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def shell(self, title, body, desc, path, ld=""):
+        c, m = self.c, self.c["monetization"]
+        ads = ""
+        if m.get("adsense_client"):
+            ads = ('<script async src="https://pagead2.googleapis.com/pagead/js/adsbygoogle.js?client='
+                   + E(m["adsense_client"]) + '" crossorigin="anonymous"></script>')
+        ver = (f'<meta name="google-site-verification" content="{E(c["google_site_verification"])}">'
+               if c.get("google_site_verification") else "")
+        full_title = f"{title} | {c['site_name']}" if title != c["site_name"] else title
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(full_title)}</title><meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(self.abs(path))}"><link rel="stylesheet" href="{self.u('style.css')}">
+<link rel="alternate" type="application/rss+xml" title="{E(c['site_name'])}" href="{self.u('feed.xml')}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
+{ver}{ld}{ads}</head><body>
+<header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
+<nav class="links"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
+{body}
+<footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('privacy.html')}">Privacy</a>
+<a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
+<p>&copy; {datetime.now().year} {E(c['site_name'])}. Guides are general information, not professional advice.</p></div></footer>
+</body></html>"""
+
+    def card(self, a):
+        d = datetime.fromisoformat(a["date"]).strftime("%d %b %Y")
+        return (f'<article class="card"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
+                f'<h3><a href="{self.u("articles/" + a["slug"] + ".html")}">{E(a["title"])}</a></h3>'
+                f'<p>{E(a["meta"])}</p><p class="meta" style="margin-top:10px">{d}</p></article>')
+
+    def retailers(self):
+        """Active retailers as (name, builder(query)->url). A retailer is active only if it earns you money."""
+        m, out = self.c["monetization"], []
+        if m.get("amazon_tag"):
+            dom, tag = m.get("amazon_domain", "amazon.in"), m["amazon_tag"]
+            out.append(("Amazon", lambda q: f"https://www.{dom}/s?k={urllib.parse.quote_plus(q)}&tag={urllib.parse.quote(tag)}"))
+        for r in m.get("retailers", []):
+            if r.get("name") and r.get("search_url") and r.get("wrap"):
+                def mk(r=r):
+                    def f(q):
+                        dest = r["search_url"].replace("{q}", urllib.parse.quote_plus(q))
+                        return r["wrap"].replace("{url}", urllib.parse.quote(dest, safe="")).replace("{raw_url}", dest)
+                    return f
+                out.append((r["name"], mk()))
+        return out
+
+    def affiliate_box(self, a):
+        rets = self.retailers()
+        if not (rets and a.get("products")):
+            return ""
+        items = ""
+        for pr in a["products"][:5]:
+            links = " &middot; ".join(
+                f'<a href="{E(fn(pr["query"]))}" rel="sponsored nofollow noopener" target="_blank">{E(n)}</a>' for n, fn in rets)
+            items += f'<li>{E(pr["label"])}: {links}</li>'
+        return ('<div class="box"><strong>Compare current prices and reviews</strong>'
+                f'<ul>{items}</ul><span class="small">Affiliate links: we may earn a commission '
+                'from qualifying purchases, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. See our '
+                f'<a href="{self.u("disclosure.html")}">disclosure</a>.</span></div>')
+
+    def tools_box(self):
+        from pipeline import tools
+        items = "".join(f'<li><a href="{self.u("tools/" + t["slug"] + ".html")}">{E(t["title"])}</a></li>' for t in tools.TOOLS)
+        return f'<div class="box"><strong>Free calculators</strong><ul>{items}</ul></div>'
+
+    def build(self, articles):
+        c = self.c
+        if self.out.exists():
+            shutil.rmtree(self.out)
+        self.out.mkdir(parents=True)
+        arts = sorted(articles, key=lambda x: x["date"], reverse=True)
+        self.write("style.css", CSS)
+        self.write(".nojekyll", "")
+
+        # home
+        cats = sorted({a["category"] for a in arts})
+        chips = " ".join(f'<a class="tag" style="margin-right:14px" href="{self.u("category/" + _slug(k) + ".html")}">{E(k)}</a>' for k in cats)
+        grid = "".join(self.card(a) for a in arts) or '<p class="meta">First guides are on the way.</p>'
+        self.write("index.html", self.shell(c["site_name"],
+            f'<div class="wrap"><section class="hero"><h1>{E(c["tagline"])}</h1><p>Independent, practical explainers. No hype, no invented test results.</p>'
+            f'<p style="margin-top:14px">{chips}</p></section><div class="grid">{grid}</div></div>',
+            c["tagline"], ""))
+
+        # categories
+        for k in cats:
+            g = "".join(self.card(a) for a in arts if a["category"] == k)
+            self.write(f"category/{_slug(k)}.html", self.shell(k,
+                f'<div class="wrap"><section class="hero"><h1>{E(k)}</h1></section><div class="grid">{g}</div></div>',
+                f"{k} guides from {c['site_name']}", f"category/{_slug(k)}.html"))
+
+        # articles
+        for i, a in enumerate(arts):
+            related = [x for x in arts if x["slug"] != a["slug"]]
+            related.sort(key=lambda x: (x["category"] != a["category"], x["date"]), reverse=False)
+            rel = "".join(self.card(x) for x in related[:3])
+            d = datetime.fromisoformat(a["date"])
+            ld = ('<script type="application/ld+json">' + __import__("json").dumps({
+                "@context": "https://schema.org", "@type": "Article", "headline": a["title"],
+                "description": a["meta"], "datePublished": a["date"],
+                "mainEntityOfPage": self.abs(f"articles/{a['slug']}.html"),
+                "publisher": {"@type": "Organization", "name": c["site_name"]}}) + "</script>")
+            body = (f'<main class="article"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
+                    f'<h1>{E(a["title"])}</h1><p class="meta">Published {d.strftime("%d %B %Y")} &middot; {a["words"]} words &middot; '
+                    f'<a href="{self.u("about.html")}">How we write</a></p>{a["html"]}{self.affiliate_box(a)}{self.tools_box()}'
+                    f'<p class="small">This guide is general information compiled with AI assistance and automated editorial checks. '
+                    f'Verify specifications, safety guidance and prices with manufacturers before you buy or act.</p></main>'
+                    f'<div class="wrap"><h2 style="font-family:system-ui;font-size:20px">More guides</h2><div class="grid">{rel}</div></div>')
+            self.write(f"articles/{a['slug']}.html", self.shell(a["title"], body, a["meta"], f"articles/{a['slug']}.html", ld))
+
+        # calculators (original, interactive value)
+        from pipeline import tools
+        hub = "".join(f'<article class="card"><h3><a href="{self.u("tools/" + t["slug"] + ".html")}">{E(t["title"])}</a></h3><p>{E(t["desc"])}</p></article>' for t in tools.TOOLS)
+        self.write("tools/index.html", self.shell("Kitchen calculators",
+            f'<div class="wrap"><section class="hero"><h1>Free kitchen calculators</h1><p>Enter your own prices and usage. Nothing is stored or sent anywhere.</p></section><div class="grid">{hub}</div></div>',
+            "Free kitchen cost calculators", "tools/index.html"))
+        for t in tools.TOOLS:
+            self.write(f"tools/{t['slug']}.html", self.shell(t["title"], '<main class="article"><h1>' + E(t["title"]) + "</h1><p>" + E(t["desc"]) + "</p>" + t["html"] +
+                '<p class="small">Results are estimates from the numbers you enter. Example values are placeholders, so replace them with your own bills, prices and appliance ratings.</p></main>',
+                t["desc"], f"tools/{t['slug']}.html"))
+
+        # trust pages (required by ad / affiliate programmes)
+        mail = c.get("contact_email", "")
+        contact = (f'<p>Email: <a href="mailto:{E(mail)}">{E(mail)}</a></p>' if mail
+                   else "<p>Contact details will be published here shortly.</p>")
+        pages = {
+            "about": ("About", f"<h1>About {E(c['site_name'])}</h1><p>{E(c['tagline'])}</p>"
+                "<h2>How our guides are made</h2><p>Guides are drafted with the help of AI language models and pass an automated editorial "
+                "process before publication: structure and length checks, duplicate detection, and a separate fact-review pass that removes "
+                "invented statistics, prices and claims of product testing. We do not run lab tests, and we never claim to.</p>"
+                "<h2>What to expect</h2><p>General, practical decision-making guidance. Always confirm specifications, prices, "
+                "electrical and gas safety guidance with the manufacturer or a qualified professional.</p>"
+                "<h2>Corrections</h2><p>If you spot a mistake, please contact us and we will review and correct it.</p>"),
+            "privacy": ("Privacy Policy", "<h1>Privacy Policy</h1><p>This site does not ask for or store personal accounts. "
+                "Standard server logs may record technical data such as IP address and browser type for security and basic analytics.</p>"
+                "<h2>Advertising and affiliate partners</h2><p>Where enabled, third-party vendors, including Google, may use cookies to serve ads "
+                "based on prior visits to this or other websites. You can opt out of personalised advertising through Google Ads Settings. "
+                "Affiliate links may set tracking cookies when you click through to a retailer.</p>"
+                "<h2>External links</h2><p>We are not responsible for the privacy practices of external sites.</p>"),
+            "disclosure": ("Affiliate Disclosure", "<h1>Affiliate &amp; Advertising Disclosure</h1><p>Some links on this site are affiliate links. "
+                "If you click and buy, we may earn a commission at no additional cost to you. Affiliate links are marked "
+                "with &ldquo;sponsored&rdquo; and do not change our editorial guidance. As an Amazon Associate I earn from qualifying purchases. "
+                "Pages may also show advertising.</p>"),
+            "contact": ("Contact", f"<h1>Contact</h1>{contact}"),
+        }
+        for slug, (t, b) in pages.items():
+            self.write(f"{slug}.html", self.shell(t, f'<main class="article">{b}</main>', t, f"{slug}.html"))
+        self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
+
+        # crawl files
+        urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
+               [self.abs(f"category/{_slug(k)}.html") for k in cats] + \
+               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact")] + \
+               [self.abs("tools/")] + [self.abs(f"tools/{t['slug']}.html") for t in tools.TOOLS]
+        self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                   + "".join(f"<url><loc>{E(x)}</loc></url>" for x in urls) + "</urlset>")
+        self.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {self.abs('sitemap.xml')}\n")
+        items = "".join(
+            f"<item><title>{E(a['title'])}</title><link>{E(self.abs('articles/' + a['slug'] + '.html'))}</link>"
+            f"<guid>{E(self.abs('articles/' + a['slug'] + '.html'))}</guid><description>{E(a['meta'])}</description>"
+            f"<pubDate>{datetime.fromisoformat(a['date']).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate></item>" for a in arts[:30])
+        self.write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(c["site_name"])}</title>'
+                   f'<link>{E(self.abs())}</link><description>{E(c["tagline"])}</description>{items}</channel></rss>')
+        cid = c["monetization"].get("adsense_client", "")
+        if cid.startswith("ca-pub-"):
+            self.write("ads.txt", f"google.com, {cid.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+        return len(arts)

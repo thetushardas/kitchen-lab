@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""NichePilot orchestrator: plan -> write -> auto-check -> review -> publish -> build site."""
+import json, os, sys, re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from pipeline import llm, quality, research, site  # noqa: E402
+
+ART, REJ, STATE = ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/state.json"
+SYSTEM = ("You are a careful senior editor for a consumer-advice publication. You write plain, useful, "
+          "honest guidance. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
+          "or personal experience. You never claim to have tested or used a product. Reply with one JSON object only.")
+
+
+def load_config():
+    conf = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    url = os.environ.get("SITE_URL") or conf.get("site_url") or ""
+    if not url:
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        if repo:
+            owner, name = repo.split("/", 1)
+            url = f"https://{owner}.github.io" + ("" if name.lower() == f"{owner}.github.io".lower() else f"/{name}")
+        else:
+            url = "http://localhost:8000"
+    conf["site_url"] = url.rstrip("/")
+    return conf
+
+
+def load_articles():
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
+
+
+def load_state():
+    if STATE.exists():
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    return {"queue": [], "consecutive_empty_runs": 0}
+
+
+def save_state(s):
+    STATE.write_text(json.dumps(s, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def plan_topics(conf, existing, leads, n=6):
+    titles = "\n".join("- " + a["title"] for a in existing) or "(none yet)"
+    prompt = f"""Plan {n} new article topics for a site about: {conf['niche']}. Audience: {conf['audience']}.
+Already published (do NOT repeat or closely overlap):\n{titles}
+Inspiration, recent public headlines (ideas only, do not copy):\n{chr(10).join('- ' + l for l in leads) or '(none)'}
+Seed ideas you may draw on: {', '.join(conf.get('seed_topics', []))}
+Pick evergreen topics that answer a specific real question a reader would search, where careful general advice is genuinely useful
+and no first-hand testing is needed. Avoid news, medical/legal advice, and 'best X under <price>' lists.
+Return JSON: {{"topics":[{{"question":"the reader question","category":"one of 3-5 broad categories, 1-3 words, reuse names across topics"}}]}}"""
+    d = llm.json_call(conf, SYSTEM, prompt, max_tokens=1500, temperature=0.8)
+    return [t for t in d.get("topics", []) if t.get("question")][:n]
+
+
+def writer_prompt(conf, topic, existing):
+    others = "; ".join(a["title"] for a in existing[-25:]) or "none"
+    return f"""Write one original, genuinely useful article for {conf['site_name']} ({conf['niche']}). Audience: {conf['audience']}. Language: {conf['language']}.
+Reader question: {topic['question']}
+Category: {topic['category']}
+Existing articles (do not duplicate): {others}
+
+Requirements:
+- {conf['minimum_words']}-{conf['maximum_words']} words. Start with a 2-3 sentence direct answer, then 4-6 <h2> sections with practical, specific, actionable guidance.
+- Include a decision framework or checklist (<ul>/<ol>), common mistakes, and a final <h2> 'What to verify before you decide' covering the limits of this guide.
+- Neutral advisory voice ("you"). No first-person experience, no claims of testing.
+- Do NOT include specific prices, currency amounts, percentages, statistics, named studies, brand rankings or model specifications.
+- You may name product CATEGORIES (e.g. "750W mixer grinder") but not invent brand/model facts.
+- No filler, no clichés, no keyword stuffing. HTML tags allowed: h2,h3,p,ul,ol,li,strong,em,table,tr,th,td,blockquote. No h1.
+Return JSON: {{"title":"clear, 40-80 chars","slug":"kebab-case","meta_description":"110-155 chars",
+"content_html":"...","products":[{{"label":"short link text e.g. 'Compare mixer grinders'","query":"generic shopping search e.g. mixer grinder 750W"}}]}}
+products: 0-4 generic product-category searches relevant to the article (no brands)."""
+
+
+def normalize(d, topic):
+    for k in ("title", "content_html"):
+        if not isinstance(d.get(k), str) or not d[k].strip():
+            raise ValueError(f"model JSON missing '{k}'")
+    title = d["title"].strip()
+    prods = [{"label": str(p.get("label", ""))[:60], "query": str(p.get("query", ""))[:80]}
+             for p in (d.get("products") or []) if isinstance(p, dict) and p.get("query") and p.get("label")][:4]
+    h = quality.sanitize(d["content_html"])
+    return {"title": title, "slug": quality.slugify(d.get("slug") or title), "meta": (d.get("meta_description") or title)[:158].strip(),
+            "category": topic["category"].strip().title()[:30] or "Guides", "html": h,
+            "products": prods, "words": quality.word_count(h)}
+
+
+def review(conf, a):
+    prompt = f"""You are a strict fact-checking editor. Review this article for a consumer-advice site.
+FAIL it if it: states invented or unverifiable specifics (prices, specs, stats, studies, brand claims); gives risky safety, medical or legal advice
+without proper caveats; claims first-hand testing; is generic padding with no actionable substance; or contains factual errors for an Indian household audience.
+PASS only if a careful reader could rely on it as general guidance.
+TITLE: {a['title']}\nARTICLE HTML:\n{a['html']}
+Return JSON: {{"verdict":"pass" or "fail","issues":["specific, fixable problem", ...]}}"""
+    d = llm.json_call(conf, "You are a meticulous fact-checking editor. Reply with one JSON object only.", prompt, max_tokens=900, temperature=0.1)
+    v = str(d.get("verdict", "fail")).lower()
+    return v, [str(i) for i in d.get("issues", [])][:8]
+
+
+def revise(conf, a, problems, topic):
+    prompt = f"""Revise the article below to fix EVERY problem listed, keeping what is good. Keep the same rules as before
+(no prices, percentages, statistics, studies, first-person experience, brand/spec claims; {conf['minimum_words']}-{conf['maximum_words']} words; no h1).
+PROBLEMS:\n- """ + "\n- ".join(problems) + f"""
+CURRENT TITLE: {a['title']}\nCURRENT HTML:\n{a['html']}
+Return the full corrected article as JSON with keys title, slug, meta_description, content_html, products (same format as before)."""
+    return llm.json_call(conf, SYSTEM, prompt, max_tokens=4500, temperature=0.4)
+
+
+def produce(conf, topic, existing):
+    """Returns (article|None, problems, llm_calls)."""
+    calls, problems = 0, []
+    raw = llm.json_call(conf, SYSTEM, writer_prompt(conf, topic, existing), max_tokens=4500)
+    calls += 1
+    for rnd in range(conf["max_revision_rounds"] + 1):
+        try:
+            a = normalize(raw, topic)
+        except ValueError as e:
+            return None, [str(e)], calls
+        problems = quality.check(a, conf, existing)
+        if not problems:
+            verdict, issues = review(conf, a)
+            calls += 1
+            if verdict == "pass":
+                return a, [], calls
+            problems = ["Reviewer: " + i for i in issues] or ["Reviewer rejected the article."]
+        if rnd == conf["max_revision_rounds"]:
+            break
+        raw = revise(conf, a, problems, topic)
+        calls += 1
+    return None, problems, calls
+
+
+def main():
+    build_only = "--build-only" in sys.argv
+    conf = load_config()
+    existing, state = load_articles(), load_state()
+    log, published, rejected = [], 0, 0
+
+    if not build_only:
+        target = int(conf["articles_per_run"])
+        try:
+            if len(state["queue"]) < target:
+                state["queue"] += plan_topics(conf, existing, research.leads(conf))
+                log.append(f"Planned topics; queue size now {len(state['queue'])}.")
+        except Exception as e:
+            log.append(f"Topic planning failed: {e}")
+        for _ in range(target):
+            if not state["queue"]:
+                log.append("No topics available.")
+                break
+            topic = state["queue"].pop(0)
+            try:
+                a, problems, calls = produce(conf, topic, existing)
+            except Exception as e:
+                a, problems, calls = None, [f"Pipeline error: {e}"], 0
+            now = datetime.now(timezone.utc)
+            if a and conf["auto_publish"]:
+                a["date"] = now.replace(microsecond=0).isoformat()
+                (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
+                existing.append(a)
+                published += 1
+                log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
+            else:
+                rejected += 1
+                (REJ / f"{now:%Y%m%d-%H%M%S}-{quality.slugify(topic['question'])[:40]}.json").write_text(
+                    json.dumps({"topic": topic, "problems": problems}, indent=2, ensure_ascii=False), encoding="utf-8")
+                log.append(f"REJECTED: {topic['question']} :: {'; '.join(problems)[:300]}")
+        # keep rejected folder small
+        for old in sorted(REJ.glob("*.json"))[:-30]:
+            old.unlink()
+        state["consecutive_empty_runs"] = 0 if published else state.get("consecutive_empty_runs", 0) + 1
+        save_state(state)
+
+    n = site.Site(conf, ROOT / "public").build(existing)
+    status = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "published_this_run": published,
+              "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
+              "site_url": conf["site_url"], "build_only": build_only}
+    (ROOT / "reports/status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
+    summary = f"# NichePilot run {status['time']}\n\n" + "\n".join("- " + l for l in log) + f"\n\nTotal live articles: {n}\n"
+    (ROOT / "reports/latest.md").write_text(summary, encoding="utf-8")
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

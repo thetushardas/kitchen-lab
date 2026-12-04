@@ -1,0 +1,47 @@
+{
+  "site_name": "Practical Kitchen Lab",
+  "tagline": "Practical guides for planning, equipping and running an everyday Indian kitchen.",
+  "niche": "practical kitchen planning, appliance buying decisions, kitchen organisation and everyday home cooking",
+  "audience": "households in India",
+  "language": "English",
+  "contact_email": "",
+  "auto_publish": true,
+  "articles_per_run": 1,
+  "minimum_words": 900,
+  "maximum_words": 1900,
+  "max_revision_rounds": 2,
+  "provider": "github_models",
+  "models": {
+    "github_models": "openai/gpt-4.1",
+    "anthropic": "claude-sonnet-5-5",
+    "openai": "gpt-4.1"
+  },
+  "openai_base_url": "https://api.openai.com/v1",
+  "rss_queries": [
+    "kitchen appliances India buying guide",
+    "small kitchen organisation ideas",
+    "home cooking kitchen safety India",
+    "modular kitchen India"
+  ],
+  "seed_topics": [
+    "how to choose a mixer grinder",
+    "pressure cooker vs induction cooktop running costs",
+    "planning a small Indian kitchen layout",
+    "how to keep a kitchen cockroach free",
+    "how to descale and maintain a water purifier",
+    "what to check before buying a chimney"
+  ],
+  "google_site_verification": "",
+  "monetization": {
+    "amazon_tag": "",
+    "amazon_domain": "amazon.in",
+    "adsense_client": "",
+    "retailers": [
+      {
+        "name": "Flipkart",
+        "search_url": "https://www.flipkart.com/search?q={q}",
+        "wrap": ""
+      }
+    ]
+  }
+}
