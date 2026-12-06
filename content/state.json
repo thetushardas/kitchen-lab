@@ -1,4 +1,25 @@
 {
-  "queue": [],
-  "consecutive_empty_runs": 3
+  "queue": [
+    {
+      "question": "What key specifications should you check before buying a kitchen chimney for Indian cooking?",
+      "category": "Appliance Buying"
+    },
+    {
+      "question": "How do you plan an efficient layout for a small Indian modular kitchen?",
+      "category": "Kitchen Planning"
+    },
+    {
+      "question": "How do the daily running costs of an induction cooktop compare to an LPG gas stove?",
+      "category": "Kitchen Planning"
+    },
+    {
+      "question": "How do you clean and maintain an RO water purifier at home between service visits?",
+      "category": "Kitchen Maintenance"
+    },
+    {
+      "question": "How do you keep kitchen cabinets clean and free from cockroaches?",
+      "category": "Kitchen Maintenance"
+    }
+  ],
+  "consecutive_empty_runs": 4
 }
