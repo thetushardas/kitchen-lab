@@ -1,13 +1,6 @@
-# NichePilot run 2026-12-06T03:59:08+00:00
+# NichePilot run 2026-12-06T04:16:35+00:00
 
-- Topic planning failed: HTTP 404: [{
-  "error": {
-    "code": 404,
-    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
-    "status": "NOT_FOUND"
-  }
-}
-]
+- Topic planning failed: Model did not return valid JSON: Expecting ',' delimiter: line 18 column 6 (char 620)
 - No topics available.
 
 Total live articles: 0
