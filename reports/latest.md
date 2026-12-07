@@ -1,6 +1,5 @@
-# NichePilot run 2026-12-06T12:03:09+00:00
+# NichePilot run 2026-12-07T13:37:59+00:00
 
-- Planned topics; queue size now 6.
-- REJECTED: How do you choose the right motor wattage and jar types when buying a mixer grinder? :: Pipeline error: Model did not return valid JSON: no JSON object in model output
+- PUBLISHED: Key Kitchen Chimney Specifications for Indian Cooking (1581 words, 2 model calls)
 
-Total live articles: 0
+Total live articles: 1

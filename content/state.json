@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "What key specifications should you check before buying a kitchen chimney for Indian cooking?",
-      "category": "Appliance Buying"
-    },
-    {
       "question": "How do you plan an efficient layout for a small Indian modular kitchen?",
       "category": "Kitchen Planning"
     },
@@ -21,5 +17,5 @@
       "category": "Kitchen Maintenance"
     }
   ],
-  "consecutive_empty_runs": 4
+  "consecutive_empty_runs": 0
 }
