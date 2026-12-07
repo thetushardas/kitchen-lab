@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How do you plan an efficient layout for a small Indian modular kitchen?",
-      "category": "Kitchen Planning"
-    },
-    {
       "question": "How do the daily running costs of an induction cooktop compare to an LPG gas stove?",
       "category": "Kitchen Planning"
     },
