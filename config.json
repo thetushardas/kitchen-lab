@@ -1,11 +1,11 @@
 {
   "site_name": "Practical Kitchen Lab",
   "tagline": "Practical guides for planning, equipping and running an everyday Indian kitchen.",
-  "niche": "practical kitchen planning, appliance buying decisions, kitchen organisation and everyday home cooking",
+  "niche": "practical kitchen planning, air fryer buying and ownership decisions, appliance comparisons, kitchen organisation and everyday home cooking for Indian households",
   "audience": "households in India",
   "language": "English",
   "contact_email": "",
-  "auto_publish": true,
+  "auto_publish": false,
   "articles_per_run": 1,
   "minimum_words": 900,
   "maximum_words": 1900,
@@ -18,18 +18,22 @@
   },
   "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
   "rss_queries": [
-    "kitchen appliances India buying guide",
-    "small kitchen organisation ideas",
-    "home cooking kitchen safety India",
-    "modular kitchen India"
+    "air fryer India buying guide capacity electricity use safety",
+    "air fryer cooking cleaning maintenance Indian food",
+    "kitchen appliances India safety BIS certification",
+    "small Indian kitchen organisation and appliance planning"
   ],
   "seed_topics": [
-    "how to choose a mixer grinder",
-    "pressure cooker vs induction cooktop running costs",
-    "planning a small Indian kitchen layout",
-    "how to keep a kitchen cockroach free",
-    "how to descale and maintain a water purifier",
-    "what to check before buying a chimney"
+    "how to choose an air fryer capacity for an Indian household",
+    "how much electricity does an air fryer use in India",
+    "air fryer basket capacity vs food capacity explained",
+    "air fryer vs OTG for everyday Indian cooking",
+    "how to clean an air fryer basket and remove grease smell",
+    "BIS safety certification checks for air fryers and kitchen appliances in India",
+    "air fryer cooking guide for common Indian foods",
+    "air fryer basket vs dual basket models: what to compare",
+    "how to choose a contact grill for an Indian kitchen",
+    "500W vs 750W mixer grinder: what changes in everyday use"
   ],
   "google_site_verification": "",
   "monetization": {
