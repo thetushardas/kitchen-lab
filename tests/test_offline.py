@@ -37,7 +37,7 @@ assert 'href="/shop/style.css"' in page and "https://demo.github.io/shop/article
 home = (pub / "index.html").read_text()
 assert 'id="guide-search"' in home and 'data-search="' in home
 assert "editorial-policy.html" in (pub / "sitemap.xml").read_text()
-assert "public feedback and issue page" in (pub / "contact.html").read_text()
+assert "Send feedback" in (pub / "contact.html").read_text()
 assert "AI assistance" in (pub / "about.html").read_text()
 assert "Make room for a more thoughtful kitchen" in (pub / "about.html").read_text()
 assert "Less noise. More meaning." in (pub / "philosophy.html").read_text()
