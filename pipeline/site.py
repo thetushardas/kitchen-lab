@@ -497,8 +497,17 @@ class Site:
         hub_sitemap = []
         for slug, (heading, intro, cards) in hub_pages.items():
             card_html = "".join(f'<article class="feature"><span class="num">0{i+1:02d}</span><h3>{E(title)}</h3><p>{E(desc)}</p><a href="{self.u("tools/" + ("air-fryer-electricity-cost" if "Electricity" in link else "air-fryer-capacity-planner" if "capacity" in link.lower() else "true-cost-of-ownership") + ".html") if "calculator" in link.lower() or "planner" in link.lower() else self.u("tools/") }">{E(link)} →</a></article>' for i, (title, desc, link) in enumerate(cards))
-            page_body = (f'<main id="main" class="wrap"><section class="hero"><div class="hub-intro"><span class="eyebrow">Practical Kitchen Lab / Topic room</span><h1>{E(heading)}</h1><p>{E(intro)}</p></div></section><div class="feature-grid">{card_html}</div>'
-                         '<section class="note-band"><div><h2>Need a quick estimate?</h2><p>Try the calculators with your own figures. Results are estimates, not product test results.</p></div><a class="pill-link" href="' + self.u("tools/") + '">Open kitchen tools</a></section></main>')
+            hub_images = {
+                "kitchen-planning": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
+                "appliance-guides": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
+                "care-guides": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
+                "buying-guides": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
+                "air-fryer-guide": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
+                "tools-guide": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
+                "kitchen-glossary": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88"
+            }
+            page_body = (f'<main id="main" class="wrap topic-room"><section class="topic-hero"><div class="topic-copy"><span class="visual-kicker">PRACTICAL KITCHEN LAB / TOPIC ROOM</span><p class="topic-number">COLLECTION — {list(hub_pages).index(slug)+1:02d}</p><h1>{E(heading)}</h1><p class="lead">{E(intro)}</p><a class="visual-btn" href="#explore">Explore this room ↓</a></div><div class="topic-photo"><img src="{hub_images[slug]}" alt="Natural materials and a thoughtfully arranged kitchen space"><span>Ideas for everyday living</span></div></section><section class="topic-intro"><span class="visual-kicker">A BETTER PLACE TO BEGIN</span><p>Start with the question you are trying to solve. Work through the details at your own pace, then use the practical tools to make the numbers clearer.</p></section><section class="topic-explore" id="explore"><div class="topic-heading"><span class="visual-kicker">IN THIS ROOM</span><h2>Explore the essentials.</h2></div><div class="topic-feature-grid">{card_html}</div></section>'
+                         '<section class="topic-tools"><div><span class="visual-kicker">THE PRACTICAL SIDE</span><h2>Bring your own numbers.</h2><p>Use simple browser-based calculators to estimate costs and compare your own assumptions. Results are estimates, not product test results.</p></div><a class="visual-btn" href="' + self.u("tools/") + '">Explore kitchen tools ↗</a></section></main>')
             self.write(slug + ".html", self.shell(heading, page_body, intro, slug + ".html"))
             hub_sitemap.append(self.abs(slug + ".html"))
 
