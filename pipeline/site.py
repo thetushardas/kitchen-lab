@@ -384,9 +384,7 @@ class Site:
 
         # Distinct editorial showcase pages: each uses an original layout within the same visual family.
         def visual_page(title, inner, path):
-            nav = (f'<nav class="visual-nav"><a class="visual-brand" href="{self.u()}">Practical Kitchen Lab</a>'
-                   f'<div><a href="{self.u("kitchen-planning.html")}">Spaces</a> &nbsp; <a href="{self.u("appliance-guides.html")}">Appliances</a> &nbsp; '
-                   f'<a href="{self.u("palette.html")}">Palette</a> &nbsp; <a href="{self.u("journal.html")}">Journal</a></div></nav>')
+            nav = ""
             footer = f'<footer class="visual-footer">Practical Kitchen Lab &nbsp; / &nbsp; Thoughtful choices for everyday kitchens &nbsp; / &nbsp; <a href="{self.u("contact.html")}">Contact</a></footer>'
             body = f'<main id="main" class="visual-page"><div class="wrap">{nav}{inner}{footer}</div></main>'
             self.write(path, self.shell(title, body, title + " — Practical Kitchen Lab", path))
