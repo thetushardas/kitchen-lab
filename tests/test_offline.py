@@ -27,13 +27,18 @@ r = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, captu
 print(r.stdout, r.stderr)
 assert "PUBLISHED" in r.stdout, "expected a publish after the revise loop"
 pub = ROOT / "public"
-for f in ["index.html", "sitemap.xml", "robots.txt", "feed.xml", "about.html", "privacy.html", "disclosure.html", "style.css", "404.html"]:
+for f in ["index.html", "sitemap.xml", "robots.txt", "feed.xml", "about.html", "privacy.html", "disclosure.html", "editorial-policy.html", "contact.html", "style.css", "404.html"]:
     assert (pub / f).exists(), f
 arts = list((pub / "articles").glob("*.html"))
 assert len(arts) == 1
 page = arts[0].read_text()
 assert "\u20b92,500" not in page and "40%" not in page and "sponsored" not in page
 assert 'href="/shop/style.css"' in page and "https://demo.github.io/shop/articles/" in page
+home = (pub / "index.html").read_text()
+assert 'id="guide-search"' in home and 'data-search="' in home
+assert "editorial-policy.html" in (pub / "sitemap.xml").read_text()
+assert "public feedback and issue page" in (pub / "contact.html").read_text()
+assert "AI assistance" in (pub / "about.html").read_text()
 
 # second run: same slug must be rejected as duplicate -> no second publish of the identical article
 r2 = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, capture_output=True, text=True)
@@ -47,6 +52,7 @@ cfg = json.loads((ROOT / "config.json").read_text()); cfg["monetization"]["amazo
 try:
     subprocess.run([sys.executable, "pipeline/run.py", "--build-only"], cwd=ROOT, env=env, check=True, capture_output=True)
     assert "tag=demo-21" in list((pub / "articles").glob("*.html"))[0].read_text()
+assert "As an Amazon Associate I earn from qualifying purchases" in list((pub / "articles").glob("*.html"))[0].read_text()
 finally:
     cfg["monetization"]["amazon_tag"] = ""; (ROOT / "config.json").write_text(json.dumps(cfg, indent=2))
 
