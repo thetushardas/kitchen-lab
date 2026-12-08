@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How do the daily running costs of an induction cooktop compare to an LPG gas stove?",
-      "category": "Kitchen Planning"
-    },
-    {
       "question": "How do you clean and maintain an RO water purifier at home between service visits?",
       "category": "Kitchen Maintenance"
     },
@@ -13,5 +9,5 @@
       "category": "Kitchen Maintenance"
     }
   ],
-  "consecutive_empty_runs": 0
+  "consecutive_empty_runs": 1
 }

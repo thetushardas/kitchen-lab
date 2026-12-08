@@ -1,5 +1,5 @@
-# NichePilot run 2026-12-07T16:22:04+00:00
+# NichePilot run 2026-12-08T14:33:07+00:00
 
-- PUBLISHED: Designing a Small Indian Modular Kitchen: Layouts and Storage Guide (1325 words, 2 model calls)
+- REJECTED: How do the daily running costs of an induction cooktop compare to an LPG gas stove? :: Pipeline error: Model did not return valid JSON: no JSON object in model output
 
 Total live articles: 2

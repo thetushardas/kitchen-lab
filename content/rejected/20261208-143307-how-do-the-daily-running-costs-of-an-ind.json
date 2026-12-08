@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "question": "How do the daily running costs of an induction cooktop compare to an LPG gas stove?",
+    "category": "Kitchen Planning"
+  },
+  "problems": [
+    "Pipeline error: Model did not return valid JSON: no JSON object in model output"
+  ]
+}
