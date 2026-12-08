@@ -205,7 +205,7 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Home</a><a href="{self.u('kitchen-planning.html')}">Spaces</a><a href="{self.u('appliance-guides.html')}">Appliances</a><a href="{self.u('palette.html')}">Palette</a><a href="{self.u('journal.html')}">Journal</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
+<nav class="links" aria-label="Main navigation"><a href="{self.u('kitchen-planning.html')}">The space</a><a href="{self.u('appliance-guides.html')}">Appliances</a><a href="{self.u('journal.html')}">Journal</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a><a class="nav-contact" href="{self.u('contact.html')}">Get in touch ↗</a></nav></div></header>
 {body}
 <footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
@@ -395,7 +395,7 @@ class Site:
             '<section class="visual-hero"><div><span class="visual-kicker">A practical point of view · India</span><h1>Make room for a more thoughtful kitchen.</h1>'
             '<p>Practical Kitchen Lab is an independent guide to the spaces, tools and small decisions that shape everyday cooking. We bring together clear explanations, transparent estimates and design-led inspiration. Our guides may use AI assistance, with editorial review and clear limits on what we have and have not tested.</p>'
             '<div class="visual-actions"><a class="visual-btn" href="' + self.u("kitchen-planning.html") + '">Explore the spaces</a><a class="visual-btn alt" href="' + self.u("editorial-policy.html") + '">Our principles</a></div></div>'
-            '<div class="visual-art"><span class="sun"></span><span class="leaf one"></span><span class="leaf two"></span><span class="visual-caption">A slower, simpler way to choose.</span></div></section>'
+            '<div class="visual-art"><img src="https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&amp;fit=crop&amp;w=1400&amp;q=86" alt="Natural light falling across a warm, pale kitchen"><span class="visual-caption">A slower, simpler way to choose.</span></div></section>'
             '<section class="visual-section"><span class="visual-kicker">What guides us</span><h2>Clarity over clutter.</h2><div class="visual-grid"><article class="visual-card"><span class="index">01</span><h3>Useful, first</h3><p>Advice should help you decide what matters before you spend.</p></article><article class="visual-card"><span class="index">02</span><h3>Honest by design</h3><p>We separate verified specifications, estimates and editorial guidance.</p></article><article class="visual-card"><span class="index">03</span><h3>Made for real homes</h3><p>We consider Indian cooking routines, available space and ownership costs.</p></article></div></section>'
             '<section class="quote-panel"><blockquote>“A beautiful kitchen is not only what you see. It is how easily everyday life moves through it.”</blockquote></section>', "about.html")
 
