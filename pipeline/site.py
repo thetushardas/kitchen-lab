@@ -79,6 +79,30 @@ footer{margin-top:44px;padding:38px 0 30px;border-top:1px solid var(--line);back
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent-deep)}
 footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.eyebrow{display:inline-block;margin-bottom:12px;color:var(--accent-deep);font:750 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hero-split{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:26px}
+.hero-art{min-height:260px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--sage),var(--sand))}
+.hero-art svg{width:min(100%,420px);height:auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:42px 0 14px}
+.section-head h2{margin:0;font:500 clamp(25px,3vw,34px)/1.15 var(--serif);letter-spacing:-.03em}
+.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 48px}
+.feature{min-height:190px;padding:22px;border:1px solid var(--line);border-radius:21px;background:var(--paper);box-shadow:0 5px 20px rgba(43,66,54,.035)}
+.feature .num{display:block;margin-bottom:28px;color:var(--accent);font:500 28px var(--serif)}
+.feature h3{margin:0 0 8px;font:500 21px/1.2 var(--serif)}
+.feature p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.6}
+.feature a{font-size:13px;font-weight:700;text-decoration:none}
+.note-band{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:34px 0 50px;padding:26px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(110deg,var(--accent-soft),var(--surface))}
+.note-band h2{margin:0 0 5px;font:500 24px var(--serif)}
+.note-band p{margin:0;color:var(--muted);font-size:13px}
+.pill-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--accent-deep);color:#fff;text-decoration:none;font:700 13px var(--sans);white-space:nowrap}
+.pill-link:hover{color:#fff;filter:brightness(1.08)}
+.hub-intro{max-width:700px;margin:0 auto 24px;text-align:center}
+.hub-intro h1{margin:0 0 12px;font:500 clamp(34px,5vw,52px)/1.08 var(--serif);letter-spacing:-.04em}
+.hub-intro p{margin:0;color:var(--muted)}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 42px}
+.check{padding:17px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);font-size:14px}
+.check strong{display:block;margin-bottom:4px;color:var(--accent-deep)}
 [hidden]{display:none!important}
 @media(max-width:680px){
  .wrap{padding-left:17px;padding-right:17px}
@@ -141,7 +165,7 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a></nav></div></header>
+<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Home</a><a href="{self.u('kitchen-planning.html')}">Kitchen planning</a><a href="{self.u('appliance-guides.html')}">Appliances</a><a href="{self.u('care-guides.html')}">Care &amp; use</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
 {body}
 <footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
@@ -202,12 +226,20 @@ class Site:
         # home
         cats = sorted({a["category"] for a in arts})
         chips = " ".join(f'<a class="tag" style="margin-right:14px" href="{self.u("category/" + _slug(k) + ".html")}">{E(k)}</a>' for k in cats)
-        grid = "".join(self.card(a) for a in arts) or '<p class="meta">First guides are on the way.</p>'
+        grid = "".join(self.card(a) for a in arts) or '<p class="meta">New practical guides are being prepared. Explore the topic rooms below.</p>'
         search_script = """<script>(function(){var q=document.getElementById("guide-search"),cards=Array.from(document.querySelectorAll("#guide-grid .card")),s=document.getElementById("search-status");if(!q)return;q.addEventListener("input",function(){var term=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var match=!term||(card.getAttribute("data-search")||card.textContent.toLowerCase()).indexOf(term)!==-1;card.hidden=!match;if(match)shown++;});s.textContent=term?(shown+" guide"+(shown===1?"":"s")+" found"):"";});})();</script>"""
-        self.write("index.html", self.shell(c["site_name"],
-            f'<main id="main" class="wrap"><section class="hero"><h1>{E(c["tagline"])}</h1><p>Independent, practical explainers. No hype, no invented test results.</p>'
-            f'<div class="search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search appliances, kitchen planning, cleaning..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div><p style="margin-top:14px">{chips}</p></section><div class="grid" id="guide-grid">{grid}</div></main>' + search_script,
-            c["tagline"], ""))
+        illustration = """<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 460 320" role="img"><path d="M40 260H420" stroke="#78917f" stroke-width="3" stroke-linecap="round"/><rect x="78" y="164" width="300" height="94" rx="9" fill="#f8f6ed" stroke="#78917f" stroke-width="3"/><path d="M78 164H378L359 145H96Z" fill="#c8d7c8" stroke="#78917f" stroke-width="3"/><path d="M102 184V245M178 184V245M254 184V245M330 184V245" stroke="#c2d0c2" stroke-width="2"/><rect x="193" y="190" width="64" height="54" rx="5" fill="#e5ece1" stroke="#78917f" stroke-width="2"/><path d="M211 190V244M239 190V244" stroke="#78917f" stroke-width="2"/><path d="M128 143C128 115 147 94 171 94C195 94 205 118 205 143" fill="none" stroke="#547b68" stroke-width="5" stroke-linecap="round"/><path d="M167 94C148 79 150 57 163 42C180 58 183 76 167 94ZM185 110C181 87 194 70 215 68C218 88 205 106 185 110Z" fill="#789b80"/><rect x="279" y="98" width="54" height="58" rx="9" fill="#d8e2d5" stroke="#78917f" stroke-width="3"/><path d="M290 98V85H322V98M290 117H322" stroke="#78917f" stroke-width="3"/><path d="M70 270H390" stroke="#b9c7b9" stroke-width="2"/></svg></div>"""
+        feature_cards = (
+            '<div class="feature"><span class="num">01</span><h3>Plan your kitchen</h3><p>Layouts, storage zones, work surfaces and small-space decisions.</p><a href="' + self.u("kitchen-planning.html") + '">Explore planning →</a></div>'
+            '<div class="feature"><span class="num">02</span><h3>Choose appliances</h3><p>Understand specifications, capacity, ownership costs and trade-offs.</p><a href="' + self.u("appliance-guides.html") + '">Explore appliances →</a></div>'
+            '<div class="feature"><span class="num">03</span><h3>Use &amp; care</h3><p>Cleaning, maintenance and everyday-use explainers for your home.</p><a href="' + self.u("care-guides.html") + '">Explore care guides →</a></div>')
+        body = (f'<main id="main" class="wrap"><section class="hero hero-split"><div><span class="eyebrow">A calmer way to make kitchen decisions</span><h1>{E(c["tagline"])}</h1><p>Thoughtful, independent explainers for real Indian homes. Clear choices, useful tools and no invented test results.</p><div class="search"><label for="guide-search">Find something useful</label><input id="guide-search" type="search" placeholder="Try air fryer, storage, chimney, electricity..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div><p style="margin-top:16px">{chips}</p></div>{illustration}</section>'
+            '<div class="section-head"><div><span class="eyebrow">Explore the lab</span><h2>Good decisions start with a clear plan.</h2></div><p>Browse by the job you need to get done, not by product hype.</p></div>'
+            f'<div class="feature-grid">{feature_cards}</div>'
+            '<div class="section-head"><div><span class="eyebrow">Fresh from the lab</span><h2>Latest practical guides</h2></div><a href="' + self.u("appliance-guides.html") + '">Browse topic rooms →</a></div>'
+            f'<div class="grid" id="guide-grid">{grid}</div>'
+            '<section class="note-band"><div><h2>Make the numbers clearer.</h2><p>Use free calculators to estimate running costs and compare your own inputs.</p></div><a class="pill-link" href="' + self.u("tools/") + '">Explore free tools</a></section></main>' + search_script)
+        self.write("index.html", self.shell(c["site_name"], body, c["tagline"], ""))
 
         # categories
         for k in cats:
@@ -271,12 +303,51 @@ class Site:
         }
         for slug, (t, b) in pages.items():
             self.write(f"{slug}.html", self.shell(t, f'<main id="main" class="article">{b}</main>', t, f"{slug}.html"))
+        # topic rooms: original editorial hubs inspired by the visual direction, not copied layouts or assets
+        hub_pages = {
+            "kitchen-planning": ("Kitchen planning", "Plan a kitchen that feels calm, works hard and makes everyday tasks easier.",
+                [("Start with the layout", "Map the sink, hob, refrigerator and main preparation surface before choosing cabinet finishes.", "Small-space layout checklist"),
+                 ("Storage that earns its space", "Group daily-use items close to where they are used; reserve high shelves for occasional items.", "Storage planning"),
+                 ("Surfaces and lighting", "Consider cleaning, heat, splash zones and task lighting alongside appearance.", "Material and lighting decisions")]),
+            "appliance-guides": ("Appliance guides", "Compare appliances by the work they need to do, the space they occupy and the cost of owning them.",
+                [("Air fryers", "Capacity, basket shape, power use, cleaning and batch planning.", "Air fryer buying decisions"),
+                 ("Chimneys and ventilation", "Understand suction claims, filter types, duct routes, noise and maintenance.", "Kitchen chimney choices"),
+                 ("Mixer grinders and cooktops", "Compare motor or power ratings with the actual tasks, vessels and electrical setup.", "Everyday appliance comparisons")]),
+            "care-guides": ("Care and everyday use", "Practical routines for keeping kitchen equipment clean, safe and ready to use.",
+                [("Cleaning routines", "Follow the maker’s instructions for removable parts, surfaces and cleaning products.", "Cleaning and upkeep"),
+                 ("Safe everyday use", "Check clearances, electrical ratings, ventilation and the appliance manual before use.", "Safety checks"),
+                 ("Longer appliance life", "Keep filters, seals, cords and removable parts in good condition; record service needs.", "Maintenance planning")]),
+            "buying-guides": ("Buying guides", "A decision-first approach to buying kitchen equipment without getting lost in specifications.",
+                [("Write the job first", "List the foods, batch size, frequency and counter space before comparing models.", "Needs checklist"),
+                 ("Compare like with like", "Check exact model codes, included accessories, warranty and service coverage.", "Specification checklist"),
+                 ("Calculate ownership cost", "Include electricity, consumables, maintenance and replacement parts.", "Cost calculator")]),
+            "air-fryer-guide": ("Air fryer guide room", "A practical starting point for understanding air-fryer capacity, use and ownership.",
+                [("Capacity and portions", "Do not treat litres and kilograms as interchangeable; verify the exact model specification.", "Capacity planner"),
+                 ("Electricity estimates", "Use rated power and your own tariff for a transparent upper-bound estimate.", "Electricity calculator"),
+                 ("Basket and batch planning", "Consider usable cooking area, food depth and how many batches suit your routine.", "Batch planning")]),
+            "tools-guide": ("Kitchen tools and calculators", "Small, transparent calculators that use the values you enter in your browser.",
+                [("Electricity cost", "Estimate energy use from rated watts, operating time and your tariff.", "Appliance electricity calculator"),
+                 ("Ownership cost", "Add purchase, running and servicing costs over the years you expect to use an appliance.", "True cost calculator"),
+                 ("Capacity planning", "Estimate batch counts from your own portion size and usable basket capacity.", "Air fryer capacity planner")]),
+            "kitchen-glossary": ("Kitchen glossary", "Plain-language explanations of common kitchen and appliance terms.",
+                [("Usable capacity", "The space or load the maker identifies for a particular model; it may differ from a headline volume.", "Capacity"),
+                 ("Baffle filter", "A filter design used in some kitchen chimneys; cleaning requirements depend on the model.", "Filter types"),
+                 ("Rated power", "The electrical input rating shown by the manufacturer; actual energy use depends on operating behaviour.", "Power and energy")])
+        }
+        hub_sitemap = []
+        for slug, (heading, intro, cards) in hub_pages.items():
+            card_html = "".join(f'<article class="feature"><span class="num">0{i+1:02d}</span><h3>{E(title)}</h3><p>{E(desc)}</p><a href="{self.u("tools/" + ("air-fryer-electricity-cost" if "Electricity" in link else "air-fryer-capacity-planner" if "capacity" in link.lower() else "true-cost-of-ownership") + ".html") if "calculator" in link.lower() or "planner" in link.lower() else self.u("tools/") }">{E(link)} →</a></article>' for i, (title, desc, link) in enumerate(cards))
+            page_body = (f'<main id="main" class="wrap"><section class="hero"><div class="hub-intro"><span class="eyebrow">Practical Kitchen Lab / Topic room</span><h1>{E(heading)}</h1><p>{E(intro)}</p></div></section><div class="feature-grid">{card_html}</div>'
+                         '<section class="note-band"><div><h2>Need a quick estimate?</h2><p>Try the calculators with your own figures. Results are estimates, not product test results.</p></div><a class="pill-link" href="' + self.u("tools/") + '">Open kitchen tools</a></section></main>')
+            self.write(slug + ".html", self.shell(heading, page_body, intro, slug + ".html"))
+            hub_sitemap.append(self.abs(slug + ".html"))
+
         self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
 
         # crawl files
         urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
                [self.abs(f"category/{_slug(k)}.html") for k in cats] + \
-               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact", "editorial-policy")] + \
+               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact", "editorial-policy")] + hub_sitemap + \
                [self.abs("tools/")] + [self.abs(f"tools/{t['slug']}.html") for t in tools.TOOLS]
         self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                    + "".join(f"<url><loc>{E(x)}</loc></url>" for x in urls) + "</urlset>")
