@@ -29,7 +29,10 @@ def load_config():
 
 
 def load_articles():
-    published = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
+
+
+def load_pending_articles():
     pending = []
     for p in sorted(REVIEW.glob("*.json")):
         try:
@@ -38,8 +41,7 @@ def load_articles():
                 pending.append(draft["article"])
         except (OSError, ValueError):
             continue
-    return published + pending
-
+    return pending
 
 def load_state():
     if STATE.exists():
@@ -144,7 +146,8 @@ def produce(conf, topic, existing):
 def main():
     build_only = "--build-only" in sys.argv
     conf = load_config()
-    existing, state = load_articles(), load_state()
+    live_articles, state = load_articles(), load_state()
+    existing = live_articles + load_pending_articles()
     log, published, rejected, staged = [], 0, 0, 0
 
     if not build_only:
@@ -170,6 +173,7 @@ def main():
                 if conf["auto_publish"]:
                     (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
                     existing.append(a)
+                    live_articles.append(a)
                     published += 1
                     log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
                 else:
@@ -192,7 +196,7 @@ def main():
         state["consecutive_empty_runs"] = 0 if (published or staged) else state.get("consecutive_empty_runs", 0) + 1
         save_state(state)
 
-    n = site.Site(conf, ROOT / "public").build(existing)
+    n = site.Site(conf, ROOT / "public").build(live_articles)
     status = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "published_this_run": published,
               "staged_for_review_this_run": staged, "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
               "site_url": conf["site_url"], "build_only": build_only}
