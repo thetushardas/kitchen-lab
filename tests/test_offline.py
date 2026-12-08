@@ -86,4 +86,25 @@ cfg = json.loads((ROOT / "config.json").read_text()); cfg["google_site_verificat
 subprocess.run([sys.executable, "pipeline/run.py", "--build-only"], cwd=ROOT, env=env, check=True, capture_output=True)
 assert 'name="google-site-verification" content="abc123"' in (pub / "index.html").read_text()
 assert "As an Amazon Associate I earn from qualifying purchases" in (pub / "disclosure.html").read_text()
+# Human-review mode: accepted drafts are staged privately, never rendered as public articles.
+for folder in [ROOT / "content/articles", ROOT / "content/review", ROOT / "content/rejected"]:
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in folder.glob("*.json"): f.unlink()
+(ROOT / "content/state.json").unlink(missing_ok=True)
+cfg = json.loads((ROOT / "config.json").read_text())
+cfg["auto_publish"] = False
+(ROOT / "config.json").write_text(json.dumps(cfg, indent=2))
+r3 = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, capture_output=True, text=True)
+print(r3.stdout, r3.stderr)
+assert "STAGED FOR HUMAN REVIEW" in r3.stdout, "accepted article should be staged for review"
+assert len(list((ROOT / "content/review").glob("*.json"))) == 1
+assert len(list((ROOT / "content/articles").glob("*.json"))) == 0
+assert len(list((pub / "articles").glob("*.html"))) == 0, "unapproved draft appeared on public site"
+status = json.loads((ROOT / "reports/status.json").read_text())
+assert status["staged_for_review_this_run"] == 1
+# Pending drafts are included in duplicate detection on later runs.
+r4 = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, capture_output=True, text=True)
+assert len(list((ROOT / "content/review").glob("*.json"))) == 1, "same pending article was staged twice"
+assert "REJECTED" in r4.stdout
+
 print("ALL TESTS PASSED")
