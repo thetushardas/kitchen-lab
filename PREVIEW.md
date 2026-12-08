@@ -13,3 +13,18 @@ The preview bundle rewrites internal links to relative paths so the extracted si
 The artifact expires after seven days. A new preview is generated automatically whenever the pull-request branch changes.
 
 This workflow runs tests and builds the static site only. It does not merge the pull request or deploy to the public website.
+
+## What's included in the expanded design
+
+The preview uses an original botanical-sage and warm-ivory visual system: soft surfaces, rounded editorial cards, generous spacing, serif display typography, muted green accents, a custom kitchen illustration, and responsive navigation.
+
+New topic rooms:
+- `kitchen-planning.html`
+- `appliance-guides.html`
+- `care-guides.html`
+- `buying-guides.html`
+- `air-fryer-guide.html`
+- `tools-guide.html`
+- `kitchen-glossary.html`
+
+The visual direction is inspired by broad design cues in the references. The implementation uses original CSS, layout, illustration and copy; it does not reuse the reference images, exact page composition, logo or proprietary assets.
