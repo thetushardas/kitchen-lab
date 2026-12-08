@@ -102,8 +102,11 @@ def normalize(d, topic):
     prods = [{"label": str(p.get("label", ""))[:60], "query": str(p.get("query", ""))[:80]}
              for p in (d.get("products") or []) if isinstance(p, dict) and p.get("query") and p.get("label")][:4]
     h = quality.sanitize(d["content_html"])
+    category = topic["category"].strip()
+    if category not in CATEGORIES:
+        raise ValueError(f"category must be one of: {', '.join(CATEGORIES)}")
     return {"title": title, "slug": quality.slugify(d.get("slug") or title), "meta": (d.get("meta_description") or title)[:158].strip(),
-            "category": topic["category"].strip().title()[:30] or "Guides", "html": h,
+            "category": category, "html": h,
             "products": prods, "words": quality.word_count(h)}
 
 
