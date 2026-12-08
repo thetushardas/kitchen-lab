@@ -27,7 +27,7 @@ r = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, captu
 print(r.stdout, r.stderr)
 assert "PUBLISHED" in r.stdout, "expected a publish after the revise loop"
 pub = ROOT / "public"
-for f in ["index.html", "sitemap.xml", "robots.txt", "feed.xml", "about.html", "privacy.html", "disclosure.html", "editorial-policy.html", "contact.html", "philosophy.html", "journal.html", "process.html", "palette.html", "collection.html", "style.css", "404.html"]:
+for f in ["index.html", "sitemap.xml", "robots.txt", "feed.xml", "about.html", "privacy.html", "disclosure.html", "editorial-policy.html", "contact.html", "philosophy.html", "journal.html", "process.html", "palette.html", "collection.html", "food-cooking.html", "cleaning-care.html", "home-management.html", "interiors-decor.html", "smart-kitchen.html", "everyday-help.html", "style.css", "404.html"]:
     assert (pub / f).exists(), f
 arts = list((pub / "articles").glob("*.html"))
 assert len(arts) == 1
@@ -37,6 +37,10 @@ assert 'href="/shop/style.css"' in page and "https://demo.github.io/shop/article
 home = (pub / "index.html").read_text()
 assert 'id="guide-search"' in home and 'data-search="' in home
 assert "editorial-policy.html" in (pub / "sitemap.xml").read_text()
+for hub in ["food-cooking.html", "cleaning-care.html", "home-management.html", "interiors-decor.html", "smart-kitchen.html", "everyday-help.html"]:
+    assert hub in (pub / "sitemap.xml").read_text(), hub
+for label in ["Food &amp; Cooking", "Cleaning", "Home Management", "Interiors", "Appliances", "Everyday Help"]:
+    assert label in home or label in (pub / "food-cooking.html").read_text(), label
 assert "Send feedback" in (pub / "contact.html").read_text()
 assert "AI assistance" in (pub / "about.html").read_text()
 assert "Make room for a more thoughtful kitchen" in (pub / "about.html").read_text()
