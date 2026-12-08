@@ -68,3 +68,31 @@ TOOLS = [
          '<div class="row">' + _field("price", "Purchase price (\u20b9)", 8000) + _field("years", "Years you expect to use it", 7) + '</div>'
          '<div class="row">' + _field("service", "Servicing / filters / consumables per year (\u20b9)", 800) + _field("run", "Electricity or fuel per year (\u20b9)", 1500) + '</div>', TCO_JS)},
 ]
+
+AIRFRYER_JS = _FMT + """
+function calcAirFryer(i){var units=i.w/1000*(i.minutes/60)*i.days;return {units:units,cost:units*i.tariff};}
+function run(){var i={w:num("w"),minutes:num("minutes"),days:num("days"),tariff:num("tariff")};
+for(var k in i){if(!(i[k]>=0)){show("Please enter valid non-negative numbers.");return;}}
+var r=calcAirFryer(i);show("Estimated energy: <b>"+r.units.toFixed(2)+" kWh</b> per month<br>Estimated cost: <b>"+inr(r.cost)+"</b> per month.");}
+document.getElementById("go").addEventListener("click",run);run();"""
+
+CAPACITY_JS = _FMT + """
+function calcBatches(i){if(i.capacity<=0){return null;}var batches=Math.ceil(i.food/i.capacity);return {batches:batches,remaining:(batches*i.capacity)-i.food};}
+function run(){var i={people:num("people"),grams:num("grams"),capacity:num("capacity")};
+if(!(i.people>0&&i.grams>0&&i.capacity>0)){show("Enter household size, portion weight and usable basket capacity above zero.");return;}
+var r=calcBatches({food:i.people*i.grams,capacity:i.capacity*1000});
+show("Food per cooking batch: <b>"+(i.people*i.grams).toLocaleString("en-IN")+" g</b><br>Estimated batches: <b>"+r.batches+"</b><br>Unused capacity in the final batch: about "+Math.round(r.remaining)+" g.");}
+document.getElementById("go").addEventListener("click",run);run();"""
+
+TOOLS.extend([
+    {"slug": "air-fryer-electricity-cost", "title": "Air fryer electricity cost calculator",
+     "desc": "Estimate monthly air-fryer electricity use from rated watts, minutes per day and your electricity tariff.",
+     "html": _page(
+         '<div class="row">' + _field("w", "Rated power (watts)", 1500) + _field("minutes", "Minutes used per day", 30) + '</div>'
+         + '<div class="row">' + _field("days", "Days used per month", 30) + _field("tariff", "Your electricity price (₹ per unit)", 8) + '</div>', AIRFRYER_JS)},
+    {"slug": "air-fryer-capacity-planner", "title": "Air fryer capacity and batch planner",
+     "desc": "Estimate how many batches you may need using your household size, portion weight and the model’s usable basket capacity.",
+     "html": _page(
+         '<div class="row">' + _field("people", "People to serve", 3, step="1") + _field("grams", "Food per person (grams)", 200) + '</div>'
+         + _field("capacity", "Usable food capacity per batch (kg)", 0.6, hint="Use the manufacturer’s stated basket or food capacity, not just the outer bowl volume."), CAPACITY_JS)},
+])
