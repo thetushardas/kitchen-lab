@@ -5,7 +5,7 @@ Runs entirely on GitHub (Actions + Pages). No server, no PC needed. See **SETUP.
 - `config.json` — niche, quality limits, AI provider, monetization IDs
 - `pipeline/` — research, writing, quality gate, review loop, static site generator (Python stdlib only)
 - `pipeline/tools.py` — interactive calculators (original value for visitors and search engines)
-- `content/articles/` — published articles (JSON). `content/rejected/` — drafts that failed checks
+- `content/articles/` — published articles (JSON). `content/review/` — accepted AI drafts awaiting human approval. `content/rejected/` — drafts that failed checks
 - `.github/workflows/publish.yml` — daily schedule, tests, deploy, stall alert
 - `tests/` — offline tests with a mock model (run on every workflow)
 
