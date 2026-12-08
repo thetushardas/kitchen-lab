@@ -423,7 +423,7 @@ class Site:
         visual_page("Contact the Lab",
             '<section class="minimal-contact"><div><span class="visual-kicker">Start a conversation</span><h1>Have a kitchen question?</h1><p>Send a correction, suggest a topic or share a practical question for a future guide.</p></div><div><h2 style="font:400 30px var(--serif)">Get in touch</h2><p>For editorial corrections and feedback, include the page URL and the detail you would like us to review.</p><p><a class="visual-btn" href="https://github.com/thetushardas/kitchen-lab/issues">Send feedback</a></p><p class="small">We do not provide product testing or professional installation services.</p></div></section>', "contact.html")
 
-                self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
+        self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
 
         # crawl files
         urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
