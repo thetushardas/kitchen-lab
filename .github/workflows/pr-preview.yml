@@ -37,13 +37,12 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
           root = Path("public")
           for page in root.rglob("*.html"):
               depth = len(page.relative_to(root).parent.parts)
               prefix = "../" * depth
               html = page.read_text(encoding="utf-8")
-              html = re.sub(r'(["\\'])/kitchen-lab/', lambda m: m.group(1) + prefix, html)
+              html = html.replace('="/kitchen-lab/', '="' + prefix).replace("='/kitchen-lab/", "='" + prefix)
               page.write_text(html, encoding="utf-8")
           PY
 
