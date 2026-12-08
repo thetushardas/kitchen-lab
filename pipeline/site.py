@@ -103,6 +103,46 @@ footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid va
 .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 42px}
 .check{padding:17px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);font-size:14px}
 .check strong{display:block;margin-bottom:4px;color:var(--accent-deep)}
+.visual-page{background:#f7f4ec;color:#26382f;overflow:hidden}
+.visual-page .wrap{width:min(1200px,100%)}
+.visual-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;border-bottom:1px solid rgba(51,75,58,.16);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.visual-nav a{text-decoration:none;color:#526c55}
+.visual-brand{font:500 22px var(--serif);letter-spacing:.02em;text-transform:none}
+.visual-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;min-height:570px;padding:72px 0}
+.visual-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#71836d}
+.visual-hero h1{margin:16px 0 20px;font:400 clamp(42px,6vw,76px)/.98 var(--serif);letter-spacing:-.045em;color:#26382f}
+.visual-hero p{max-width:440px;color:#687568;font:15px/1.8 var(--sans)}
+.visual-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.visual-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:999px;background:#4f6b50;color:white;text-decoration:none;font:600 11px var(--sans);letter-spacing:.04em}
+.visual-btn.alt{background:transparent;color:#4f6b50;border:1px solid #9aa68f}
+.visual-art{position:relative;min-height:430px;border-radius:48% 48% 22px 22px;background:linear-gradient(145deg,#d9dfca,#aab89c 48%,#e9e1d2);overflow:hidden}
+.visual-art:before{content:"";position:absolute;inset:8% 14% 0;border-radius:48% 48% 10px 10px;background:linear-gradient(150deg,#f7f1e4 0 32%,#c6cdb5 33% 57%,#75866d 58%);box-shadow:0 25px 50px #56684c33}
+.visual-art:after{content:"";position:absolute;width:58%;height:75%;left:20%;bottom:-9%;border-radius:48% 48% 0 0;background:radial-gradient(ellipse at 50% 28%,#f6ead2 0 8%,transparent 9%),linear-gradient(100deg,#9ba98d,#e4d8c1 45%,#77896f);opacity:.9}
+.visual-art .sun{position:absolute;width:130px;height:130px;right:9%;top:10%;border-radius:50%;background:#f7e5b7;filter:blur(1px);opacity:.8}
+.visual-art .leaf{position:absolute;z-index:2;width:110px;height:42px;border-radius:100% 0 100% 0;background:#647d5e;transform:rotate(-28deg);box-shadow:0 0 0 1px #e8edda55}
+.visual-art .leaf.one{left:6%;top:25%}.visual-art .leaf.two{right:3%;bottom:28%;transform:rotate(145deg);background:#899a76}
+.visual-caption{position:absolute;z-index:3;left:12%;bottom:9%;font:italic 16px var(--serif);color:#354b38}
+.visual-section{padding:66px 0;border-top:1px solid #dce0d2}
+.visual-section h2{font:400 clamp(30px,4vw,48px)/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 18px}
+.visual-section p{color:#687568;max-width:650px}
+.visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+.visual-card{min-height:250px;padding:25px;border:1px solid #dce0d2;border-radius:4px;background:#fbf9f2}
+.visual-card .index{font:italic 22px var(--serif);color:#8b9a7c}
+.visual-card h3{font:400 24px var(--serif);margin:30px 0 8px}
+.visual-card p{font-size:13px;line-height:1.7}
+.visual-photo{min-height:300px;position:relative;overflow:hidden;background:linear-gradient(145deg,#b4c1a2,#e9e1cf 48%,#8c9a79)}
+.visual-photo.olive{background:radial-gradient(ellipse at 55% 55%,#71805d 0 15%,transparent 16%),linear-gradient(135deg,#d5d2b9,#66765c)}
+.visual-photo.citrus{background:radial-gradient(circle at 55% 50%,#e7d66e 0 18%,#f7efcc 19% 22%,transparent 23%),linear-gradient(120deg,#e6dfcb,#a8b99b)}
+.visual-photo.kitchen{background:linear-gradient(90deg,#d6c5a5 0 22%,transparent 22%),linear-gradient(0deg,#9b886b 0 18%,transparent 18%),linear-gradient(135deg,#f2ead9,#9cab91)}
+.visual-photo:after{content:"";position:absolute;inset:12%;border:1px solid #fff9;border-radius:48% 48% 4px 4px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:35px 0}
+.swatch{height:180px;padding:14px;display:flex;align-items:end;border-radius:3px;font:11px var(--sans);color:#344236}
+.swatch:nth-child(1){background:#c8d7bd}.swatch:nth-child(2){background:#f4f0e5}.swatch:nth-child(3){background:#75866d;color:white}.swatch:nth-child(4){background:#d9c9ad}.swatch:nth-child(5){background:#333d32;color:white}
+.quote-panel{padding:58px 7%;background:#e6e9dc;text-align:center;margin:38px 0}
+.quote-panel blockquote{max-width:760px;margin:0 auto;font:italic 32px/1.3 var(--serif);color:#3c513e}
+.minimal-contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:70px 0}
+.minimal-contact h1{font:400 clamp(42px,6vw,70px)/1 var(--serif)}
+.visual-footer{padding:30px 0;border-top:1px solid #dce0d2;color:#73816f;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 [hidden]{display:none!important}
 @media(max-width:680px){
  .wrap{padding-left:17px;padding-right:17px}
@@ -165,7 +205,7 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Home</a><a href="{self.u('kitchen-planning.html')}">Kitchen planning</a><a href="{self.u('appliance-guides.html')}">Appliances</a><a href="{self.u('care-guides.html')}">Care &amp; use</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
+<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Home</a><a href="{self.u('kitchen-planning.html')}">Spaces</a><a href="{self.u('appliance-guides.html')}">Appliances</a><a href="{self.u('palette.html')}">Palette</a><a href="{self.u('journal.html')}">Journal</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
 {body}
 <footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
@@ -342,12 +382,53 @@ class Site:
             self.write(slug + ".html", self.shell(heading, page_body, intro, slug + ".html"))
             hub_sitemap.append(self.abs(slug + ".html"))
 
-        self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
+        # Distinct editorial showcase pages: each uses an original layout within the same visual family.
+        def visual_page(title, inner, path):
+            nav = (f'<nav class="visual-nav"><a class="visual-brand" href="{self.u()}">Practical Kitchen Lab</a>'
+                   f'<div><a href="{self.u("kitchen-planning.html")}">Spaces</a> &nbsp; <a href="{self.u("appliance-guides.html")}">Appliances</a> &nbsp; '
+                   f'<a href="{self.u("palette.html")}">Palette</a> &nbsp; <a href="{self.u("journal.html")}">Journal</a></div></nav>')
+            footer = f'<footer class="visual-footer">Practical Kitchen Lab &nbsp; / &nbsp; Thoughtful choices for everyday kitchens &nbsp; / &nbsp; <a href="{self.u("contact.html")}">Contact</a></footer>'
+            body = f'<main id="main" class="visual-page"><div class="wrap">{nav}{inner}{footer}</div></main>'
+            self.write(path, self.shell(title, body, title + " — Practical Kitchen Lab", path))
+
+        visual_page("About the Lab",
+            '<section class="visual-hero"><div><span class="visual-kicker">A practical point of view · India</span><h1>Make room for a more thoughtful kitchen.</h1>'
+            '<p>Practical Kitchen Lab is an independent guide to the spaces, tools and small decisions that shape everyday cooking. We bring together clear explanations, transparent estimates and design-led inspiration.</p>'
+            '<div class="visual-actions"><a class="visual-btn" href="' + self.u("kitchen-planning.html") + '">Explore the spaces</a><a class="visual-btn alt" href="' + self.u("editorial-policy.html") + '">Our principles</a></div></div>'
+            '<div class="visual-art"><span class="sun"></span><span class="leaf one"></span><span class="leaf two"></span><span class="visual-caption">A slower, simpler way to choose.</span></div></section>'
+            '<section class="visual-section"><span class="visual-kicker">What guides us</span><h2>Clarity over clutter.</h2><div class="visual-grid"><article class="visual-card"><span class="index">01</span><h3>Useful, first</h3><p>Advice should help you decide what matters before you spend.</p></article><article class="visual-card"><span class="index">02</span><h3>Honest by design</h3><p>We separate verified specifications, estimates and editorial guidance.</p></article><article class="visual-card"><span class="index">03</span><h3>Made for real homes</h3><p>We consider Indian cooking routines, available space and ownership costs.</p></article></div></section>'
+            '<section class="quote-panel"><blockquote>“A beautiful kitchen is not only what you see. It is how easily everyday life moves through it.”</blockquote></section>', "about.html")
+
+        visual_page("The Philosophy",
+            '<section class="visual-hero"><div><span class="visual-kicker">Our philosophy</span><h1>Less noise. More meaning.</h1><p>We believe the best kitchen choices begin with the rhythm of your home: what you cook, how you move, what you reach for, and what you want to maintain.</p><div class="visual-actions"><a class="visual-btn" href="' + self.u("process.html") + '">See our process</a></div></div>'
+            '<div class="visual-photo olive"></div></section><section class="visual-section"><h2>Designed around daily rituals.</h2><p>From a clear preparation surface to a well-placed appliance, thoughtful details make a space easier to live in. Our guides focus on function, care and long-term value alongside visual appeal.</p></section>', "philosophy.html")
+
+        visual_page("Kitchen Stories",
+            '<section class="visual-hero"><div><span class="visual-kicker">The journal · Field notes</span><h1>Small rituals. Better everyday living.</h1><p>Ideas on cooking spaces, seasonal ingredients, useful appliances and the quiet details that make a kitchen feel like home.</p><div class="visual-actions"><a class="visual-btn" href="' + self.u("appliance-guides.html") + '">Browse practical guides</a></div></div><div class="visual-photo citrus"></div></section>'
+            '<section class="visual-section"><div class="visual-grid"><article class="visual-card"><div class="visual-photo kitchen"></div><h3>Room to prepare</h3><p>Why a clear worktop can matter more than another cabinet.</p></article><article class="visual-card"><div class="visual-photo olive"></div><h3>Objects with purpose</h3><p>Choose tools that suit the food you actually make.</p></article><article class="visual-card"><div class="visual-photo citrus"></div><h3>Seasonal simplicity</h3><p>Build everyday meals around fresh ingredients and repeatable routines.</p></article></div></section>', "journal.html")
+
+        visual_page("Our Process",
+            '<section class="visual-hero"><div><span class="visual-kicker">A considered process</span><h1>From question to confident choice.</h1><p>We turn a confusing decision into a set of practical checks, understandable trade-offs and clear next steps.</p></div><div class="visual-photo kitchen"></div></section>'
+            '<section class="visual-section"><div class="visual-grid"><article class="visual-card"><span class="index">01 / Understand</span><h3>Start with your home</h3><p>Identify the task, available space, cooking habits and constraints.</p></article><article class="visual-card"><span class="index">02 / Compare</span><h3>Look beyond headlines</h3><p>Check exact specifications, usability, cleaning, service and running costs.</p></article><article class="visual-card"><span class="index">03 / Decide</span><h3>Choose with context</h3><p>Use transparent estimates and verify model-specific details before purchase.</p></article></div></section>', "process.html")
+
+        visual_page("The Kitchen Palette",
+            '<section class="visual-section"><span class="visual-kicker">06 · Colour study</span><h1 style="font:400 clamp(42px,6vw,68px)/1 var(--serif)">A palette drawn from nature.</h1><p>Soft greens, warm neutrals and grounded dark accents create a calm foundation for a practical kitchen. Use colour as a guide, then test real samples in your own light.</p>'
+            '<div class="palette"><div class="swatch">Sage<br>#C8D7BD</div><div class="swatch">Ivory<br>#F4F0E5</div><div class="swatch">Olive<br>#75866D</div><div class="swatch">Linen<br>#D9C9AD</div><div class="swatch">Forest<br>#333D32</div></div></section>'
+            '<section class="visual-section"><h2>How to use the palette</h2><div class="visual-grid"><article class="visual-card"><h3>Base</h3><p>Use ivory and linen on larger surfaces to keep the room light.</p></article><article class="visual-card"><h3>Accent</h3><p>Bring sage and olive into cabinetry, textiles or smaller details.</p></article><article class="visual-card"><h3>Contrast</h3><p>Use forest tones sparingly for depth and visual structure.</p></article></div></section>', "palette.html")
+
+        visual_page("Kitchen Collection",
+            '<section class="visual-hero"><div><span class="visual-kicker">The considered collection</span><h1>Tools and spaces that earn their place.</h1><p>A curated way to explore kitchen essentials: begin with the job, understand the trade-offs and compare options with care.</p><div class="visual-actions"><a class="visual-btn" href="' + self.u("buying-guides.html") + '">Explore buying guides</a><a class="visual-btn alt" href="' + self.u("tools/") + '">Use the calculators</a></div></div><div class="visual-photo olive"></div></section>'
+            '<section class="visual-section"><div class="visual-grid"><article class="visual-card"><h3>Preparation</h3><p>Knives, boards, storage and clear work surfaces.</p></article><article class="visual-card"><h3>Cooking</h3><p>Appliances and cookware chosen for real routines.</p></article><article class="visual-card"><h3>Care</h3><p>Cleaning tools and maintenance habits that extend useful life.</p></article></div></section>', "collection.html")
+
+        visual_page("Contact the Lab",
+            '<section class="minimal-contact"><div><span class="visual-kicker">Start a conversation</span><h1>Have a kitchen question?</h1><p>Send a correction, suggest a topic or share a practical question for a future guide.</p></div><div><h2 style="font:400 30px var(--serif)">Get in touch</h2><p>For editorial corrections and feedback, include the page URL and the detail you would like us to review.</p><p><a class="visual-btn" href="https://github.com/thetushardas/kitchen-lab/issues">Send feedback</a></p><p class="small">We do not provide product testing or professional installation services.</p></div></section>', "contact.html")
+
+                self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
 
         # crawl files
         urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
                [self.abs(f"category/{_slug(k)}.html") for k in cats] + \
-               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact", "editorial-policy")] + hub_sitemap + \
+               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact", "editorial-policy", "philosophy", "journal", "process", "palette", "collection")] + hub_sitemap + \
                [self.abs("tools/")] + [self.abs(f"tools/{t['slug']}.html") for t in tools.TOOLS]
         self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                    + "".join(f"<url><loc>{E(x)}</loc></url>" for x in urls) + "</urlset>")
