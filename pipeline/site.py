@@ -74,9 +74,9 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
+<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a></nav></div></header>
 {body}
-<footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('privacy.html')}">Privacy</a>
+<footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
 <p>&copy; {datetime.now().year} {E(c['site_name'])}. Guides are general information, not professional advice.</p></div></footer>
 </body></html>"""
@@ -136,15 +136,15 @@ class Site:
         chips = " ".join(f'<a class="tag" style="margin-right:14px" href="{self.u("category/" + _slug(k) + ".html")}">{E(k)}</a>' for k in cats)
         grid = "".join(self.card(a) for a in arts) or '<p class="meta">First guides are on the way.</p>'
         self.write("index.html", self.shell(c["site_name"],
-            f'<div class="wrap"><section class="hero"><h1>{E(c["tagline"])}</h1><p>Independent, practical explainers. No hype, no invented test results.</p>'
-            f'<p style="margin-top:14px">{chips}</p></section><div class="grid">{grid}</div></div>',
+            f'<main id="main" class="wrap"><section class="hero"><h1>{E(c["tagline"])}</h1><p>Independent, practical explainers. No hype, no invented test results.</p>'
+            f'<div class="search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search appliances, kitchen planning, cleaning..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div><p style="margin-top:14px">{chips}</p></section><div class="grid" id="guide-grid">{grid}</div></main><script>(function(){var q=document.getElementById("guide-search"),cards=Array.from(document.querySelectorAll("#guide-grid .card")),s=document.getElementById("search-status");if(!q)return;q.addEventListener("input",function(){var term=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var match=!term||(card.getAttribute("data-search")||card.textContent.toLowerCase()).indexOf(term)!==-1;card.hidden=!match;if(match)shown++;});s.textContent=term?(shown+" guide"+(shown===1?"":"s")+" found"):"";});})();</script>,
             c["tagline"], ""))
 
         # categories
         for k in cats:
             g = "".join(self.card(a) for a in arts if a["category"] == k)
             self.write(f"category/{_slug(k)}.html", self.shell(k,
-                f'<div class="wrap"><section class="hero"><h1>{E(k)}</h1></section><div class="grid">{g}</div></div>',
+                f'<main id="main" class="wrap"><section class="hero"><h1>{E(k)}</h1></section><div class="grid">{g}</div></main>',
                 f"{k} guides from {c['site_name']}", f"category/{_slug(k)}.html"))
 
         # articles
@@ -158,7 +158,7 @@ class Site:
                 "description": a["meta"], "datePublished": a["date"],
                 "mainEntityOfPage": self.abs(f"articles/{a['slug']}.html"),
                 "publisher": {"@type": "Organization", "name": c["site_name"]}}) + "</script>")
-            body = (f'<main class="article"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
+            body = (f'<main id="main" class="article"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
                     f'<h1>{E(a["title"])}</h1><p class="meta">Published {d.strftime("%d %B %Y")} &middot; {a["words"]} words &middot; '
                     f'<a href="{self.u("about.html")}">How we write</a></p>{a["html"]}{self.affiliate_box(a)}{self.tools_box()}'
                     f'<p class="small">This guide is general information compiled with AI assistance and automated editorial checks. '
@@ -170,7 +170,7 @@ class Site:
         from pipeline import tools
         hub = "".join(f'<article class="card"><h3><a href="{self.u("tools/" + t["slug"] + ".html")}">{E(t["title"])}</a></h3><p>{E(t["desc"])}</p></article>' for t in tools.TOOLS)
         self.write("tools/index.html", self.shell("Kitchen calculators",
-            f'<div class="wrap"><section class="hero"><h1>Free kitchen calculators</h1><p>Enter your own prices and usage. Nothing is stored or sent anywhere.</p></section><div class="grid">{hub}</div></div>',
+            f'<main id="main" class="wrap"><section class="hero"><h1>Free kitchen calculators</h1><p>Enter your own prices and usage. Nothing is stored or sent anywhere.</p></section><div class="grid">{hub}</div></div>',
             "Free kitchen cost calculators", "tools/index.html"))
         for t in tools.TOOLS:
             self.write(f"tools/{t['slug']}.html", self.shell(t["title"], '<main class="article"><h1>' + E(t["title"]) + "</h1><p>" + E(t["desc"]) + "</p>" + t["html"] +
