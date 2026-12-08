@@ -61,7 +61,7 @@ class Site:
         c, m = self.c, self.c["monetization"]
         ads = ""
         if m.get("adsense_client"):
-            ads = ('<script async src="https://pagead2.googleapis.com/pagead/js/adsbygoogle.js?client='
+            ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
                    + E(m["adsense_client"]) + '" crossorigin="anonymous"></script>')
         ver = (f'<meta name="google-site-verification" content="{E(c["google_site_verification"])}">'
                if c.get("google_site_verification") else "")
@@ -112,9 +112,10 @@ class Site:
             links = " &middot; ".join(
                 f'<a href="{E(fn(pr["query"]))}" rel="sponsored nofollow noopener" target="_blank">{E(n)}</a>' for n, fn in rets)
             items += f'<li>{E(pr["label"])}: {links}</li>'
+        amazon_note = (" As an Amazon Associate I earn from qualifying purchases." if self.c["monetization"].get("amazon_tag") else "")
         return ('<div class="box"><strong>Compare current prices and reviews</strong>'
                 f'<ul>{items}</ul><span class="small">Affiliate links: we may earn a commission '
-                'from qualifying purchases, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. See our '
+                f'from qualifying purchases, at no extra cost to you.{amazon_note} See our '
                 f'<a href="{self.u("disclosure.html")}">disclosure</a>.</span></div>')
 
     def tools_box(self):
