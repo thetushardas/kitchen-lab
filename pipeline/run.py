@@ -165,29 +165,39 @@ def main():
             except Exception as e:
                 a, problems, calls = None, [f"Pipeline error: {e}"], 0
             now = datetime.now(timezone.utc)
-            if a and conf["auto_publish"]:
+            if a:
                 a["date"] = now.replace(microsecond=0).isoformat()
-                (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
-                existing.append(a)
-                published += 1
-                log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
+                if conf["auto_publish"]:
+                    (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
+                    existing.append(a)
+                    published += 1
+                    log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
+                else:
+                    REVIEW.mkdir(parents=True, exist_ok=True)
+                    draft = {"status": "pending_human_review", "created_at": a["date"], "topic": topic, "article": a,
+                             "editor_checklist": ["Verify factual claims and sources", "Check Indian model availability and specifications", "Review safety and BIS claims", "Check affiliate links and disclosure", "Approve and move article JSON into content/articles/ to publish"]}
+                    (REVIEW / f"{now:%Y%m%d-%H%M%S}-{a['slug']}.json").write_text(json.dumps(draft, indent=2, ensure_ascii=False), encoding="utf-8")
+                    existing.append(a)
+                    staged += 1
+                    log.append(f"STAGED FOR HUMAN REVIEW: {a['title']} ({a['words']} words, {calls} model calls)")
             else:
                 rejected += 1
+                REJ.mkdir(parents=True, exist_ok=True)
                 (REJ / f"{now:%Y%m%d-%H%M%S}-{quality.slugify(topic['question'])[:40]}.json").write_text(
                     json.dumps({"topic": topic, "problems": problems}, indent=2, ensure_ascii=False), encoding="utf-8")
                 log.append(f"REJECTED: {topic['question']} :: {'; '.join(problems)[:300]}")
         # keep rejected folder small
         for old in sorted(REJ.glob("*.json"))[:-30]:
             old.unlink()
-        state["consecutive_empty_runs"] = 0 if published else state.get("consecutive_empty_runs", 0) + 1
+        state["consecutive_empty_runs"] = 0 if (published or staged) else state.get("consecutive_empty_runs", 0) + 1
         save_state(state)
 
     n = site.Site(conf, ROOT / "public").build(existing)
     status = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "published_this_run": published,
-              "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
+              "staged_for_review_this_run": staged, "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
               "site_url": conf["site_url"], "build_only": build_only}
     (ROOT / "reports/status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
-    summary = f"# NichePilot run {status['time']}\n\n" + "\n".join("- " + l for l in log) + f"\n\nTotal live articles: {n}\n"
+    summary = f"# NichePilot run {status['time']}\n\n" + "\n".join("- " + l for l in log) + f"\n\nLive articles: {n} | Drafts awaiting human review: {staged}\n"
     (ROOT / "reports/latest.md").write_text(summary, encoding="utf-8")
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
