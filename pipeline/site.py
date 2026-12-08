@@ -30,6 +30,7 @@ a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .box{background:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:32px 0;font-family:system-ui,sans-serif;font-size:15px}
 .box ul{margin:8px 0 8px 18px;padding:0}.calc label{display:block;font:600 14px system-ui;margin:14px 0 4px}.calc input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px system-ui}.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.calc .row{grid-template-columns:1fr}}.result{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--accent2);border:1px solid var(--line);font:16px/1.6 system-ui}.result b{font-size:22px}
 .small{font:13px/1.5 system-ui;color:var(--muted)}
+.search{max-width:560px;margin:24px 0 0}.search label{display:block;font:650 14px system-ui;margin-bottom:7px}.search input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px system-ui}.search-status{font:13px system-ui;color:var(--muted);min-height:1.5em;margin:8px 0 0}.skip{position:absolute;left:-9999px;top:8px;background:var(--card);color:var(--ink);padding:10px 14px;z-index:10}.skip:focus{left:8px}.links a:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0;font:14px/1.6 system-ui;color:var(--muted)}
 footer a{color:var(--muted);margin-right:16px}"""
 
@@ -72,8 +73,8 @@ class Site:
 <link rel="alternate" type="application/rss+xml" title="{E(c['site_name'])}" href="{self.u('feed.xml')}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
-<header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
+<nav class="links" aria-label="Main navigation"><a href="{self.u()}">Guides</a><a href="{self.u('tools/')}">Tools</a><a href="{self.u('about.html')}">About</a></nav></div></header>
 {body}
 <footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
@@ -82,7 +83,7 @@ class Site:
 
     def card(self, a):
         d = datetime.fromisoformat(a["date"]).strftime("%d %b %Y")
-        return (f'<article class="card"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
+        return (f'<article class="card" data-search="{E((a["title"] + " " + a["category"] + " " + a["meta"]).lower())}"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
                 f'<h3><a href="{self.u("articles/" + a["slug"] + ".html")}">{E(a["title"])}</a></h3>'
                 f'<p>{E(a["meta"])}</p><p class="meta" style="margin-top:10px">{d}</p></article>')
 
