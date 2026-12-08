@@ -180,35 +180,34 @@ class Site:
         # trust pages (required by ad / affiliate programmes)
         mail = c.get("contact_email", "")
         contact = (f'<p>Email: <a href="mailto:{E(mail)}">{E(mail)}</a></p>' if mail
-                   else "<p>Contact details will be published here shortly.</p>")
+                   else "<p>For corrections or feedback, use the <a href=\"https://github.com/thetushardas/kitchen-lab/issues\">public feedback and issue page</a>.</p>")
+        affiliate_active = bool(self.retailers())
+        ads_active = bool(m.get("adsense_client"))
         pages = {
             "about": ("About", f"<h1>About {E(c['site_name'])}</h1><p>{E(c['tagline'])}</p>"
-                "<h2>How our guides are made</h2><p>Guides are drafted with the help of AI language models and pass an automated editorial "
-                "process before publication: structure and length checks, duplicate detection, and a separate fact-review pass that removes "
-                "invented statistics, prices and claims of product testing. We do not run lab tests, and we never claim to.</p>"
-                "<h2>What to expect</h2><p>General, practical decision-making guidance. Always confirm specifications, prices, "
-                "electrical and gas safety guidance with the manufacturer or a qualified professional.</p>"
-                "<h2>Corrections</h2><p>If you spot a mistake, please contact us and we will review and correct it.</p>"),
-            "privacy": ("Privacy Policy", "<h1>Privacy Policy</h1><p>This site does not ask for or store personal accounts. "
-                "Standard server logs may record technical data such as IP address and browser type for security and basic analytics.</p>"
-                "<h2>Advertising and affiliate partners</h2><p>Where enabled, third-party vendors, including Google, may use cookies to serve ads "
-                "based on prior visits to this or other websites. You can opt out of personalised advertising through Google Ads Settings. "
-                "Affiliate links may set tracking cookies when you click through to a retailer.</p>"
-                "<h2>External links</h2><p>We are not responsible for the privacy practices of external sites.</p>"),
-            "disclosure": ("Affiliate Disclosure", "<h1>Affiliate &amp; Advertising Disclosure</h1><p>Some links on this site are affiliate links. "
-                "If you click and buy, we may earn a commission at no additional cost to you. Affiliate links are marked "
-                "with &ldquo;sponsored&rdquo; and do not change our editorial guidance. As an Amazon Associate I earn from qualifying purchases. "
-                "Pages may also show advertising.</p>"),
-            "contact": ("Contact", f"<h1>Contact</h1>{contact}"),
+                "<h2>How our guides are made</h2><p>Our guides may be drafted with AI assistance. Automated checks help review structure, length, duplication and common unsupported-claim patterns, but they cannot guarantee that every statement is correct. We do not conduct laboratory tests or claim hands-on testing unless a page explicitly documents it.</p>"
+                "<h2>What to expect</h2><p>We aim to explain practical trade-offs and identify what readers should verify before buying or installing an appliance. Product specifications, availability, prices, warranty terms and safety requirements can change; confirm them with the manufacturer, seller or a qualified professional.</p>"
+                "<h2>Corrections</h2><p>Report suspected errors through our <a href=\"https://github.com/thetushardas/kitchen-lab/issues\">public feedback and issue page</a>. Include the page URL and the claim you want us to review.</p>"),
+            "privacy": ("Privacy Policy", "<h1>Privacy Policy</h1><p>This is a static information website and does not offer visitor accounts. The built-in calculators perform calculations in your browser using the values you enter; their code does not send those values to this site.</p>"
+                "<h2>Hosting and technical data</h2><p>The hosting provider may process technical request data to deliver and secure the website. Review the hosting provider's privacy information for details about its handling and retention.</p>"
+                "<h2>Advertising and affiliate links</h2><p>Advertising is " + ("enabled through a third-party advertising provider on pages where its code is served. That provider may use cookies or similar technologies under its own policies." if ads_active else "not currently configured by this site.") + " Affiliate links are " + ("configured; when you follow one, the retailer or affiliate network may use tracking technologies under its own privacy policy." if affiliate_active else "not currently active on this build.") + "</p>"
+                "<h2>External websites</h2><p>When you follow a link to a retailer or another website, its privacy policy and terms apply. We do not control those sites.</p>"),
+            "disclosure": ("Affiliate Disclosure", "<h1>Affiliate &amp; Advertising Disclosure</h1><p>" + ("Some links on this site are affiliate links. If you click and buy, we may earn a commission at no additional cost to you. Affiliate links are marked as sponsored and do not determine our editorial conclusions." if affiliate_active else "Affiliate links are not currently active in this build. If introduced, this page and relevant articles will identify them and explain how the site may earn a commission.") + (" As an Amazon Associate I earn from qualifying purchases." if m.get("amazon_tag") else "") + (" Pages may also show third-party advertising." if ads_active else "") + "</p>"),
+            "contact": ("Contact", f"<h1>Contact</h1>{contact}<p>For a correction, include the page URL and supporting details so it can be reviewed.</p>"),
+            "editorial-policy": ("Editorial Policy", "<h1>Editorial Policy</h1><h2>Purpose</h2><p>We publish practical explainers for Indian households comparing kitchen layouts, appliances, ownership costs and everyday use.</p>"
+                "<h2>Evidence and product claims</h2><p>We aim to distinguish manufacturer specifications, general guidance and estimates. We do not invent test results, prices, ratings or product experiences. Where a claim depends on a specific model or current rule, verify it with the responsible manufacturer or authority.</p>"
+                "<h2>AI assistance and human responsibility</h2><p>AI tools may assist with drafting and editing. Automated checks are fallible and are not proof of factual accuracy. Drafts held for review are not public articles. Published information remains subject to correction.</p>"
+                "<h2>Affiliate independence</h2><p>Affiliate availability does not determine which products or options a guide recommends. We aim to explain decision criteria before presenting retailer links.</p>"
+                "<h2>Corrections</h2><p>Report suspected errors through our <a href=\"https://github.com/thetushardas/kitchen-lab/issues\">public issue page</a> with the page URL and supporting details.</p>"),
         }
         for slug, (t, b) in pages.items():
-            self.write(f"{slug}.html", self.shell(t, f'<main class="article">{b}</main>', t, f"{slug}.html"))
+            self.write(f"{slug}.html", self.shell(t, f'<main id="main" class="article">{b}</main>', t, f"{slug}.html"))
         self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
 
         # crawl files
         urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
                [self.abs(f"category/{_slug(k)}.html") for k in cats] + \
-               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact")] + \
+               [self.abs(f"{p}.html") for p in ("about", "privacy", "disclosure", "contact", "editorial-policy")] + \
                [self.abs("tools/")] + [self.abs(f"tools/{t['slug']}.html") for t in tools.TOOLS]
         self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                    + "".join(f"<url><loc>{E(x)}</loc></url>" for x in urls) + "</urlset>")
