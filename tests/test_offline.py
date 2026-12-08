@@ -52,7 +52,7 @@ cfg = json.loads((ROOT / "config.json").read_text()); cfg["monetization"]["amazo
 try:
     subprocess.run([sys.executable, "pipeline/run.py", "--build-only"], cwd=ROOT, env=env, check=True, capture_output=True)
     assert "tag=demo-21" in list((pub / "articles").glob("*.html"))[0].read_text()
-assert "As an Amazon Associate I earn from qualifying purchases" in list((pub / "articles").glob("*.html"))[0].read_text()
+    assert "As an Amazon Associate I earn from qualifying purchases" in list((pub / "articles").glob("*.html"))[0].read_text()
 finally:
     cfg["monetization"]["amazon_tag"] = ""; (ROOT / "config.json").write_text(json.dumps(cfg, indent=2))
 
