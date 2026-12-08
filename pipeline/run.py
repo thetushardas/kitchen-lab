@@ -9,9 +9,12 @@ sys.path.insert(0, str(ROOT))
 from pipeline import llm, quality, research, site  # noqa: E402
 
 ART, REJ, REVIEW, STATE = (ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/review", ROOT / "content/state.json")
-SYSTEM = ("You are a careful senior editor for a consumer-advice publication. You write plain, useful, "
-          "honest guidance. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
-          "or personal experience. You never claim to have tested or used a product. Reply with one JSON object only.")
+CATEGORIES = ("Food & Cooking", "Cleaning & Care", "Home Management", "Interiors & Decor", "Smart Kitchen", "Everyday Help")
+SYSTEM = ("You are a careful senior editor for a practical home and everyday-living publication. You write plain, useful, "
+          "honest guidance for Indian households. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
+          "or personal experience. You never claim to have tested or used a product. Never recommend mixing cleaning chemicals; "
+          "include label-following and ventilation cautions where relevant. Avoid medical, legal, electrical or structural instructions "
+          "beyond safe general guidance. Reply with one JSON object only.")
 
 
 def load_config():
@@ -77,10 +80,14 @@ Existing articles (do not duplicate): {others}
 
 Requirements:
 - {conf['minimum_words']}-{conf['maximum_words']} words. Start with a 2-3 sentence direct answer, then 4-6 <h2> sections with practical, specific, actionable guidance.
-- Include a decision framework or checklist (<ul>/<ol>), common mistakes, and a final <h2> 'What to verify before you decide' covering the limits of this guide.
+- Match the subject to its category: food/cooking, cleaning/laundry, household routines/budgets, interior decoration, kitchen appliances, or everyday how-to.
+- Include a useful checklist or decision framework, common mistakes, and a final <h2> 'What to verify before you decide' covering limitations.
+- For recipes, clearly label quantities and timings as practical starting points, include safe handling/storage reminders where relevant, and never make health or nutrition treatment claims.
+- For cleaning, never recommend mixing products; explicitly warn against mixing bleach with acids or ammonia and follow product labels and ventilation instructions.
+- For decor, distinguish inspiration from measured layout advice; remind readers to check dimensions and test physical colour samples.
 - Neutral advisory voice ("you"). No first-person experience, no claims of testing.
-- Do NOT include specific prices, currency amounts, percentages, statistics, named studies, brand rankings or model specifications.
-- You may name product CATEGORIES (e.g. "750W mixer grinder") but not invent brand/model facts.
+- Do NOT include invented prices, currency amounts, percentages, statistics, named studies, brand rankings or model specifications.
+- You may name product CATEGORIES but not invent brand/model facts. No dangerous DIY, electrical, plumbing, structural or chemical instructions.
 - No filler, no clichés, no keyword stuffing. HTML tags allowed: h2,h3,p,ul,ol,li,strong,em,table,tr,th,td,blockquote. No h1.
 Return JSON: {{"title":"clear, 40-80 chars","slug":"kebab-case","meta_description":"110-155 chars",
 "content_html":"...","products":[{{"label":"short link text e.g. 'Compare mixer grinders'","query":"generic shopping search e.g. mixer grinder 750W"}}]}}
