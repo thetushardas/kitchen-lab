@@ -29,7 +29,16 @@ def load_config():
 
 
 def load_articles():
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
+    published = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
+    pending = []
+    for p in sorted(REVIEW.glob("*.json")):
+        try:
+            draft = json.loads(p.read_text(encoding="utf-8"))
+            if draft.get("article"):
+                pending.append(draft["article"])
+        except (OSError, ValueError):
+            continue
+    return published + pending
 
 
 def load_state():
