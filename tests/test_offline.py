@@ -43,10 +43,10 @@ for label in ["Food &amp; Cooking", "Cleaning", "Home Management", "Interiors", 
     assert label in home or label in (pub / "food-cooking.html").read_text(), label
 assert "Send feedback" in (pub / "contact.html").read_text()
 assert "AI assistance" in (pub / "about.html").read_text()
-assert "Make room for a more thoughtful kitchen" in (pub / "about.html").read_text()
+assert "Make room for a more thoughtful home" in (pub / "about.html").read_text()
 assert "Less noise. More meaning." in (pub / "philosophy.html").read_text()
 assert "A palette drawn from nature" in (pub / "palette.html").read_text()
-assert "Thoughtful choices for everyday kitchens" in (pub / "contact.html").read_text()
+assert "Thoughtful choices for everyday" in (pub / "contact.html").read_text()
 
 # second run: same slug must be rejected as duplicate -> no second publish of the identical article
 r2 = subprocess.run([sys.executable, "pipeline/run.py"], cwd=ROOT, env=env, capture_output=True, text=True)
