@@ -59,9 +59,11 @@ def plan_topics(conf, existing, leads, n=6):
 Already published (do NOT repeat or closely overlap):\n{titles}
 Inspiration, recent public headlines (ideas only, do not copy):\n{chr(10).join('- ' + l for l in leads) or '(none)'}
 Seed ideas you may draw on: {', '.join(conf.get('seed_topics', []))}
-Pick evergreen topics that answer a specific real question a reader would search, where careful general advice is genuinely useful
-and no first-hand testing is needed. Avoid news, medical/legal advice, and 'best X under <price>' lists.
-Return JSON: {{"topics":[{{"question":"the reader question","category":"one of 3-5 broad categories, 1-3 words, reuse names across topics"}}]}}"""
+Pick evergreen topics across the full site, not just appliances. Rotate fairly across these six exact categories:
+Food & Cooking; Cleaning & Care; Home Management; Interiors & Decor; Smart Kitchen; Everyday Help.
+Topics must answer a specific real question an Indian household would search. Use practical, safe, actionable guidance.
+Avoid medical/legal advice, unsupported product claims, dangerous chemical-mixing instructions, and 'best X under <price>' lists.
+Return JSON: {{"topics":[{{"question":"the reader question","category":"one of the six exact category names above"}}]}}"""
     d = llm.json_call(conf, SYSTEM, prompt, max_tokens=1500, temperature=0.8)
     return [t for t in d.get("topics", []) if t.get("question")][:n]
 
