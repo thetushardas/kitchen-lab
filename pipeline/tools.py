@@ -86,7 +86,7 @@ document.getElementById("go").addEventListener("click",run);run();"""
 
 TOOLS.extend([
     {"slug": "air-fryer-electricity-cost", "title": "Air fryer electricity cost calculator",
-     "desc": "Estimate monthly air-fryer electricity use from rated watts, minutes per day and your electricity tariff.",
+     "desc": "Estimate monthly air-fryer electricity use from rated watts, minutes per day and your tariff. This assumes full rated power; thermostat cycling can make actual use lower.",
      "html": _page(
          '<div class="row">' + _field("w", "Rated power (watts)", 1500) + _field("minutes", "Minutes used per day", 30) + '</div>'
          + '<div class="row">' + _field("days", "Days used per month", 30) + _field("tariff", "Your electricity price (₹ per unit)", 8) + '</div>', AIRFRYER_JS)},
