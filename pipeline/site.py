@@ -5,24 +5,24 @@ from pathlib import Path
 
 E = html.escape
 
-CSS = """:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2430;--muted:#667085;--line:#e6e2d8;--accent:#b4491f;--accent2:#fdf0e9}
-@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1b1f26;--ink:#eceff4;--muted:#9aa4b2;--line:#2b313b;--accent:#f08a5d;--accent2:#2a211d}}
+CSS = """:root{--bg:#f6f5ef;--card:#fffefa;--ink:#172b25;--muted:#66766e;--line:#dfe5dc;--accent:#245b46;--accent2:#eaf1e9}
+@media(prefers-color-scheme:dark){:root{--bg:#14231d;--card:#1c3028;--ink:#f0f3ec;--muted:#b3c2b7;--line:#344a3e;--accent:#9fc6a9;--accent2:#263d31}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}
 a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .top{border-bottom:1px solid var(--line);background:var(--card)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap;font-family:system-ui,sans-serif}
-.brand{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
-.links a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
-.hero{padding:54px 0 26px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;color:var(--accent);letter-spacing:-.02em}
+.links a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:650}.links a:hover{color:var(--accent)}
+.hero{padding:64px 0 34px}.hero h1{max-width:780px;letter-spacing:-.035em}.hero p{font-family:system-ui,sans-serif;font-size:17px}.hero:after{content:"";display:block;width:64px;height:4px;background:var(--accent);border-radius:8px;margin-top:26px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
 .hero p{color:var(--muted);max-width:640px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding:18px 0 50px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-family:system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;font-family:system-ui,sans-serif;box-shadow:0 8px 28px rgba(25,55,40,.045);transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(25,55,40,.09)}
 .card h2,.card h3{font-family:Georgia,serif;font-size:20px;line-height:1.3;margin:6px 0 8px}
 .card h2 a,.card h3 a{color:var(--ink);text-decoration:none}.card p{color:var(--muted);font-size:15px;margin:0}
 .tag{display:inline-block;font:700 12px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);text-decoration:none}
 .meta{color:var(--muted);font:14px system-ui}
-.article{max-width:740px;margin:0 auto;padding:36px 20px 60px}.article h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:8px 0 10px}
+.article{max-width:740px;margin:0 auto;padding:42px 20px 64px}.article p,.article li{line-height:1.8}.article h2{color:var(--accent)}.article h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:8px 0 10px}
 .article h2{margin-top:2em;font-size:26px;line-height:1.3}.article h3{margin-top:1.6em;font-size:21px}
 .article table{border-collapse:collapse;width:100%;font:15px system-ui;display:block;overflow-x:auto}
 .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
@@ -30,7 +30,7 @@ a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .box{background:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:32px 0;font-family:system-ui,sans-serif;font-size:15px}
 .box ul{margin:8px 0 8px 18px;padding:0}.calc label{display:block;font:600 14px system-ui;margin:14px 0 4px}.calc input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px system-ui}.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.calc .row{grid-template-columns:1fr}}.result{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--accent2);border:1px solid var(--line);font:16px/1.6 system-ui}.result b{font-size:22px}
 .small{font:13px/1.5 system-ui;color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0;font:14px/1.6 system-ui;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0;font:14px/1.6 system-ui;color:var(--muted)}
 footer a{color:var(--muted);margin-right:16px}"""
 
 
