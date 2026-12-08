@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import llm, quality, research, site  # noqa: E402
 
-ART, REJ, STATE = ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/state.json"
+ART, REJ, REVIEW, STATE = (ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/review", ROOT / "content/state.json")
 SYSTEM = ("You are a careful senior editor for a consumer-advice publication. You write plain, useful, "
           "honest guidance. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
           "or personal experience. You never claim to have tested or used a product. Reply with one JSON object only.")
@@ -136,7 +136,7 @@ def main():
     build_only = "--build-only" in sys.argv
     conf = load_config()
     existing, state = load_articles(), load_state()
-    log, published, rejected = [], 0, 0
+    log, published, rejected, staged = [], 0, 0, 0
 
     if not build_only:
         target = int(conf["articles_per_run"])
