@@ -18,10 +18,12 @@
   },
   "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
   "rss_queries": [
-    "air fryer India buying guide capacity electricity use safety",
-    "air fryer cooking cleaning maintenance Indian food",
-    "kitchen appliances India safety BIS certification",
-    "small Indian kitchen organisation and appliance planning"
+    "Indian home cooking recipes meal planning food storage kitchen skills",
+    "home cleaning routines laundry stain care bathroom kitchen cleaning India",
+    "household management organisation grocery budgets pantry maintenance India",
+    "Indian apartment interior decoration room makeover colours curtains lighting",
+    "kitchen appliances buying guides energy use maintenance India",
+    "everyday home how-to guides hosting seasonal home care checklists India"
   ],
   "seed_topics": [
     "simple Indian weekly meal planning for a working household",
