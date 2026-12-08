@@ -11,6 +11,8 @@ from pipeline import quality
 
 # unit: quality gate catches the things it should
 conf = json.loads((ROOT / "config.json").read_text())
+conf["auto_publish"] = True
+(ROOT / "config.json").write_text(json.dumps(conf, indent=2))
 bad = {"title": "A reasonable article title here", "slug": "x", "html": "<h2>a</h2><p>We tested it and it costs \u20b9500, 40% better.</p>"}
 probs = quality.check(bad, conf, [])
 assert any("Too short" in p for p in probs) and any("currency" in p for p in probs) and any("percentage" in p for p in probs) and any("first-hand" in p for p in probs), probs
@@ -49,7 +51,7 @@ finally:
     cfg["monetization"]["amazon_tag"] = ""; (ROOT / "config.json").write_text(json.dumps(cfg, indent=2))
 
 # calculators: pages exist and the JS maths is right (run in node)
-for t in ["lpg-vs-induction-cost", "appliance-electricity-cost", "true-cost-of-ownership"]:
+for t in ["lpg-vs-induction-cost", "appliance-electricity-cost", "true-cost-of-ownership", "air-fryer-electricity-cost", "air-fryer-capacity-planner"]:
     assert (pub / "tools" / f"{t}.html").exists(), t
 assert (pub / "tools/index.html").exists()
 assert "Free calculators" in page and "/shop/tools/" in page
