@@ -1,8 +1,8 @@
-# NichePilot Cloud — autonomous niche content site
+# NichePilot Cloud — home and everyday-living content site
 
-Runs entirely on GitHub (Actions + Pages). No server, no PC needed. See **SETUP.md**.
+Runs entirely on GitHub (Actions + Pages). No server, no PC needed. See **SETUP.md**. Practical Kitchen Lab covers six areas: Food & Cooking, Cleaning & Care, Home Management, Interiors & Decor, Smart Kitchen, and Everyday Help.
 
-- `config.json` — niche, quality limits, AI provider, monetization IDs
+- `config.json` — home/lifestyle editorial scope, quality limits, AI provider, monetization IDs
 - `pipeline/` — research, writing, quality gate, review loop, static site generator (Python stdlib only)
 - `pipeline/tools.py` — interactive calculators (original value for visitors and search engines)
 - `content/articles/` — published articles (JSON). `content/review/` — accepted AI drafts awaiting human approval. `content/rejected/` — drafts that failed checks
