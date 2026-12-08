@@ -139,7 +139,7 @@ class Site:
         search_script = """<script>(function(){var q=document.getElementById("guide-search"),cards=Array.from(document.querySelectorAll("#guide-grid .card")),s=document.getElementById("search-status");if(!q)return;q.addEventListener("input",function(){var term=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var match=!term||(card.getAttribute("data-search")||card.textContent.toLowerCase()).indexOf(term)!==-1;card.hidden=!match;if(match)shown++;});s.textContent=term?(shown+" guide"+(shown===1?"":"s")+" found"):"";});})();</script>"""
         self.write("index.html", self.shell(c["site_name"],
             f'<main id="main" class="wrap"><section class="hero"><h1>{E(c["tagline"])}</h1><p>Independent, practical explainers. No hype, no invented test results.</p>'
-            f'<div class="search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search appliances, kitchen planning, cleaning..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div><p style="margin-top:14px">{chips}</p></section><div class="grid" id="guide-grid">{grid}</div></main></main>' + search_script,
+            f'<div class="search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search appliances, kitchen planning, cleaning..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div><p style="margin-top:14px">{chips}</p></section><div class="grid" id="guide-grid">{grid}</div></main>' + search_script,
             c["tagline"], ""))
 
         # categories
