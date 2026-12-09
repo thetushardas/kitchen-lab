@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "question": "How do you clean and maintain an RO water purifier at home between service visits?",
+    "category": "Kitchen Maintenance"
+  },
+  "problems": [
+    "Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 6 column 3 (char 11436)"
+  ]
+}

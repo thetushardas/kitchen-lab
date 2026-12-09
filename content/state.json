@@ -1,13 +1,9 @@
 {
   "queue": [
     {
-      "question": "How do you clean and maintain an RO water purifier at home between service visits?",
-      "category": "Kitchen Maintenance"
-    },
-    {
       "question": "How do you keep kitchen cabinets clean and free from cockroaches?",
       "category": "Kitchen Maintenance"
     }
   ],
-  "consecutive_empty_runs": 1
+  "consecutive_empty_runs": 2
 }
