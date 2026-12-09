@@ -143,3 +143,5 @@ budget = (pub / "tools" / "monthly-household-budget.html").read_text()
 assert 'id="budget-calc"' in budget and 'id="income"' in budget
 pantry = (pub / "tools" / "pantry-inventory-tracker.html").read_text()
 assert 'id="pantry-add"' in pantry and 'localStorage' in pantry
+
+assert "amount*factor" in meal and "quantity not recognised" in meal, "recipe scaler must scale numeric quantities and explain unsupported formats"
