@@ -163,6 +163,52 @@ footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid va
  footer .wrap{gap:10px 16px}
 }
 
+
+/* Premium interaction and responsive finish */
+.home-discovery{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(270px,24vw));gap:12px}
+.home-discovery .mosaic-card{min-height:270px;isolation:isolate;transition:transform .28s ease,filter .28s ease}
+.home-discovery .mosaic-card:before{z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(18,29,22,.82),rgba(18,29,22,.08) 82%)}
+.home-discovery .mosaic-card:hover{transform:translateY(-3px);filter:saturate(1.06)}
+.home-discovery .mosaic-card:focus-visible,.hero-button:focus-visible,.hero-text-link:focus-visible,.underlink:focus-visible,.visual-btn:focus-visible,.links a:focus-visible{outline:3px solid #a6b99b;outline-offset:4px}
+.home-discovery .mosaic-food{background-image:url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-clean{background-image:url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-manage{background-image:url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-interior{background-image:url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-smart{background-image:url("https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-help{background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85");background-position:center}
+.home-discovery .mosaic-card em{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.65)}
+.editorial-grid .card{min-width:0}
+.editorial-grid .card-image{display:block;position:relative}
+.editorial-grid .card-image:focus-visible{outline:3px solid #6e8065;outline-offset:4px}
+.editorial-grid .card-copy h3 a{display:inline;text-decoration-thickness:1px;text-underline-offset:5px}
+.editorial-grid .card-copy h3 a:hover{text-decoration:underline}
+.topic-feature-grid .feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s ease,background .22s ease}
+.topic-feature-grid .feature:hover{transform:translateY(-3px)}
+.topic-feature-grid .feature a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 5px;border-bottom:1px solid #8c9a83}
+.topic-feature-grid .feature a:focus-visible{outline:3px solid #6e8065;outline-offset:4px}
+.topic-photo img,.feature-story-image img{display:block}
+.search-status:empty{display:none}
+@media(max-width:900px){
+ .home-discovery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,260px)}
+ .home-hero{min-height:540px}
+ .topic-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .home-discovery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,230px);gap:9px}
+ .home-discovery .mosaic-card{min-height:230px;padding:18px}
+ .home-discovery .mosaic-card strong{font-size:clamp(22px,6vw,30px)}
+ .home-discovery .mosaic-card span{font-size:8px;letter-spacing:.12em}
+ .home-discovery .mosaic-card em{font-size:9px;line-height:1.4}
+ .editorial-grid{grid-template-columns:1fr;gap:34px}
+ .editorial-grid .card-image{height:250px}
+ .topic-feature-grid{grid-template-columns:1fr;gap:10px}
+ .topic-feature-grid .feature{min-height:210px}
+ .hero-actions{flex-wrap:wrap;gap:16px}
+ .home-hero{min-height:610px}
+ .intro-strip{padding-top:42px;padding-bottom:46px}
+ .editorial-section{padding-top:52px}
+}
+
 /* Premium editorial redesign — photographic, restrained and responsive */
 :root{--bg:#f5f3ec;--surface:#faf9f4;--paper:#fffdf8;--ink:#26372e;--muted:#747b70;--line:#e5e2d8;--accent:#6e8065;--accent-deep:#354b3a;--accent-soft:#e8ebdf;--sage:#dce2d2;--sand:#e9e0d1;--shadow:0 18px 50px rgba(38,55,46,.08);--serif:"Iowan Old Style",Baskerville,"Palatino Linotype",Georgia,serif}
 body{background:#f5f3ec;color:#26372e;letter-spacing:0}
