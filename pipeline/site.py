@@ -352,6 +352,11 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 @media(max-width:760px){.visual-wrap{padding-top:12px}.page-index{padding:8px 0 16px;font-size:8px}.about-opening,.philosophy-hero,.palette-intro,.collection-hero,.contact-hero,.topic-hero{grid-template-columns:1fr;gap:28px;padding:45px 0 55px}.about-copy h1,.philosophy-hero h1,.palette-intro h1,.collection-hero h1,.contact-hero h1{font-size:51px}.about-image{height:390px}.manifesto{padding:65px 25px}.about-values,.about-bottom,.palette-notes{grid-template-columns:1fr;gap:24px;padding:55px 22px}.about-bottom .underlink{grid-column:1}.philosophy-image,.collection-image{height:360px}.philosophy-columns,.collection-list{grid-template-columns:1fr;gap:12px;padding:45px 0}.philosophy-columns article{padding:20px 4px}.journal-heading{display:block;padding:45px 0 35px}.journal-heading h1{font-size:52px}.journal-heading>p{margin-top:18px}.journal-feature{grid-template-columns:1fr}.journal-feature>img{min-height:280px;height:280px}.journal-index{padding:50px 0}.journal-row{grid-template-columns:35px 1fr;gap:12px}.journal-row>a{grid-column:2}.process-hero{padding:45px 0 30px}.process-hero h1{font-size:52px}.process-image{height:280px}.process-steps{padding:10px 0 60px}.process-steps article{grid-template-columns:35px 1fr;gap:12px}.process-steps em{grid-column:2}.palette-board{grid-template-columns:repeat(2,1fr);padding:10px 0 50px}.palette-chip{height:160px}.palette-image{height:290px}.collection-list>a{min-height:240px}.contact-hero{padding:55px 0 65px}.contact-panel{padding:28px 22px}.contact-foot,.visual-footer{flex-wrap:wrap;font-size:9px}.topic-hero{padding:45px 0 50px}.topic-copy h1{font-size:54px}.topic-photo{height:330px}.topic-intro{grid-template-columns:1fr;gap:15px;padding:40px 23px}.topic-explore{padding:50px 0}.topic-heading{display:block}.topic-heading h2{font-size:38px}.topic-feature-grid{grid-template-columns:1fr;gap:10px}.topic-feature-grid .feature{min-height:210px}.topic-feature-grid .feature h3{margin-top:25px}.topic-tools{display:block;padding:38px 24px}.topic-tools .visual-btn{margin-top:18px}}
 
 
+/* Active navigation state and readable glass treatment */
+.links a[aria-current="page"]{color:var(--accent-deep);background:var(--accent-soft);font-weight:750}
+.topic-tools{background:#354b3a!important;color:#f6f3e9!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.topic-tools h2{color:#f6f3e9}
+.topic-tools p{color:#e1e5d9}
 /* Premium glass surfaces and restrained motion */
 .top{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%)}
 .card,.topic-feature-grid .feature,.topic-tools,.contact-panel{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);border:1px solid color-mix(in srgb,var(--line) 72%,transparent);box-shadow:0 18px 48px rgba(24,42,31,.075)}
@@ -405,6 +410,19 @@ class Site:
         ver = (f'<meta name="google-site-verification" content="{E(c["google_site_verification"])}">'
                if c.get("google_site_verification") else "")
         full_title = f"{title} | {c['site_name']}" if title != c["site_name"] else title
+        nav_items = [
+            ("food-cooking.html", "Food &amp; Cooking"),
+            ("cleaning-care.html", "Cleaning"),
+            ("home-management.html", "Home Management"),
+            ("interiors-decor.html", "Interiors"),
+            ("smart-kitchen.html", "Appliances"),
+            ("everyday-help.html", "Everyday Help"),
+            ("tools/", "Tools"),
+        ]
+        nav_links = ""
+        for target, label in nav_items:
+            current = ' aria-current="page"' if path == target else ""
+            nav_links += f'<a href="{self.u(target)}"{current}>{label}</a>'
         return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(full_title)}</title><meta name="description" content="{E(desc)}">
@@ -413,7 +431,7 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Explore the site"><a href="{self.u('food-cooking.html')}">Food &amp; Cooking</a><a href="{self.u('cleaning-care.html')}">Cleaning</a><a href="{self.u('home-management.html')}">Home Management</a><a href="{self.u('interiors-decor.html')}">Interiors</a><a href="{self.u('smart-kitchen.html')}">Appliances</a><a href="{self.u('everyday-help.html')}">Everyday Help</a><a href="{self.u('tools/')}">Tools</a></nav></div></header>
+<nav class="links" aria-label="Explore the site">{nav_links}</nav></div></header>
 {body}
 <footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
