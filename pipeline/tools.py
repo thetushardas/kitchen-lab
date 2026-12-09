@@ -152,3 +152,95 @@ TOOLS.extend([
  {"slug":"recipe-serving-scaler","title":"Recipe serving and ingredient scaler","desc":"Scale your ingredient list for a different number of people without losing the original quantities.","html":MEAL_PLANNER_HTML},
  {"slug":"weekly-cleaning-checklist","title":"Weekly home cleaning checklist","desc":"A simple reusable household checklist for kitchen, bathroom, laundry and everyday upkeep. Progress is stored locally in this browser.","html":CLEANING_PLANNER_HTML},
 ])
+
+
+ROOM_PLANNER_HTML = """
+<div class="calc">
+ <p>Check whether key furniture pieces fit within your room's measured floor area. This is a simple footprint check, not a construction drawing.</p>
+ <div class="row"><div><label for="room-l">Room length (ft)</label><input id="room-l" type="number" min="0.1" step="0.1" value="16"></div><div><label for="room-w">Room width (ft)</label><input id="room-w" type="number" min="0.1" step="0.1" value="14"></div></div>
+ <div class="row"><div><label for="furn-l">Furniture length (ft)</label><input id="furn-l" type="number" min="0.1" step="0.1" value="8"></div><div><label for="furn-w">Furniture depth (ft)</label><input id="furn-w" type="number" min="0.1" step="0.1" value="2"></div></div>
+ <button id="room-check" type="button">Check footprint</button><div class="result" id="room-result" aria-live="polite"></div>
+ <p class="small">Allow circulation and door/window clearance. Measure the actual item, skirting, door swing and passage before buying.</p>
+</div>
+<script>
+(function(){document.getElementById('room-check').addEventListener('click',function(){
+ var rl=+document.getElementById('room-l').value,rw=+document.getElementById('room-w').value,fl=+document.getElementById('furn-l').value,fw=+document.getElementById('furn-w').value,o=document.getElementById('room-result');
+ if(!(rl>0&&rw>0&&fl>0&&fw>0)){o.textContent='Enter positive room and furniture measurements.';return;}
+ var room=rl*rw,item=fl*fw,ratio=item/room*100;
+ o.innerHTML='<strong>Room area: '+room.toFixed(1)+' sq ft</strong><br>Furniture footprint: '+item.toFixed(1)+' sq ft ('+ratio.toFixed(1)+'% of floor area).<br>Remaining floor area by simple subtraction: '+(room-item).toFixed(1)+' sq ft.';
+ if(fl>rl||fw>rw){o.innerHTML+='<p><strong>Warning:</strong> One orientation does not fit. Check the rotated orientation and real clearances.</p>';}
+ else{o.innerHTML+='<p class="small">The footprint fits the room dimensions in at least one orientation; this does not guarantee a usable layout.</p>';}
+});})();
+</script>
+"""
+
+PAINT_PLANNER_HTML = """
+<div class="calc">
+ <p>Estimate paint quantity from measured wall area. Deduct large openings and use the coverage rate printed on your paint product.</p>
+ <div class="row"><div><label for="wall-l">Total wall length (ft)</label><input id="wall-l" type="number" min="0" step="0.1" value="42"></div><div><label for="wall-h">Wall height (ft)</label><input id="wall-h" type="number" min="0" step="0.1" value="9"></div></div>
+ <div class="row"><div><label for="open-area">Doors/windows area to deduct (sq ft)</label><input id="open-area" type="number" min="0" step="0.1" value="45"></div><div><label for="coats">Number of coats</label><input id="coats" type="number" min="1" step="1" value="2"></div></div>
+ <div><label for="coverage">Product coverage (sq ft per litre per coat)</label><input id="coverage" type="number" min="1" step="1" value="100"></div>
+ <button id="paint-calc" type="button">Estimate paint</button><div class="result" id="paint-result" aria-live="polite"></div>
+ <p class="small">Actual coverage varies with surface, putty, primer, texture, application and product. Add a practical allowance and confirm with the paint manufacturer or contractor.</p>
+</div>
+<script>
+(function(){document.getElementById('paint-calc').addEventListener('click',function(){
+ var l=+document.getElementById('wall-l').value,h=+document.getElementById('wall-h').value,d=+document.getElementById('open-area').value,c=+document.getElementById('coats').value,r=+document.getElementById('coverage').value,o=document.getElementById('paint-result'),area=l*h-d;
+ if(!(l>0&&h>0&&d>=0&&c>0&&r>0&&area>0)){o.textContent='Check measurements, openings, coats and product coverage.';return;}
+ var litres=area*c/r;
+ o.innerHTML='<strong>Paintable wall area: '+area.toFixed(1)+' sq ft</strong><br>Estimated paint: '+litres.toFixed(2)+' litres for '+c+' coat(s).';
+});})();
+</script>
+"""
+
+BUDGET_PLANNER_HTML = """
+<div class="calc">
+ <p>Enter your monthly household spending to compare it with take-home income. Values remain in this browser session only.</p>
+ <div class="row"><div><label for="income">Monthly take-home income (₹)</label><input id="income" type="number" min="0" value="60000"></div><div><label for="housing">Rent / home EMI (₹)</label><input id="housing" type="number" min="0" value="10000"></div></div>
+ <div class="row"><div><label for="food">Groceries and food (₹)</label><input id="food" type="number" min="0" value="10000"></div><div><label for="bills">Bills and utilities (₹)</label><input id="bills" type="number" min="0" value="4000"></div></div>
+ <div class="row"><div><label for="transport">Transport (₹)</label><input id="transport" type="number" min="0" value="4000"></div><div><label for="emi">Other EMIs / debt (₹)</label><input id="emi" type="number" min="0" value="12000"></div></div>
+ <div class="row"><div><label for="family">Family, health and childcare (₹)</label><input id="family" type="number" min="0" value="10000"></div><div><label for="other">Other spending and savings (₹)</label><input id="other" type="number" min="0" value="5000"></div></div>
+ <button id="budget-calc" type="button">Calculate monthly balance</button><div class="result" id="budget-result" aria-live="polite"></div>
+ <p class="small">A planning aid, not financial advice. Include irregular annual expenses separately so the monthly picture is realistic.</p>
+</div>
+<script>
+(function(){document.getElementById('budget-calc').addEventListener('click',function(){
+ var ids=['income','housing','food','bills','transport','emi','family','other'],v=ids.map(function(id){return +document.getElementById(id).value;}),o=document.getElementById('budget-result');
+ if(v.some(function(n){return !Number.isFinite(n)||n<0;})){o.textContent='Enter valid non-negative amounts.';return;}
+ var spent=v.slice(1).reduce(function(a,b){return a+b;},0),balance=v[0]-spent,fmt=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+ o.innerHTML='<strong>Monthly income: '+fmt(v[0])+'</strong><br>Planned outgoings: '+fmt(spent)+'<br><strong>Balance: '+fmt(balance)+'</strong><p class="small">'+(balance<0?'Your planned spending is above income. Review flexible costs and debt commitments.':balance===0?'Your budget is fully allocated. There is no unallocated buffer.':'This is your unallocated amount before irregular expenses.')+'</p>';
+});})();
+</script>
+"""
+
+PANTRY_TRACKER_HTML = """
+<div class="calc">
+ <p>Add pantry items and use the date field to keep track of best-before or use-by dates. Data is stored only in this browser on this device.</p>
+ <div class="row"><div><label for="pantry-name">Item</label><input id="pantry-name" type="text" maxlength="60" placeholder="e.g. rice"></div><div><label for="pantry-date">Date to check</label><input id="pantry-date" type="date"></div></div>
+ <button id="pantry-add" type="button">Add pantry item</button>
+ <div id="pantry-items" class="result" aria-live="polite">No items added yet.</div>
+ <button id="pantry-clear" type="button">Clear pantry list</button>
+ <p class="small">Use the manufacturer's storage instructions. Do not rely on this list to determine whether food is safe; inspect packaging and follow food-safety guidance.</p>
+</div>
+<script>
+(function(){
+ var key='pkl-pantry-v1',items=[];
+ try{var old=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(old))items=old.filter(function(x){return x&&typeof x.name==='string'&&typeof x.date==='string';});}catch(e){}
+ var root=document.getElementById('pantry-items');
+ function save(){try{localStorage.setItem(key,JSON.stringify(items));}catch(e){}render();}
+ function render(){if(!items.length){root.textContent='No items added yet.';return;}
+ root.innerHTML='<ul>'+items.map(function(x,i){var safe=x.name.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});return '<li>'+safe+' — check date: '+x.date+' <button type="button" data-remove="'+i+'" style="margin:4px">Remove</button></li>';}).join('')+'</ul>';
+ [].slice.call(root.querySelectorAll('[data-remove]')).forEach(function(b){b.addEventListener('click',function(){items.splice(+b.getAttribute('data-remove'),1);save();});});
+ }
+ document.getElementById('pantry-add').addEventListener('click',function(){var name=document.getElementById('pantry-name').value.trim(),date=document.getElementById('pantry-date').value;if(!name||!date){root.textContent='Enter an item name and a date.';return;}items.push({name:name,date:date});document.getElementById('pantry-name').value='';save();});
+ document.getElementById('pantry-clear').addEventListener('click',function(){items=[];save();});render();
+})();
+</script>
+"""
+
+TOOLS.extend([
+ {"slug":"room-furniture-footprint","title":"Room and furniture footprint planner","desc":"Compare a furniture footprint with room measurements before planning a layout or buying an item.","html":ROOM_PLANNER_HTML},
+ {"slug":"wall-paint-estimator","title":"Wall paint quantity estimator","desc":"Estimate paint volume from measured wall area, openings, coats and the product's stated coverage.","html":PAINT_PLANNER_HTML},
+ {"slug":"monthly-household-budget","title":"Monthly household budget planner","desc":"Compare monthly take-home income with home, food, bills, transport, EMIs and family spending.","html":BUDGET_PLANNER_HTML},
+ {"slug":"pantry-inventory-tracker","title":"Pantry inventory and date tracker","desc":"Keep a simple on-device list of pantry items and dates to check.","html":PANTRY_TRACKER_HTML},
+])
