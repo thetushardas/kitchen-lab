@@ -624,7 +624,7 @@ class Site:
             '<section class="concept-latest"><div class="concept-latest-head"><div><span class="concept-kicker">THE LATEST FROM THE JOURNAL</span><h2>Useful ideas.<br><em>Clearly explained.</em></h2></div><div class="concept-search"><label for="guide-search">LOOKING FOR SOMETHING?</label><input id="guide-search" type="search" placeholder="Search recipes, cleaning, appliances..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div></div><div class="grid editorial-grid" id="guide-grid">{grid}</div></section>'
             '<section class="concept-tools"><div><span class="concept-kicker">THOUGHTFUL, NOT COMPLICATED</span><h2>Make the numbers<br><em>work for you.</em></h2><p>Simple calculators and planners to help compare costs, plan a room, scale a recipe and organise the everyday.</p><a href="' + self.u("tools/") + '">Explore all practical tools ↗</a></div><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85" alt="A thoughtfully organised kitchen workspace"></section>'
             '<section class="concept-signoff"><span>THE PRACTICAL KITCHEN LAB</span><p>Less noise. <i>More considered living.</i></p><a href="' + self.u("about.html") + '">A little about us ↗</a></section></main>'
-            + """ + search_script)
+            + search_script)
         self.write("index.html", self.shell(c["site_name"], body, c["tagline"], ""))
 
         # categories
