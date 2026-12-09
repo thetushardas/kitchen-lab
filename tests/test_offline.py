@@ -122,3 +122,12 @@ assert len(list((ROOT / "content/review").glob("*.json"))) == 1, "same pending a
 assert "REJECTED" in r4.stdout
 
 print("ALL TESTS PASSED")
+
+# Everyday home tools are generated and expose their expected interactive controls.
+for slug in ["recipe-serving-scaler", "weekly-cleaning-checklist"]:
+    tool_page = pub / "tools" / (slug + ".html")
+    assert tool_page.exists(), slug
+meal = (pub / "tools" / "recipe-serving-scaler.html").read_text()
+assert 'id="serves"' in meal and 'id="ingredients"' in meal and 'id="scale"' in meal
+clean = (pub / "tools" / "weekly-cleaning-checklist.html").read_text()
+assert 'id="clean-list"' in clean and 'localStorage' in clean and 'clean-reset' in clean
