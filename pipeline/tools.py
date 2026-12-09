@@ -115,7 +115,15 @@ btn.addEventListener('click',function(){
  var out=document.getElementById('meal-out');
  if(!(base>0&&target>0)||!lines.length){out.textContent='Enter positive serving counts and at least one ingredient.';return;}
  var factor=target/base;
- out.innerHTML='<strong>Scaled for '+target+' people (×'+factor.toFixed(2)+')</strong><ul>'+lines.map(function(line){return '<li>'+line.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'</li>';}).join('')+'</ul><p class="small">Multiply each listed quantity by '+factor.toFixed(2)+'. Review seasoning and cooking instructions separately.</p>';
+ function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function scale(line){
+   var m=line.match(/^\\s*(\\d+(?:\\.\\d+)?|\\d+\\s*\\/\\s*\\d+)\\s*(.*)$/);
+   if(!m)return esc(line)+' <span class="small">(quantity not recognised — adjust manually)</span>';
+   var raw=m[1].replace(/\\s/g,''),parts=raw.split('/'),amount=parts.length===2?(+parts[0]/+parts[1]):+raw;
+   if(!Number.isFinite(amount))return esc(line);
+   return (amount*factor).toFixed(2).replace(/\\.?0+$/,'')+' '+esc(m[2]);
+ }
+ out.innerHTML='<strong>Scaled for '+target+' people (×'+factor.toFixed(2)+')</strong><ul>'+lines.map(function(line){return '<li>'+scale(line)+'</li>';}).join('')+'</ul><p class="small">Leading numeric quantities and simple fractions are scaled. Adjust salt, spices and unrecognised quantities to taste; review cooking instructions separately.</p>';
 });
 })();
 </script>
