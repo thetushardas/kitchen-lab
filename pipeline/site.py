@@ -386,6 +386,101 @@ button,a,.mosaic-card{ -webkit-tap-highlight-color:transparent }
 @media(max-width:700px){.top{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.card,.topic-feature-grid .feature,.topic-tools,.contact-panel{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Independent homepage art direction: editorial, image-led, deliberately quiet */
+.concept-home{width:min(1320px,100%);padding-bottom:20px}
+.concept-home .top{background:#f8f6ef}
+.concept-home .concept-hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:5.5%;align-items:center;padding:64px 0 74px;min-height:620px}
+.concept-kicker{display:block;color:#7c876f;font:650 10px/1.5 var(--sans);letter-spacing:.19em;text-transform:uppercase}
+.concept-kicker i{font-style:normal;color:#a09f8e}
+.concept-hero-copy h1{max-width:560px;margin:28px 0 22px;color:#28382e;font:400 clamp(54px,6.5vw,86px)/.99 var(--serif);letter-spacing:-.058em}
+.concept-hero-copy h1 em,.concept-section-heading h2 em,.concept-latest h2 em,.concept-tools h2 em{color:#78886d;font-weight:400}
+.concept-hero-copy>p{max-width:410px;color:#72796e;font:17px/1.8 var(--sans)}
+.concept-hero-links{display:flex;align-items:center;gap:26px;margin-top:30px}
+.concept-primary{display:inline-flex;gap:28px;align-items:center;padding:15px 19px;background:#3f5945;color:#fff;text-decoration:none;font:650 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.concept-primary:hover{background:#293d30;color:#fff}
+.concept-secondary{color:#4c614d;font:650 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #aab39f;padding:0 0 7px}
+.concept-issue{display:flex;align-items:center;gap:13px;margin-top:72px;color:#879080;font:9px var(--sans);letter-spacing:.16em}
+.concept-issue span:first-child{font:italic 24px var(--serif);color:#73836b}
+.concept-hero-image{display:block;height:555px;position:relative;overflow:hidden;background:#d8d9cc}
+.concept-hero-image img{width:100%;height:100%;display:block;object-fit:cover}
+.concept-image-label{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:#f6f4eced;color:#53634e;font:9px var(--sans);letter-spacing:.12em}
+.concept-image-label b{font-weight:600}
+.concept-intro{display:grid;grid-template-columns:.65fr 1.35fr;gap:7%;align-items:start;padding:52px 8%;border-top:1px solid #dedfd4;border-bottom:1px solid #dedfd4}
+.concept-intro>span{padding-top:9px;color:#7b876f;font:650 9px var(--sans);letter-spacing:.17em}
+.concept-intro p{max-width:800px;margin:0;color:#36483a;font:clamp(25px,3.5vw,43px)/1.3 var(--serif);letter-spacing:-.025em}
+.concept-intro p i{color:#7a896e;font-weight:400}
+.concept-categories{padding:92px 0 78px}
+.concept-section-heading,.concept-latest-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}
+.concept-section-heading h2,.concept-latest h2{margin:15px 0 0;color:#2e4033;font:400 clamp(40px,5vw,62px)/1.02 var(--serif);letter-spacing:-.045em}
+.concept-section-heading>p{max-width:280px;margin:0 0 7px;color:#7b8075;font:13px/1.8 var(--sans)}
+.concept-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}
+.concept-category{display:flex;flex-direction:column;align-items:flex-start;color:#2d3c31;text-decoration:none;min-width:0}
+.concept-category img{display:block;width:100%;height:280px;object-fit:cover;margin-bottom:20px;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s}
+.concept-category:hover img{transform:scale(1.018);filter:saturate(1.07)}
+.concept-category>span{color:#879078;font:650 9px var(--sans);letter-spacing:.15em}
+.concept-category h3{margin:13px 0 16px;color:#2e4033;font:400 clamp(25px,2.6vw,33px)/1.1 var(--serif);letter-spacing:-.025em}
+.concept-category>b{margin-top:auto;color:#52694f;font:650 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #c5cbbd;padding-bottom:6px}
+.concept-latest{padding:75px 0 50px;border-top:1px solid #dedfd4}
+.concept-latest-head{align-items:end}
+.concept-search{width:min(360px,100%)}
+.concept-search label{display:block;margin-bottom:9px;color:#858b7d;font:650 9px var(--sans);letter-spacing:.15em}
+.concept-search input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #d9dbcf;border-radius:0;background:#fbfaf5;color:#354638;font:14px var(--sans)}
+.concept-home .editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.concept-home .editorial-grid .card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.concept-home .editorial-grid .card-image{height:225px;overflow:hidden}
+.concept-home .editorial-grid .card-image img{width:100%;height:100%;object-fit:cover}
+.concept-home .editorial-grid .card-copy{padding:17px 0}
+.concept-home .editorial-grid .card h3{font:400 25px/1.2 var(--serif)}
+.concept-home .editorial-grid .card p{font:13px/1.7 var(--sans)}
+.concept-tools{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:8%;margin:50px 0 80px;padding:55px 6%;background:#e8e9df}
+.concept-tools h2{margin:16px 0;color:#304235;font:400 clamp(38px,4.5vw,55px)/1.04 var(--serif)}
+.concept-tools p{max-width:410px;color:#70796d;font:13px/1.8 var(--sans)}
+.concept-tools a{display:inline-block;margin-top:13px;color:#435c43;font:650 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #aeb8a5;padding-bottom:7px}
+.concept-tools img{width:100%;height:330px;object-fit:cover}
+.concept-signoff{padding:48px 0 62px;text-align:center;border-top:1px solid #dedfd4}
+.concept-signoff>span{color:#84907b;font:9px var(--sans);letter-spacing:.18em}
+.concept-signoff p{margin:16px 0;color:#334536;font:clamp(30px,4vw,48px) var(--serif)}
+.concept-signoff p i{color:#7b896f;font-weight:400}
+.concept-signoff>a{color:#52694f;font:650 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+@media(max-width:800px){
+ .concept-home .concept-hero{grid-template-columns:1fr;gap:30px;padding:38px 0 48px;min-height:0}
+ .concept-hero-copy h1{font-size:clamp(52px,11vw,72px);max-width:570px}
+ .concept-hero-copy>p{font-size:15px}
+ .concept-issue{margin-top:38px}
+ .concept-hero-image{height:420px}
+ .concept-intro{grid-template-columns:1fr;gap:14px;padding:38px 5%}
+ .concept-categories{padding:62px 0 50px}
+ .concept-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 13px}
+ .concept-category img{height:230px}
+ .concept-section-heading,.concept-latest-head{display:block}
+ .concept-section-heading>p{margin-top:15px}
+ .concept-search{margin-top:25px}
+ .concept-home .editorial-grid{grid-template-columns:1fr 1fr}
+ .concept-tools{grid-template-columns:1fr;gap:25px;margin:35px 0 55px;padding:36px 25px}
+ .concept-tools img{height:260px}
+}
+@media(max-width:480px){
+ .concept-home{padding-left:17px;padding-right:17px}
+ .concept-home .concept-hero{padding-top:30px}
+ .concept-hero-copy h1{font-size:51px}
+ .concept-hero-image{height:330px}
+ .concept-issue{margin-top:32px}
+ .concept-intro{padding:32px 5%}
+ .concept-intro p{font-size:28px}
+ .concept-category-grid{gap:22px 11px}
+ .concept-category img{height:165px;margin-bottom:14px}
+ .concept-category>span{font-size:8px;letter-spacing:.09em}
+ .concept-category h3{font-size:22px;margin:10px 0 13px}
+ .concept-category>b{font-size:8px}
+ .concept-latest{padding-top:55px}
+ .concept-home .editorial-grid{grid-template-columns:1fr}
+ .concept-home .editorial-grid .card-image{height:230px}
+ .concept-tools{padding:30px 21px}
+ .concept-tools img{height:220px}
+ .concept-signoff{padding:38px 10px 48px}
+}
+
 """
 
 
@@ -514,15 +609,22 @@ class Site:
         chips = " ".join(f'<a class="tag" style="margin-right:14px" href="{self.u("category/" + _slug(k) + ".html")}">{E(k)}</a>' for k in cats)
         grid = "".join(self.card(a) for a in arts) or '<p class="meta">New practical guides are being prepared. Explore the topic rooms below.</p>'
         search_script = """<script>(function(){var q=document.getElementById("guide-search"),cards=Array.from(document.querySelectorAll("#guide-grid .card")),s=document.getElementById("search-status");if(!q)return;q.addEventListener("input",function(){var term=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var match=!term||(card.getAttribute("data-search")||card.textContent.toLowerCase()).indexOf(term)!==-1;card.hidden=!match;if(match)shown++;});s.textContent=term?(shown+" guide"+(shown===1?"":"s")+" found"):"";});})();</script>"""
-        hero_photo = "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1800&q=88"
-        body = (f'<main id="main" class="wrap premium-home"><section class="home-hero"><img class="home-hero-photo" src="{hero_photo}" alt="Light-filled kitchen with pale sage cabinetry, natural wood and soft daylight"><div class="home-hero-shade"></div><div class="home-hero-copy"><span class="eyebrow">A thoughtful home & everyday living journal · India</span><p class="hero-index">ISSUE 01 / THE EVERYDAY KITCHEN</p><h1>Make everyday living feel more considered.</h1><p class="hero-lede">Ideas, guides and tools for cooking, caring for your home, organising daily life and making every room feel more like yours.</p><div class="hero-actions"><a class="hero-button" href="{self.u("kitchen-planning.html")}">Explore the journal <span>↗</span></a><a class="hero-text-link" href="{self.u("about.html")}">Our point of view</a></div></div><div class="hero-caption">01 — A softer, more thoughtful home</div></section>'
-            '<section class="intro-strip"><div><span class="eyebrow">Practical knowledge, quietly presented</span><div class="search premium-search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search air fryers, storage, chimneys..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div></div><p>Not another product catalogue. A considered resource for Indian homes — from what is on the table to how every room is cared for.</p></section>'
-            '<section class="editorial-section"><div class="editorial-heading"><div><span class="eyebrow">Explore by intention</span><h2>A better everyday, in every room.</h2></div><p>Start with what you want to cook, clean, organise, improve or create.</p></div>'
-            '<div class="category-mosaic home-discovery"><a class="mosaic-card mosaic-food" href="' + self.u("food-cooking.html") + '"><span>01 / FOOD &amp; COOKING</span><strong>Cook well.<br>Eat happily.</strong><em>Recipes, meal plans &amp; food skills ↗</em></a><a class="mosaic-card mosaic-clean" href="' + self.u("cleaning-care.html") + '"><span>02 / CLEANING &amp; CARE</span><strong>A fresher home,<br>made manageable.</strong><em>Cleaning, laundry &amp; upkeep ↗</em></a><a class="mosaic-card mosaic-manage" href="' + self.u("home-management.html") + '"><span>03 / HOME MANAGEMENT</span><strong>Make everyday<br>life flow.</strong><em>Routines, budgets &amp; organisation ↗</em></a><a class="mosaic-card mosaic-interior" href="' + self.u("interiors-decor.html") + '"><span>04 / INTERIORS &amp; DECOR</span><strong>Make every room<br>feel like yours.</strong><em>Decor, colours &amp; room ideas ↗</em></a><a class="mosaic-card mosaic-smart" href="' + self.u("smart-kitchen.html") + '"><span>05 / SMART KITCHEN</span><strong>Choose tools<br>with confidence.</strong><em>Appliances, buying &amp; calculators ↗</em></a><a class="mosaic-card mosaic-help" href="' + self.u("everyday-help.html") + '"><span>06 / EVERYDAY HELP</span><strong>Find a way<br>through the little things.</strong><em>Checklists, hosting &amp; how-to guides ↗</em></a></div></section>'
-            '<section class="editorial-section latest-section"><div class="editorial-heading"><div><span class="eyebrow">The latest notes</span><h2>Useful things, thoughtfully explained.</h2></div><a class="underlink" href="' + self.u("journal.html") + '">View the journal ↗</a></div>'
-            f'<div class="grid editorial-grid" id="guide-grid">{grid}</div></section>'
-            '<section class="feature-story"><div class="feature-story-image"><img loading="lazy" src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1400&q=85" alt="Warm natural wood kitchen island and soft neutral cabinetry"></div><div class="feature-story-copy"><span class="eyebrow">A useful place to begin</span><h2>A better home begins with thoughtful everyday choices.</h2><p>Food, cleaning, organisation, comfort and thoughtful design all shape how a home feels to live in.</p><a class="underlink" href="{self.u("buying-guides.html")}">Read the buying approach ↗</a></div></section>'
-            '<section class="closing-note"><span class="eyebrow">The Practical Kitchen Lab</span><h2>Less noise. Better choices.</h2><p>Independent explainers, useful tools and practical ideas for everyday Indian homes.</p><a class="hero-button dark" href="' + self.u("tools/") + '">Explore the tools ↗</a></section></main>' + search_script)
+        hero_photo = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=88"
+        body = (f'<main id="main" class="wrap concept-home">'
+            '<section class="concept-hero"><div class="concept-hero-copy"><span class="concept-kicker">THE EVERYDAY HOME JOURNAL <i>— INDIA</i></span><h1>Make a little more room for <em>living well.</em></h1><p>Good food. A home that works. Thoughtful choices that make ordinary days easier.</p><div class="concept-hero-links"><a class="concept-primary" href="' + self.u("journal.html") + '">Explore the journal <b>↗</b></a><a class="concept-secondary" href="' + self.u("about.html") + '">Our approach</a></div><div class="concept-issue"><span>01</span><span>IDEAS FOR THE WAY WE LIVE NOW</span></div></div><a class="concept-hero-image" href="' + self.u("food-cooking.html") + '" aria-label="Explore food and home inspiration"><img src="' + hero_photo + '" alt="Sunlit contemporary home with warm natural materials"><span class="concept-image-label">A HOME, THOUGHTFULLY CONSIDERED <b>01 / 06</b></span></a></section>'
+            '<section class="concept-intro"><span>NOT JUST A KITCHEN WEBSITE.</span><p>A practical, inspiring guide to the <i>whole rhythm of home</i> — from the first cup of tea to the small details that make a space yours.</p></section>'
+            '<section class="concept-categories"><div class="concept-section-heading"><div><span class="concept-kicker">FIND YOUR STARTING POINT</span><h2>What would you like<br><em>to make better?</em></h2></div><p>Explore ideas by the part of everyday life you want to improve.</p></div>'
+            '<div class="concept-category-grid">'
+            '<a class="concept-category concept-food" href="' + self.u("food-cooking.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85" alt="Fresh colourful food and ingredients"><span>01 / FOOD &amp; COOKING</span><h3>Bring something<br>good to the table.</h3><b>Explore recipes ↗</b></a>'
+            '<a class="concept-category concept-clean" href="' + self.u("cleaning-care.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85" alt="Bright clean home interior"><span>02 / CLEANING &amp; CARE</span><h3>A calmer way<br>to care for home.</h3><b>Explore care ↗</b></a>'
+            '<a class="concept-category concept-manage" href="' + self.u("home-management.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" alt="Organised kitchen and home"><span>03 / HOME MANAGEMENT</span><h3>Make everyday<br>life flow.</h3><b>Explore routines ↗</b></a>'
+            '<a class="concept-category concept-interior" href="' + self.u("interiors-decor.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Warm thoughtfully decorated living room"><span>04 / INTERIORS &amp; DECOR</span><h3>Create a space<br>that feels like you.</h3><b>Explore interiors ↗</b></a>'
+            '<a class="concept-category concept-smart" href="' + self.u("smart-kitchen.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1000&q=85" alt="Modern practical kitchen"><span>05 / SMART KITCHEN</span><h3>Choose well.<br>Use with confidence.</h3><b>Explore appliances ↗</b></a>'
+            '<a class="concept-category concept-help" href="' + self.u("everyday-help.html") + '"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Comfortable welcoming home"><span>06 / EVERYDAY HELP</span><h3>Find answers<br>for the little things.</h3><b>Explore guides ↗</b></a></div></section>'
+            '<section class="concept-latest"><div class="concept-latest-head"><div><span class="concept-kicker">THE LATEST FROM THE JOURNAL</span><h2>Useful ideas.<br><em>Clearly explained.</em></h2></div><div class="concept-search"><label for="guide-search">LOOKING FOR SOMETHING?</label><input id="guide-search" type="search" placeholder="Search recipes, cleaning, appliances..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div></div><div class="grid editorial-grid" id="guide-grid">{grid}</div></section>'
+            '<section class="concept-tools"><div><span class="concept-kicker">THOUGHTFUL, NOT COMPLICATED</span><h2>Make the numbers<br><em>work for you.</em></h2><p>Simple calculators and planners to help compare costs, plan a room, scale a recipe and organise the everyday.</p><a href="' + self.u("tools/") + '">Explore all practical tools ↗</a></div><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85" alt="A thoughtfully organised kitchen workspace"></section>'
+            '<section class="concept-signoff"><span>THE PRACTICAL KITCHEN LAB</span><p>Less noise. <i>More considered living.</i></p><a href="' + self.u("about.html") + '">A little about us ↗</a></section></main>'
+            + """ + search_script)
         self.write("index.html", self.shell(c["site_name"], body, c["tagline"], ""))
 
         # categories
