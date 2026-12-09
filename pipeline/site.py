@@ -352,6 +352,16 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 @media(max-width:760px){.visual-wrap{padding-top:12px}.page-index{padding:8px 0 16px;font-size:8px}.about-opening,.philosophy-hero,.palette-intro,.collection-hero,.contact-hero,.topic-hero{grid-template-columns:1fr;gap:28px;padding:45px 0 55px}.about-copy h1,.philosophy-hero h1,.palette-intro h1,.collection-hero h1,.contact-hero h1{font-size:51px}.about-image{height:390px}.manifesto{padding:65px 25px}.about-values,.about-bottom,.palette-notes{grid-template-columns:1fr;gap:24px;padding:55px 22px}.about-bottom .underlink{grid-column:1}.philosophy-image,.collection-image{height:360px}.philosophy-columns,.collection-list{grid-template-columns:1fr;gap:12px;padding:45px 0}.philosophy-columns article{padding:20px 4px}.journal-heading{display:block;padding:45px 0 35px}.journal-heading h1{font-size:52px}.journal-heading>p{margin-top:18px}.journal-feature{grid-template-columns:1fr}.journal-feature>img{min-height:280px;height:280px}.journal-index{padding:50px 0}.journal-row{grid-template-columns:35px 1fr;gap:12px}.journal-row>a{grid-column:2}.process-hero{padding:45px 0 30px}.process-hero h1{font-size:52px}.process-image{height:280px}.process-steps{padding:10px 0 60px}.process-steps article{grid-template-columns:35px 1fr;gap:12px}.process-steps em{grid-column:2}.palette-board{grid-template-columns:repeat(2,1fr);padding:10px 0 50px}.palette-chip{height:160px}.palette-image{height:290px}.collection-list>a{min-height:240px}.contact-hero{padding:55px 0 65px}.contact-panel{padding:28px 22px}.contact-foot,.visual-footer{flex-wrap:wrap;font-size:9px}.topic-hero{padding:45px 0 50px}.topic-copy h1{font-size:54px}.topic-photo{height:330px}.topic-intro{grid-template-columns:1fr;gap:15px;padding:40px 23px}.topic-explore{padding:50px 0}.topic-heading{display:block}.topic-heading h2{font-size:38px}.topic-feature-grid{grid-template-columns:1fr;gap:10px}.topic-feature-grid .feature{min-height:210px}.topic-feature-grid .feature h3{margin-top:25px}.topic-tools{display:block;padding:38px 24px}.topic-tools .visual-btn{margin-top:18px}}
 
 
+/* Keyboard access and graceful transparency fallbacks */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:5px}
+.calc select:focus-visible,.calc input:focus-visible,.search input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+button,a,.mosaic-card{ -webkit-tap-highlight-color:transparent }
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .top{background:var(--surface)}
+ .card,.topic-feature-grid .feature,.topic-tools,.contact-panel{background:var(--surface)}
+}
+@media(hover:none){.card:hover,.topic-feature-grid .feature:hover,.home-discovery .mosaic-card:hover{transform:none;filter:none}}
+@media(max-width:680px){.links a{min-height:42px;display:inline-flex;align-items:center}}
 /* Active navigation state and readable glass treatment */
 .links a[aria-current="page"]{color:var(--accent-deep);background:var(--accent-soft);font-weight:750}
 .topic-tools{background:#354b3a!important;color:#f6f3e9!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
