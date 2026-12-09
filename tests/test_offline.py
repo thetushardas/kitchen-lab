@@ -131,3 +131,15 @@ meal = (pub / "tools" / "recipe-serving-scaler.html").read_text()
 assert 'id="serves"' in meal and 'id="ingredients"' in meal and 'id="scale"' in meal
 clean = (pub / "tools" / "weekly-cleaning-checklist.html").read_text()
 assert 'id="clean-list"' in clean and 'localStorage' in clean and 'clean-reset' in clean
+
+# Home-planning, paint, budget and pantry tools are part of the generated site.
+for slug in ["room-furniture-footprint", "wall-paint-estimator", "monthly-household-budget", "pantry-inventory-tracker"]:
+    assert (pub / "tools" / (slug + ".html")).exists(), slug
+room = (pub / "tools" / "room-furniture-footprint.html").read_text()
+assert 'id="room-check"' in room and 'id="room-result"' in room
+paint = (pub / "tools" / "wall-paint-estimator.html").read_text()
+assert 'id="paint-calc"' in paint and 'id="coverage"' in paint
+budget = (pub / "tools" / "monthly-household-budget.html").read_text()
+assert 'id="budget-calc"' in budget and 'id="income"' in budget
+pantry = (pub / "tools" / "pantry-inventory-tracker.html").read_text()
+assert 'id="pantry-add"' in pantry and 'localStorage' in pantry
