@@ -1,5 +1,5 @@
-# NichePilot run 2026-12-09T16:53:24+00:00
+# NichePilot run 2026-12-10T18:22:12+00:00
 
-- REJECTED: How do you clean and maintain an RO water purifier at home between service visits? :: Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 6 column 3 (char 11436)
+- PUBLISHED: How to Keep Kitchen Cabinets Clean and Cockroach-Free (1370 words, 2 model calls)
 
-Total live articles: 2
+Total live articles: 3

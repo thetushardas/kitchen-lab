@@ -1,9 +1,4 @@
 {
-  "queue": [
-    {
-      "question": "How do you keep kitchen cabinets clean and free from cockroaches?",
-      "category": "Kitchen Maintenance"
-    }
-  ],
-  "consecutive_empty_runs": 2
+  "queue": [],
+  "consecutive_empty_runs": 0
 }
