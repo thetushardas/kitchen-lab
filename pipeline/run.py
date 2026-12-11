@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """NichePilot orchestrator: plan -> write -> auto-check -> review -> publish -> build site."""
-import json, os, sys, re
+import json, os, sys, re, html
 from datetime import datetime, timezone
 from pathlib import Path
 
