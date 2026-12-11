@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-11T08:00:10+00:00",
+  "time": "2026-12-11T19:44:07+00:00",
   "published_this_run": 0,
   "staged_for_review_this_run": 0,
-  "rejected_this_run": 0,
+  "rejected_this_run": 1,
   "total_articles": 3,
-  "consecutive_empty_runs": 0,
+  "consecutive_empty_runs": 1,
   "site_url": "https://thetushardas.github.io/kitchen-lab",
-  "build_only": true
+  "build_only": false
 }

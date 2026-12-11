@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "question": "How can a busy Indian working household plan a practical weekly dinner menu to save daily prep time?",
+    "category": "Food & Cooking"
+  },
+  "problems": [
+    "Pipeline error: Model did not return valid JSON: no JSON object in model output"
+  ]
+}

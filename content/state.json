@@ -1,4 +1,25 @@
 {
-  "queue": [],
-  "consecutive_empty_runs": 0
+  "queue": [
+    {
+      "question": "How do you safely clean hard water stains from bathroom tiles and taps in an Indian home?",
+      "category": "Cleaning & Care"
+    },
+    {
+      "question": "How can you build a monthly home grocery budget and inventory system to reduce pantry waste?",
+      "category": "Home Management"
+    },
+    {
+      "question": "How do you arrange living room furniture in a small Indian apartment to create clear walkways and comfortable seating?",
+      "category": "Interiors & Decor"
+    },
+    {
+      "question": "What wattage, jar capacity, and safety features should you look for when choosing a mixer grinder for Indian cooking?",
+      "category": "Smart Kitchen"
+    },
+    {
+      "question": "How do you organize laundry and dry clothes efficiently inside a compact flat during the monsoon season?",
+      "category": "Everyday Help"
+    }
+  ],
+  "consecutive_empty_runs": 1
 }
