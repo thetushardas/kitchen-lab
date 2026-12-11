@@ -74,6 +74,26 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Notify me about articles awaiting review
+        if: ${{ github.event_name != 'push' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          REVIEW_OWNER: ${{ github.repository_owner }}
+        run: |
+          gh label create article-review --color 1D76DB --description "Article awaiting human editorial review" 2>/dev/null || true
+          for file in content/review/*.json; do
+            [ -f "$file" ] || continue
+            TITLE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8")).get("article",{}).get("title","Untitled draft"))' "$file")
+            ISSUE_TITLE="Review article: $TITLE"
+            EXISTING=$(gh issue list --state all --label article-review --search "in:title $TITLE" --json title -q '.[].title' | grep -F -x "$ISSUE_TITLE" || true)
+            if [ -z "$EXISTING" ]; then
+              URL="https://github.com/$GH_REPO/blob/main/$file"
+              BODY=$(printf 'A new article passed the automated checks and is waiting for your review.\n\n**Draft:** %s\n\n**File:** [%s](%s)\n\n**Review steps**\n1. Open the draft file and inspect the article, source links, specifications and safety statements.\n2. If it is ready, copy the complete `article` object (not the outer wrapper) into a new JSON file under `content/articles/`.\n3. Commit the approved file to `main`. The website workflow will rebuild and publish it.\n4. If it is not suitable, leave it in `content/review/` and close this issue as not planned, explaining why.\n\n**Important:** Do not approve solely because the automated checks passed.' "$TITLE" "$file" "$URL")
+              gh issue create --title "$ISSUE_TITLE" --body "$BODY" --label article-review --assignee "$REVIEW_OWNER"
+            fi
+          done
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
