@@ -20,7 +20,7 @@ def _body(topic, bad=False):
 
 def respond(system, prompt):
     if "Plan " in prompt and "article topics" in prompt:
-        return json.dumps({"topics": [{"question": f"How to choose kitchen item {i}", "category": "Appliances"} for i in range(1, 4)]})
+        return json.dumps({"topics": [{"question": f"How to choose kitchen item {i}", "category": "Smart Kitchen"} for i in range(1, 4)]})
     if "strict fact-checking editor" in prompt:
         return json.dumps({"verdict": "pass", "issues": []})
     if "Revise the article" in prompt:
