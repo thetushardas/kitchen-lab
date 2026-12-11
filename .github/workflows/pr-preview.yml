@@ -1,0 +1,55 @@
+name: Pull request preview build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [upgrade/practical-kitchen-lab-premium]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kitchen-lab-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out proposed changes
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline test suite
+        run: python tests/test_offline.py
+
+      - name: Build preview website (no publishing)
+        run: python pipeline/run.py --build-only
+
+      - name: Make preview portable for offline mobile review
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path("public")
+          for page in root.rglob("*.html"):
+              depth = len(page.relative_to(root).parent.parts)
+              prefix = "../" * depth
+              html = page.read_text(encoding="utf-8")
+              html = html.replace('="/kitchen-lab/', '="' + prefix).replace("='/kitchen-lab/", "='" + prefix)
+              page.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Upload preview website
+        uses: actions/upload-artifact@v4
+        with:
+          name: practical-kitchen-lab-preview
+          path: public/
+          if-no-files-found: error
+          retention-days: 7

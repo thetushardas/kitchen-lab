@@ -8,10 +8,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import llm, quality, research, site  # noqa: E402
 
-ART, REJ, STATE = ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/state.json"
-SYSTEM = ("You are a careful senior editor for a consumer-advice publication. You write plain, useful, "
-          "honest guidance. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
-          "or personal experience. You never claim to have tested or used a product. Reply with one JSON object only.")
+ART, REJ, REVIEW, STATE = (ROOT / "content/articles", ROOT / "content/rejected", ROOT / "content/review", ROOT / "content/state.json")
+CATEGORIES = ("Food & Cooking", "Cleaning & Care", "Home Management", "Interiors & Decor", "Smart Kitchen", "Everyday Help")
+SYSTEM = ("You are a careful senior editor for a practical home and everyday-living publication. You write plain, useful, "
+          "honest guidance for Indian households. You NEVER invent prices, specifications, test results, statistics, quotes, studies "
+          "or personal experience. You never claim to have tested or used a product. Never recommend mixing cleaning chemicals; "
+          "include label-following and ventilation cautions where relevant. Avoid medical, legal, electrical or structural instructions "
+          "beyond safe general guidance. Reply with one JSON object only.")
 
 
 def load_config():
@@ -32,6 +35,17 @@ def load_articles():
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART.glob("*.json"))]
 
 
+def load_pending_articles():
+    pending = []
+    for p in sorted(REVIEW.glob("*.json")):
+        try:
+            draft = json.loads(p.read_text(encoding="utf-8"))
+            if draft.get("article"):
+                pending.append(draft["article"])
+        except (OSError, ValueError):
+            continue
+    return pending
+
 def load_state():
     if STATE.exists():
         return json.loads(STATE.read_text(encoding="utf-8"))
@@ -48,9 +62,11 @@ def plan_topics(conf, existing, leads, n=6):
 Already published (do NOT repeat or closely overlap):\n{titles}
 Inspiration, recent public headlines (ideas only, do not copy):\n{chr(10).join('- ' + l for l in leads) or '(none)'}
 Seed ideas you may draw on: {', '.join(conf.get('seed_topics', []))}
-Pick evergreen topics that answer a specific real question a reader would search, where careful general advice is genuinely useful
-and no first-hand testing is needed. Avoid news, medical/legal advice, and 'best X under <price>' lists.
-Return JSON: {{"topics":[{{"question":"the reader question","category":"one of 3-5 broad categories, 1-3 words, reuse names across topics"}}]}}"""
+Pick evergreen topics across the full site, not just appliances. Rotate fairly across these six exact categories:
+Food & Cooking; Cleaning & Care; Home Management; Interiors & Decor; Smart Kitchen; Everyday Help.
+Topics must answer a specific real question an Indian household would search. Use practical, safe, actionable guidance.
+Avoid medical/legal advice, unsupported product claims, dangerous chemical-mixing instructions, and 'best X under <price>' lists.
+Return JSON: {{"topics":[{{"question":"the reader question","category":"one of the six exact category names above"}}]}}"""
     d = llm.json_call(conf, SYSTEM, prompt, max_tokens=1500, temperature=0.8)
     return [t for t in d.get("topics", []) if t.get("question")][:n]
 
@@ -64,10 +80,14 @@ Existing articles (do not duplicate): {others}
 
 Requirements:
 - {conf['minimum_words']}-{conf['maximum_words']} words. Start with a 2-3 sentence direct answer, then 4-6 <h2> sections with practical, specific, actionable guidance.
-- Include a decision framework or checklist (<ul>/<ol>), common mistakes, and a final <h2> 'What to verify before you decide' covering the limits of this guide.
+- Match the subject to its category: food/cooking, cleaning/laundry, household routines/budgets, interior decoration, kitchen appliances, or everyday how-to.
+- Include a useful checklist or decision framework, common mistakes, and a final <h2> 'What to verify before you decide' covering limitations.
+- For recipes, clearly label quantities and timings as practical starting points, include safe handling/storage reminders where relevant, and never make health or nutrition treatment claims.
+- For cleaning, never recommend mixing products; explicitly warn against mixing bleach with acids or ammonia and follow product labels and ventilation instructions.
+- For decor, distinguish inspiration from measured layout advice; remind readers to check dimensions and test physical colour samples.
 - Neutral advisory voice ("you"). No first-person experience, no claims of testing.
-- Do NOT include specific prices, currency amounts, percentages, statistics, named studies, brand rankings or model specifications.
-- You may name product CATEGORIES (e.g. "750W mixer grinder") but not invent brand/model facts.
+- Do NOT include invented prices, currency amounts, percentages, statistics, named studies, brand rankings or model specifications.
+- You may name product CATEGORIES but not invent brand/model facts. No dangerous DIY, electrical, plumbing, structural or chemical instructions.
 - No filler, no clichés, no keyword stuffing. HTML tags allowed: h2,h3,p,ul,ol,li,strong,em,table,tr,th,td,blockquote. No h1.
 Return JSON: {{"title":"clear, 40-80 chars","slug":"kebab-case","meta_description":"110-155 chars",
 "content_html":"...","products":[{{"label":"short link text e.g. 'Compare mixer grinders'","query":"generic shopping search e.g. mixer grinder 750W"}}]}}
@@ -82,8 +102,11 @@ def normalize(d, topic):
     prods = [{"label": str(p.get("label", ""))[:60], "query": str(p.get("query", ""))[:80]}
              for p in (d.get("products") or []) if isinstance(p, dict) and p.get("query") and p.get("label")][:4]
     h = quality.sanitize(d["content_html"])
+    category = topic["category"].strip()
+    if category not in CATEGORIES:
+        raise ValueError(f"category must be one of: {', '.join(CATEGORIES)}")
     return {"title": title, "slug": quality.slugify(d.get("slug") or title), "meta": (d.get("meta_description") or title)[:158].strip(),
-            "category": topic["category"].strip().title()[:30] or "Guides", "html": h,
+            "category": category, "html": h,
             "products": prods, "words": quality.word_count(h)}
 
 
@@ -135,8 +158,9 @@ def produce(conf, topic, existing):
 def main():
     build_only = "--build-only" in sys.argv
     conf = load_config()
-    existing, state = load_articles(), load_state()
-    log, published, rejected = [], 0, 0
+    live_articles, state = load_articles(), load_state()
+    existing = live_articles + load_pending_articles()
+    log, published, rejected, staged = [], 0, 0, 0
 
     if not build_only:
         target = int(conf["articles_per_run"])
@@ -156,29 +180,40 @@ def main():
             except Exception as e:
                 a, problems, calls = None, [f"Pipeline error: {e}"], 0
             now = datetime.now(timezone.utc)
-            if a and conf["auto_publish"]:
+            if a:
                 a["date"] = now.replace(microsecond=0).isoformat()
-                (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
-                existing.append(a)
-                published += 1
-                log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
+                if conf["auto_publish"]:
+                    (ART / f"{now:%Y-%m-%d}-{a['slug']}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False), encoding="utf-8")
+                    existing.append(a)
+                    live_articles.append(a)
+                    published += 1
+                    log.append(f"PUBLISHED: {a['title']} ({a['words']} words, {calls} model calls)")
+                else:
+                    REVIEW.mkdir(parents=True, exist_ok=True)
+                    draft = {"status": "pending_human_review", "created_at": a["date"], "topic": topic, "article": a,
+                             "editor_checklist": ["Verify factual claims and sources", "Check Indian model availability and specifications", "Review safety and BIS claims", "Check affiliate links and disclosure", "Approve and move article JSON into content/articles/ to publish"]}
+                    (REVIEW / f"{now:%Y%m%d-%H%M%S}-{a['slug']}.json").write_text(json.dumps(draft, indent=2, ensure_ascii=False), encoding="utf-8")
+                    existing.append(a)
+                    staged += 1
+                    log.append(f"STAGED FOR HUMAN REVIEW: {a['title']} ({a['words']} words, {calls} model calls)")
             else:
                 rejected += 1
+                REJ.mkdir(parents=True, exist_ok=True)
                 (REJ / f"{now:%Y%m%d-%H%M%S}-{quality.slugify(topic['question'])[:40]}.json").write_text(
                     json.dumps({"topic": topic, "problems": problems}, indent=2, ensure_ascii=False), encoding="utf-8")
                 log.append(f"REJECTED: {topic['question']} :: {'; '.join(problems)[:300]}")
         # keep rejected folder small
         for old in sorted(REJ.glob("*.json"))[:-30]:
             old.unlink()
-        state["consecutive_empty_runs"] = 0 if published else state.get("consecutive_empty_runs", 0) + 1
+        state["consecutive_empty_runs"] = 0 if (published or staged) else state.get("consecutive_empty_runs", 0) + 1
         save_state(state)
 
-    n = site.Site(conf, ROOT / "public").build(existing)
+    n = site.Site(conf, ROOT / "public").build(live_articles)
     status = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "published_this_run": published,
-              "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
+              "staged_for_review_this_run": staged, "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
               "site_url": conf["site_url"], "build_only": build_only}
     (ROOT / "reports/status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
-    summary = f"# NichePilot run {status['time']}\n\n" + "\n".join("- " + l for l in log) + f"\n\nTotal live articles: {n}\n"
+    summary = f"# NichePilot run {status['time']}\n\n" + "\n".join("- " + l for l in log) + f"\n\nLive articles: {n} | Drafts awaiting human review: {staged}\n"
     (ROOT / "reports/latest.md").write_text(summary, encoding="utf-8")
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
