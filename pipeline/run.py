@@ -46,6 +46,62 @@ def load_pending_articles():
             continue
     return pending
 
+
+def build_review_pages():
+    """Create unlisted, noindex browser previews for drafts awaiting human review."""
+    review_dir = ROOT / "content/review"
+    out_dir = ROOT / "public/review"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    css = """
+    :root{color-scheme:light;--bg:#f4f3ed;--paper:#fffefa;--ink:#29372f;--muted:#737c72;--line:#e2e4d9;--green:#405c47;--soft:#e8eee5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{width:min(900px,100% - 36px);margin:auto}.top{padding:18px 0;border-bottom:1px solid var(--line);font-weight:700}
+    .hero{margin:34px 0 22px;padding:clamp(24px,5vw,48px);background:var(--paper);border:1px solid var(--line);border-radius:22px}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+    h1{font:500 clamp(34px,6vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+    .muted{color:var(--muted)}.status{display:inline-block;padding:6px 11px;border-radius:30px;background:#fff1d6;color:#79551b;font-size:12px;font-weight:750}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+    .article{max-width:760px;margin:26px auto 60px;padding:clamp(22px,5vw,46px);background:var(--paper);border:1px solid var(--line);border-radius:20px}
+    .article h2{font:500 28px/1.2 Georgia,serif;color:var(--green);margin:2em 0 .6em}
+    .article p,.article li{line-height:1.85}.article li{margin:7px 0}.article a{color:var(--green);overflow-wrap:anywhere}
+    .checks{padding-left:22px}.checks li{margin:10px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .btn{display:inline-block;padding:12px 17px;border-radius:30px;background:var(--green);color:white;text-decoration:none;font-weight:700;font-size:13px}
+    .btn.alt{background:var(--soft);color:var(--green)}footer{padding:25px 0 45px;color:var(--muted);font-size:12px}
+    @media(max-width:600px){.wrap{width:min(100% - 24px,900px)}.hero,.panel,.article{border-radius:14px}.article{padding:21px}}
+    """
+    if not review_dir.exists():
+        return
+    for path in sorted(review_dir.glob("*.json")):
+        try:
+            draft = json.loads(path.read_text(encoding="utf-8"))
+            a = draft.get("article") or {}
+            if draft.get("status") != "pending_human_review" or not a.get("title"):
+                continue
+            title = html.escape(str(a.get("title", "Draft article")))
+            meta = html.escape(str(a.get("meta", "")))
+            slug = re.sub(r"[^a-z0-9-]+", "-", str(a.get("slug", path.stem)).lower()).strip("-")
+            body = a.get("html", "")
+            checks = "".join("<li>" + html.escape(str(item)) + "</li>" for item in draft.get("editor_checklist", []))
+            created = html.escape(str(draft.get("created_at", a.get("date", "Date not recorded")))[:10])
+            page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="{meta}">
+<title>Review: {title} | Practical Kitchen Lab</title><style>{css}</style></head>
+<body><header class="top"><div class="wrap">Practical Kitchen Lab <span class="muted">/ Editorial review</span></div></header>
+<main class="wrap"><section class="hero"><span class="eyebrow">Editorial preview · not published</span>
+<h1>{title}</h1><p class="muted">{meta}</p><p><span class="status">Awaiting human approval</span></p>
+<p class="muted">Draft date: {created} · Approx. {int(a.get("words", 0))} words · Category: {html.escape(str(a.get("category", "Uncategorised")))}</p>
+<div class="actions"><a class="btn" href="https://github.com/thetushardas/kitchen-lab/issues/4">Open review &amp; approval issue</a>
+<a class="btn alt" href="https://github.com/thetushardas/kitchen-lab/blob/main/content/review/{html.escape(path.name)}">View source JSON</a></div>
+</section><section class="panel"><h2>Editor’s checks before approval</h2><ul class="checks">{checks}</ul>
+<p class="muted">Automated checks are not a substitute for human fact-checking.</p></section>
+<article class="article"><span class="eyebrow">Article preview</span><h2>{title}</h2>{body}</article>
+</main><footer><div class="wrap">Unlisted review preview. Anyone with this URL may view it; it is not password-protected. It is excluded from the public article index and sitemap.</div></footer></body></html>"""
+            (out_dir / f"{slug}.html").write_text(page, encoding="utf-8")
+        except (OSError, ValueError, TypeError):
+            continue
+
+
 def load_state():
     if STATE.exists():
         return json.loads(STATE.read_text(encoding="utf-8"))
@@ -209,6 +265,7 @@ def main():
         save_state(state)
 
     n = site.Site(conf, ROOT / "public").build(live_articles)
+    build_review_pages()
     status = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "published_this_run": published,
               "staged_for_review_this_run": staged, "rejected_this_run": rejected, "total_articles": n, "consecutive_empty_runs": state["consecutive_empty_runs"],
               "site_url": conf["site_url"], "build_only": build_only}
