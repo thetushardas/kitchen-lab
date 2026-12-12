@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How do you safely clean hard water stains from bathroom tiles and taps in an Indian home?",
-      "category": "Cleaning & Care"
-    },
-    {
       "question": "How can you build a monthly home grocery budget and inventory system to reduce pantry waste?",
       "category": "Home Management"
     },
@@ -21,5 +17,5 @@
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 1
+  "consecutive_empty_runs": 0
 }
