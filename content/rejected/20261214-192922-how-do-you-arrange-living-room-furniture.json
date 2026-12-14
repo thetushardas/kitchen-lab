@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "question": "How do you arrange living room furniture in a small Indian apartment to create clear walkways and comfortable seating?",
+    "category": "Interiors & Decor"
+  },
+  "problems": [
+    "Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 5 column 6669 (char 6976)"
+  ]
+}

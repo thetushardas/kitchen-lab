@@ -1,5 +1,5 @@
-# NichePilot run 2026-12-13T17:58:23+00:00
+# NichePilot run 2026-12-14T19:29:22+00:00
 
-- STAGED FOR HUMAN REVIEW: Monthly Grocery Budgeting and Inventory Guide for Indian Kitchens (1278 words, 2 model calls)
+- REJECTED: How do you arrange living room furniture in a small Indian apartment to create clear walkways and comfortable seating? :: Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 5 column 6669 (char 6976)
 
-Live articles: 3 | Drafts awaiting human review: 1
+Live articles: 3 | Drafts awaiting human review: 0

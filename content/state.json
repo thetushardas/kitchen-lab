@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How do you arrange living room furniture in a small Indian apartment to create clear walkways and comfortable seating?",
-      "category": "Interiors & Decor"
-    },
-    {
       "question": "What wattage, jar capacity, and safety features should you look for when choosing a mixer grinder for Indian cooking?",
       "category": "Smart Kitchen"
     },
@@ -13,5 +9,5 @@
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 0
+  "consecutive_empty_runs": 1
 }
