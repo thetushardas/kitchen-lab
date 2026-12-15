@@ -1,5 +1,5 @@
-# NichePilot run 2026-12-14T19:29:22+00:00
+# NichePilot run 2026-12-15T23:16:09+00:00
 
-- REJECTED: How do you arrange living room furniture in a small Indian apartment to create clear walkways and comfortable seating? :: Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 5 column 6669 (char 6976)
+- STAGED FOR HUMAN REVIEW: How to Choose a Mixer Grinder: Wattage, Jar Sizes, and Safety Features (1387 words, 2 model calls)
 
-Live articles: 3 | Drafts awaiting human review: 0
+Live articles: 3 | Drafts awaiting human review: 1

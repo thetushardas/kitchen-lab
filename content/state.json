@@ -1,13 +1,9 @@
 {
   "queue": [
     {
-      "question": "What wattage, jar capacity, and safety features should you look for when choosing a mixer grinder for Indian cooking?",
-      "category": "Smart Kitchen"
-    },
-    {
       "question": "How do you organize laundry and dry clothes efficiently inside a compact flat during the monsoon season?",
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 1
+  "consecutive_empty_runs": 0
 }
