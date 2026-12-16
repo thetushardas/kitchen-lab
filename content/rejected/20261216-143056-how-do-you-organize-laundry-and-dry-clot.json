@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "question": "How do you organize laundry and dry clothes efficiently inside a compact flat during the monsoon season?",
+    "category": "Everyday Help"
+  },
+  "problems": [
+    "Pipeline error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  ]
+}

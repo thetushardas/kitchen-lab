@@ -1,5 +1,12 @@
-# NichePilot run 2026-12-15T23:16:09+00:00
+# NichePilot run 2026-12-16T14:30:56+00:00
 
-- STAGED FOR HUMAN REVIEW: How to Choose a Mixer Grinder: Wattage, Jar Sizes, and Safety Features (1387 words, 2 model calls)
+- REJECTED: How do you organize laundry and dry clothes efficiently inside a compact flat during the monsoon season? :: Pipeline error: HTTP 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+]
 
-Live articles: 3 | Drafts awaiting human review: 1
+Live articles: 3 | Drafts awaiting human review: 0

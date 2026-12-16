@@ -1,9 +1,4 @@
 {
-  "queue": [
-    {
-      "question": "How do you organize laundry and dry clothes efficiently inside a compact flat during the monsoon season?",
-      "category": "Everyday Help"
-    }
-  ],
-  "consecutive_empty_runs": 0
+  "queue": [],
+  "consecutive_empty_runs": 1
 }
