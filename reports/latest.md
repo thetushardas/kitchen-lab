@@ -1,13 +1,6 @@
-# NichePilot run 2026-12-17T09:58:03+00:00
+# NichePilot run 2026-12-18T09:46:42+00:00
 
-- Topic planning failed: HTTP 503: [{
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-]
-- No topics available.
+- Planned topics; queue size now 6.
+- STAGED FOR HUMAN REVIEW: Flexible Weekly Indian Meal Planning Guide for Working Families (1453 words, 2 model calls)
 
-Live articles: 3 | Drafts awaiting human review: 0
+Live articles: 3 | Drafts awaiting human review: 1
