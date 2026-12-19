@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How to safely remove tough oil, grease, and turmeric stains from clothes without damaging the fabric?",
-      "category": "Cleaning & Care"
-    },
-    {
       "question": "How to create a practical daily and weekly household chore schedule that works with or without domestic help?",
       "category": "Home Management"
     },
@@ -21,5 +17,5 @@
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 0
+  "consecutive_empty_runs": 1
 }
