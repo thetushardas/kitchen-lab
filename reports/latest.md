@@ -1,5 +1,5 @@
-# NichePilot run 2026-12-19T09:27:04+00:00
+# NichePilot run 2026-12-20T09:37:26+00:00
 
-- REJECTED: How to safely remove tough oil, grease, and turmeric stains from clothes without damaging the fabric? :: Pipeline error: The read operation timed out
+- REJECTED: How to create a practical daily and weekly household chore schedule that works with or without domestic help? :: Pipeline error: Model did not return valid JSON: Expecting ',' delimiter: line 5 column 5116 (char 5416)
 
 Live articles: 3 | Drafts awaiting human review: 0

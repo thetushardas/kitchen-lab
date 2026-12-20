@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How to create a practical daily and weekly household chore schedule that works with or without domestic help?",
-      "category": "Home Management"
-    },
-    {
       "question": "How to arrange furniture, rugs, and lighting in a compact Indian living room to maximize space and natural light?",
       "category": "Interiors & Decor"
     },
@@ -17,5 +13,5 @@
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 1
+  "consecutive_empty_runs": 2
 }
