@@ -1,10 +1,6 @@
 {
   "queue": [
     {
-      "question": "How to arrange furniture, rugs, and lighting in a compact Indian living room to maximize space and natural light?",
-      "category": "Interiors & Decor"
-    },
-    {
       "question": "How to organize an Indian refrigerator to fit steel dabbas, fresh produce, and cooked leftovers while avoiding food waste?",
       "category": "Smart Kitchen"
     },
@@ -13,5 +9,5 @@
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 2
+  "consecutive_empty_runs": 3
 }
