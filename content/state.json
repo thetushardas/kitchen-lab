@@ -1,13 +1,9 @@
 {
   "queue": [
     {
-      "question": "How to organize an Indian refrigerator to fit steel dabbas, fresh produce, and cooked leftovers while avoiding food waste?",
-      "category": "Smart Kitchen"
-    },
-    {
       "question": "How to prepare your home for the Indian monsoon season to prevent dampness, wall mould, and musty odours?",
       "category": "Everyday Help"
     }
   ],
-  "consecutive_empty_runs": 3
+  "consecutive_empty_runs": 4
 }
