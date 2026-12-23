@@ -1,9 +1,4 @@
 {
-  "queue": [
-    {
-      "question": "How to prepare your home for the Indian monsoon season to prevent dampness, wall mould, and musty odours?",
-      "category": "Everyday Help"
-    }
-  ],
-  "consecutive_empty_runs": 4
+  "queue": [],
+  "consecutive_empty_runs": 5
 }
