@@ -1,12 +1,6 @@
-# NichePilot run 2026-12-23T10:12:02+00:00
+# NichePilot run 2026-12-24T10:33:23+00:00
 
-- REJECTED: How to prepare your home for the Indian monsoon season to prevent dampness, wall mould, and musty odours? :: Pipeline error: HTTP 503: [{
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-]
+- Planned topics; queue size now 6.
+- STAGED FOR HUMAN REVIEW: How to Store Cooked Food, Cut Veggies, and Batters in an Indian Fridge (1515 words, 3 model calls)
 
-Live articles: 3 | Drafts awaiting human review: 0
+Live articles: 3 | Drafts awaiting human review: 1

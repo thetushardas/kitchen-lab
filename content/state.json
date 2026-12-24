@@ -1,4 +1,25 @@
 {
-  "queue": [],
-  "consecutive_empty_runs": 5
+  "queue": [
+    {
+      "question": "How do you safely clean gas stove brass burners and glass cooktops without clogging nozzles or scratching surfaces?",
+      "category": "Cleaning & Care"
+    },
+    {
+      "question": "How can a family set up a realistic daily and weekly housework schedule for a compact apartment?",
+      "category": "Home Management"
+    },
+    {
+      "question": "How can you arrange living room furniture in a compact Indian flat to maximize seating and open walking space?",
+      "category": "Interiors & Decor"
+    },
+    {
+      "question": "How do you choose between an induction cooktop and a gas stove based on daily Indian cooking habits and utility costs?",
+      "category": "Smart Kitchen"
+    },
+    {
+      "question": "How can you protect clothes, wooden furniture, and textiles from dampness and lingering smells during the monsoon?",
+      "category": "Everyday Help"
+    }
+  ],
+  "consecutive_empty_runs": 0
 }
