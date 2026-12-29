@@ -1,5 +1,12 @@
-# NichePilot run 2026-12-28T11:41:11+00:00
+# NichePilot run 2026-12-29T11:07:56+00:00
 
-- STAGED FOR HUMAN REVIEW: Induction Cooktop vs Gas Stove for Indian Cooking: Practical Guide (1318 words, 2 model calls)
+- REJECTED: How can you protect clothes, wooden furniture, and textiles from dampness and lingering smells during the monsoon? :: Pipeline error: HTTP 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+]
 
-Live articles: 3 | Drafts awaiting human review: 1
+Live articles: 3 | Drafts awaiting human review: 0
