@@ -101,6 +101,10 @@ jobs:
           path: public
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # Pages can briefly report zero artifacts after a successful upload.
+      - name: Wait for Pages artifact availability
+        run: sleep 5
+
       - id: deployment
         uses: actions/deploy-pages@v4
         with:

@@ -36,6 +36,13 @@ assert "\u20b92,500" not in page and "40%" not in page and "sponsored" not in pa
 assert 'href="/shop/style.css"' in page and "https://demo.github.io/shop/articles/" in page
 home = (pub / "index.html").read_text()
 assert 'id="guide-search"' in home and 'data-search="' in home
+assert (pub / "assets/kitchen.webp").is_file() and (pub / "assets/site.js").is_file()
+assert 'href="/shop/#guides"' in (pub / "journal.html").read_text()
+assert 'href="/shop/tools/recipe-serving-scaler.html"' in (pub / "food-cooking.html").read_text()
+assert 'href="/shop/tools/wall-paint-estimator.html"' in (pub / "interiors-decor.html").read_text()
+assert 'href="/shop/tools/weekly-cleaning-checklist.html"' in (pub / "cleaning-care.html").read_text()
+assert 'href="/shop/tools/air-fryer-electricity-cost.html"' in (pub / "air-fryer-guide.html").read_text()
+assert 'href="/shop/tools/true-cost-of-ownership.html"' in (pub / "buying-guides.html").read_text()
 assert "editorial-policy.html" in (pub / "sitemap.xml").read_text()
 for hub in ["food-cooking.html", "cleaning-care.html", "home-management.html", "interiors-decor.html", "smart-kitchen.html", "everyday-help.html"]:
     assert hub in (pub / "sitemap.xml").read_text(), hub

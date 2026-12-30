@@ -12,20 +12,12 @@ CSS = """:root{
   --accent-soft:#e7eee6;--sage:#dce8dc;--sand:#eee9df;--shadow:0 14px 40px rgba(43,66,54,.07);
   --serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif
 }
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#18241f;--surface:#202f28;--paper:#24352d;--ink:#edf2eb;--muted:#b3c0b7;--line:#394a40;--accent:#a6c4ad;--accent-deep:#c3d9c7;--accent-soft:#2c4034;--sage:#344a3b;--sand:#393b31;--shadow:0 14px 40px rgba(0,0,0,.16)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 var(--sans);letter-spacing:-.012em}
 a{color:var(--accent-deep);text-underline-offset:3px}
 a:hover{color:var(--accent)}
 .wrap{width:min(1120px,100%);margin:0 auto;padding:0 24px}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding-top:10px;padding-bottom:10px;font-family:var(--sans)}
-.brand{display:inline-flex;align-items:center;gap:11px;font-weight:760;font-size:17px;text-decoration:none;color:var(--ink);letter-spacing:-.035em;white-space:nowrap}
-.brand:before{content:"";width:13px;height:13px;border-radius:4px 10px 4px 10px;background:var(--accent);box-shadow:8px 0 0 var(--sage)}
-.links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.links a{margin:0;padding:9px 13px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:650;transition:background .2s,color .2s}
-.links a:hover,.links a:focus-visible{background:var(--accent-soft);color:var(--accent-deep)}
 .hero{position:relative;isolation:isolate;overflow:hidden;margin:34px 0 28px;padding:clamp(30px,6vw,68px);border:1px solid var(--line);border-radius:30px;background:radial-gradient(ellipse at 90% 12%,color-mix(in srgb,var(--sage) 78%,transparent),transparent 38%),linear-gradient(135deg,var(--surface),var(--paper) 58%,var(--sand));box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-80px;bottom:-120px;border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:50%;box-shadow:0 0 0 24px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 52px color-mix(in srgb,var(--accent) 3%,transparent)}
 .hero:after{content:"";display:block;width:54px;height:3px;margin-top:28px;border-radius:99px;background:var(--accent)}
@@ -43,11 +35,6 @@ a:hover{color:var(--accent)}
 .tag{display:inline-flex;align-items:center;gap:7px;color:var(--accent-deep);font:750 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.09em;text-decoration:none}
 .tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .meta{color:var(--muted);font:13px/1.5 var(--sans)}
-.search{max-width:590px;margin:27px 0 0}
-.search label{display:block;margin-bottom:9px;font:700 13px var(--sans);letter-spacing:.02em}
-.search input{width:100%;min-height:54px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);font:15px var(--sans);box-shadow:0 4px 14px rgba(43,66,54,.035)}
-.search input::placeholder{color:var(--muted)}
-.search input:focus{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 18%,transparent)}
 .search-status{min-height:1.5em;margin:8px 0 0;font:12px var(--sans);color:var(--muted)}
 .article{max-width:780px;margin:0 auto;padding:clamp(30px,6vw,62px) 24px 72px}
 .article>h1{margin:12px 0 14px;font:500 clamp(32px,5vw,48px)/1.12 var(--serif);letter-spacing:-.04em}
@@ -146,10 +133,6 @@ footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid va
 [hidden]{display:none!important}
 @media(max-width:680px){
  .wrap{padding-left:17px;padding-right:17px}
- .nav{align-items:flex-start;flex-direction:column;gap:8px;padding-top:13px;padding-bottom:11px}
- .links{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px;scrollbar-width:none}
- .links::-webkit-scrollbar{display:none}
- .links a{flex:0 0 auto;padding:8px 11px;font-size:12px}
  .hero{margin:18px 0 20px;padding:30px 23px;border-radius:23px}
  .hero h1{font-size:clamp(34px,10vw,46px)}
  .hero p{font-size:14px}
@@ -164,24 +147,6 @@ footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid va
 }
 
 
-/* Premium interaction and responsive finish */
-.home-discovery{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(270px,24vw));gap:12px}
-.home-discovery .mosaic-card{min-height:270px;isolation:isolate;transition:transform .28s ease,filter .28s ease}
-.home-discovery .mosaic-card:before{z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(18,29,22,.82),rgba(18,29,22,.08) 82%)}
-.home-discovery .mosaic-card:hover{transform:translateY(-3px);filter:saturate(1.06)}
-.home-discovery .mosaic-card:focus-visible,.hero-button:focus-visible,.hero-text-link:focus-visible,.underlink:focus-visible,.visual-btn:focus-visible,.links a:focus-visible{outline:3px solid #a6b99b;outline-offset:4px}
-.home-discovery .mosaic-food{background-image:url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-clean{background-image:url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-manage{background-image:url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-interior{background-image:url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-smart{background-image:url("https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-help{background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85");background-position:center}
-.home-discovery .mosaic-card em{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.65)}
-.editorial-grid .card{min-width:0}
-.editorial-grid .card-image{display:block;position:relative}
-.editorial-grid .card-image:focus-visible{outline:3px solid #6e8065;outline-offset:4px}
-.editorial-grid .card-copy h3 a{display:inline;text-decoration-thickness:1px;text-underline-offset:5px}
-.editorial-grid .card-copy h3 a:hover{text-decoration:underline}
 .topic-feature-grid .feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s ease,background .22s ease}
 .topic-feature-grid .feature:hover{transform:translateY(-3px)}
 .topic-feature-grid .feature a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 5px;border-bottom:1px solid #8c9a83}
@@ -189,73 +154,17 @@ footer p{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid va
 .topic-photo img,.feature-story-image img{display:block}
 .search-status:empty{display:none}
 @media(max-width:900px){
- .home-discovery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,260px)}
- .home-hero{min-height:540px}
  .topic-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .home-discovery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,230px);gap:9px}
- .home-discovery .mosaic-card{min-height:230px;padding:18px}
- .home-discovery .mosaic-card strong{font-size:clamp(22px,6vw,30px)}
- .home-discovery .mosaic-card span{font-size:8px;letter-spacing:.12em}
- .home-discovery .mosaic-card em{font-size:9px;line-height:1.4}
- .editorial-grid{grid-template-columns:1fr;gap:34px}
- .editorial-grid .card-image{height:250px}
  .topic-feature-grid{grid-template-columns:1fr;gap:10px}
  .topic-feature-grid .feature{min-height:210px}
- .hero-actions{flex-wrap:wrap;gap:16px}
- .home-hero{min-height:610px}
- .intro-strip{padding-top:42px;padding-bottom:46px}
- .editorial-section{padding-top:52px}
 }
 
 /* Premium editorial redesign — photographic, restrained and responsive */
 :root{--bg:#f5f3ec;--surface:#faf9f4;--paper:#fffdf8;--ink:#26372e;--muted:#747b70;--line:#e5e2d8;--accent:#6e8065;--accent-deep:#354b3a;--accent-soft:#e8ebdf;--sage:#dce2d2;--sand:#e9e0d1;--shadow:0 18px 50px rgba(38,55,46,.08);--serif:"Iowan Old Style",Baskerville,"Palatino Linotype",Georgia,serif}
 body{background:#f5f3ec;color:#26372e;letter-spacing:0}
-.top{background:rgba(250,249,244,.94);border-color:#e8e4d9}
-.nav{min-height:84px}
-.brand{font:500 22px var(--serif);letter-spacing:-.04em}
-.brand:before{width:8px;height:8px;border-radius:50%;box-shadow:8px 0 0 #c3cdb6;background:#6e8065}
-.links{gap:15px}
-.links a{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#687365;font-weight:600;padding:10px 4px}
-.links a:hover{background:transparent;color:#26372e}
-.links .nav-contact{padding:11px 18px;border:1px solid #78866f;border-radius:999px;color:#354b3a}
-.premium-home{max-width:1440px;padding-left:32px;padding-right:32px}
-.home-hero{height:min(720px,74vw);min-height:560px;position:relative;overflow:hidden;margin:22px 0 0;background:#d9ded1;color:#fff}
-.home-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.home-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,34,27,.72) 0%,rgba(24,34,27,.48) 43%,rgba(24,34,27,.04) 100%),linear-gradient(0deg,rgba(22,31,25,.22),transparent 40%)}
-.home-hero-copy{position:absolute;left:8%;top:50%;transform:translateY(-46%);max-width:590px}
-.home-hero .eyebrow{color:#e5e9d9}
-.hero-index{font:10px var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:#e1e6d8!important;margin:0 0 22px!important}
-.home-hero h1{font:400 clamp(48px,6.7vw,88px)/.99 var(--serif);letter-spacing:-.055em;margin:0 0 23px;max-width:650px}
-.hero-lede{max-width:440px;font:15px/1.8 var(--sans);color:#f0f0e8}
-.hero-actions{display:flex;align-items:center;gap:25px;margin-top:32px}
-.hero-button{display:inline-flex;align-items:center;gap:20px;padding:15px 22px;background:#f5f3ec;color:#26372e;border-radius:2px;text-decoration:none;font:650 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.hero-button:hover{color:#26372e;background:#fff}
-.hero-button.dark{background:#354b3a;color:#fff}
-.hero-text-link{font:11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff88;padding-bottom:6px}
-.hero-caption{position:absolute;right:34px;bottom:25px;font:10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.intro-strip{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:start;padding:76px 9% 82px;border-bottom:1px solid #e2ded2}
-.intro-strip .eyebrow{margin:7px 0;color:#6e8065}
-.intro-strip p{max-width:720px;margin:0;font:clamp(22px,2.8vw,34px)/1.35 var(--serif);letter-spacing:-.025em;color:#344438}
-.editorial-section{padding:82px 2% 65px}
-.editorial-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
-.editorial-heading h2{font:400 clamp(36px,4.5vw,58px)/1.05 var(--serif);letter-spacing:-.045em;margin:0;max-width:620px}
-.editorial-heading>p{max-width:270px;color:#73796f;font:13px/1.7 var(--sans);margin:0 0 5px}
 .underlink{color:#354b3a;font:650 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #a8b09f;padding-bottom:7px;white-space:nowrap}
-.category-mosaic{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:260px 260px;gap:15px}
-.mosaic-card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:end;padding:30px;color:#fff;text-decoration:none;background-size:cover;background-position:center}
-.mosaic-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,31,24,.74),rgba(22,31,24,.03) 75%);transition:background .3s}
-.mosaic-card:hover:before{background:linear-gradient(0deg,rgba(22,31,24,.82),rgba(22,31,24,.12))}
-.mosaic-card>*{position:relative}
-.mosaic-card span{font:10px var(--sans);letter-spacing:.18em;margin-bottom:14px}
-.mosaic-card strong{font:400 clamp(28px,3vw,42px)/1.05 var(--serif);letter-spacing:-.035em}
-.mosaic-card em{font:11px var(--sans);font-style:normal;margin-top:15px}
-.mosaic-space{grid-row:span 2;background-image:url("https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1400&q=85")}
-.mosaic-appliance{background-image:url("https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1200&q=85");background-position:center 54%}
-.mosaic-care{background-image:url("https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1200&q=85");background-position:left 40%}
-.latest-section{padding-top:45px}
-.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
 .card-image{display:block;height:300px;overflow:hidden;background:#e4e4d8}
 .card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -266,15 +175,6 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 .card h3 a{color:#26372e;text-decoration:none}
 .card-copy>p:not(.meta){font:13px/1.7 var(--sans);color:#70786e}
 .card .meta{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b8f83}
-.feature-story{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;background:#e8e9df;margin:20px 0 80px}
-.feature-story-image{height:460px;overflow:hidden}
-.feature-story-image img{width:100%;height:100%;object-fit:cover}
-.feature-story-copy{padding:clamp(28px,5vw,68px)}
-.feature-story-copy h2{font:400 clamp(34px,4vw,52px)/1.04 var(--serif);letter-spacing:-.045em;margin:8px 0 18px}
-.feature-story-copy p{font:14px/1.8 var(--sans);color:#70786e;margin-bottom:24px}
-.closing-note{text-align:center;padding:70px 20px 95px;border-top:1px solid #e2ded2}
-.closing-note h2{font:400 clamp(40px,5vw,62px)/1.05 var(--serif);letter-spacing:-.05em;margin:10px auto 15px}
-.closing-note p{font:14px/1.7 var(--sans);color:#747b70;margin:0 auto 25px;max-width:500px}
 .visual-page{background:#f5f3ec;color:#26372e}
 .visual-page .wrap{max-width:1320px}
 .visual-art{min-height:500px;border-radius:0;box-shadow:0 22px 55px rgba(32,43,33,.12)}
@@ -282,9 +182,6 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 .visual-art:before,.visual-art:after{display:none}
 .visual-caption{left:25px;bottom:24px;color:#fff;background:#26372e99;padding:10px 13px;font-size:12px}
 .visual-photo{border-radius:0;background-size:cover;background-position:center;min-height:360px}
-.visual-photo.olive{background-image:url("https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1400&q=85");background-position:center}
-.visual-photo.citrus{background-image:url("https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1400&q=85")}
-.visual-photo.kitchen{background-image:url("https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1400&q=85")}
 .visual-card{border:0;border-top:1px solid #d9ded2;border-radius:0;background:transparent;padding:24px 4px;min-height:210px}
 .visual-card h3{font-size:29px}
 .visual-section{padding:75px 0;border-color:#e2ded2}
@@ -293,30 +190,6 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 .swatch{height:220px;border-radius:0}
 .visual-footer{margin-top:50px}
 @media(max-width:760px){
- .premium-home{padding-left:0;padding-right:0}
- .home-hero{height:680px;min-height:620px;margin:0}
- .home-hero-photo{object-position:58% center}
- .home-hero-shade{background:linear-gradient(0deg,rgba(24,34,27,.78),rgba(24,34,27,.2) 100%)}
- .home-hero-copy{left:23px;right:23px;top:auto;bottom:72px;transform:none}
- .home-hero h1{font-size:clamp(45px,13vw,64px)}
- .hero-lede{font-size:14px}
- .hero-caption{right:20px;bottom:18px;font-size:8px}
- .intro-strip{grid-template-columns:1fr;gap:12px;padding:48px 25px 54px}
- .editorial-section{padding:55px 20px 42px}
- .editorial-heading{display:block}
- .editorial-heading h2{font-size:39px}
- .editorial-heading>p{margin-top:12px}
- .category-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:300px 210px}
- .mosaic-space{grid-column:span 2;grid-row:auto}
- .mosaic-card{padding:20px}
- .mosaic-card strong{font-size:30px}
- .editorial-grid{grid-template-columns:1fr;gap:28px}
- .card-image{height:260px}
- .card h3{font-size:29px}
- .feature-story{grid-template-columns:1fr;margin:0 20px 45px}
- .feature-story-image{height:270px}
- .feature-story-copy{padding:30px 24px}
- .closing-note{padding:52px 24px 65px}
  .visual-hero{grid-template-columns:1fr;gap:28px;min-height:0;padding:52px 0}
  .visual-hero h1{font-size:50px}
  .visual-art{min-height:360px}
@@ -327,17 +200,6 @@ body{background:#f5f3ec;color:#26372e;letter-spacing:0}
 }
 
 /* Page-specific editorial art direction */
-/* Six-category discovery layout */
-.category-mosaic.home-discovery{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:300px 300px;gap:14px}
-.home-discovery .mosaic-card{grid-row:auto;min-height:260px;padding:25px}
-.home-discovery .mosaic-card strong{font-size:clamp(25px,2.6vw,36px)}
-.home-discovery .mosaic-food{background-image:url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85")}
-.home-discovery .mosaic-clean{background-image:url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85")}
-.home-discovery .mosaic-manage{background-image:url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85")}
-.home-discovery .mosaic-interior{background-image:url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85")}
-.home-discovery .mosaic-smart{background-image:url("https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=85")}
-.home-discovery .mosaic-help{background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85")}
-@media(max-width:760px){.category-mosaic.home-discovery{grid-template-columns:1fr;grid-template-rows:none}.home-discovery .mosaic-card{min-height:245px}}
 .visual-wrap{max-width:1280px;padding-top:24px}.page-index{display:flex;justify-content:space-between;padding:12px 0 22px;border-bottom:1px solid #deded3;color:#7a8175;font:10px var(--sans);letter-spacing:.17em}
 .visual-kicker{display:block;color:#75836b;font:600 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}.visual-page h1,.visual-page h2,.visual-page h3{color:#2c3b31}.visual-page h1{font:400 clamp(48px,7vw,88px)/.99 var(--serif);letter-spacing:-.055em}.visual-page h1 i,.visual-page h2 i{font-weight:400;color:#788a70}.visual-page p{color:#727a70}.visual-page .lead{font:clamp(19px,2.2vw,25px)/1.5 var(--serif);color:#4b5b4c;max-width:620px}.visual-page .visual-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:#435a45;color:#fff;text-decoration:none;font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid #435a45}.visual-page .visual-btn:hover{background:#2e4133}.visual-page .text-link{font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#465c48;text-decoration:none;border-bottom:1px solid #aeb8a7;padding-bottom:5px}.visual-page .visual-actions{display:flex;gap:25px;align-items:center;margin-top:30px}
 .about-opening{display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center;padding:65px 0 95px}.about-copy h1{font-size:clamp(48px,6.4vw,82px);margin:20px 0 24px}.about-copy>p:not(.lead){max-width:500px;font:14px/1.9 var(--sans)}.about-image{height:610px;position:relative;background:#e5e4d9}.about-image img,.philosophy-image img,.journal-feature>img,.process-image img,.palette-image img,.collection-image img{width:100%;height:100%;object-fit:cover;display:block}.about-image span,.philosophy-image span{position:absolute;bottom:18px;left:18px;padding:10px 13px;background:#f5f3eced;color:#53614f;font:10px var(--sans);letter-spacing:.08em}
@@ -361,14 +223,10 @@ button,a,.mosaic-card{ -webkit-tap-highlight-color:transparent }
  .card,.topic-feature-grid .feature,.topic-tools,.contact-panel{background:var(--surface)}
 }
 @media(hover:none){.card:hover,.topic-feature-grid .feature:hover,.home-discovery .mosaic-card:hover{transform:none;filter:none}}
-@media(max-width:680px){.links a{min-height:42px;display:inline-flex;align-items:center}}
-/* Active navigation state and readable glass treatment */
-.links a[aria-current="page"]{color:var(--accent-deep);background:var(--accent-soft);font-weight:750}
 .topic-tools{background:#354b3a!important;color:#f6f3e9!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .topic-tools h2{color:#f6f3e9}
 .topic-tools p{color:#e1e5d9}
 /* Premium glass surfaces and restrained motion */
-.top{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%)}
 .card,.topic-feature-grid .feature,.topic-tools,.contact-panel{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);border:1px solid color-mix(in srgb,var(--line) 72%,transparent);box-shadow:0 18px 48px rgba(24,42,31,.075)}
 .hero{background:radial-gradient(ellipse at 88% 10%,color-mix(in srgb,var(--sage) 68%,transparent),transparent 42%),linear-gradient(135deg,color-mix(in srgb,var(--surface) 82%,transparent),color-mix(in srgb,var(--paper) 74%,transparent) 58%,color-mix(in srgb,var(--sand) 76%,transparent));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .card,.feature,.visual-btn,.topic-photo img,.about-image img,.philosophy-image img,.journal-feature img{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,background-color .3s ease}
@@ -391,6 +249,37 @@ button,a,.mosaic-card{ -webkit-tap-highlight-color:transparent }
 
 def _slug(s):
     return "".join(c if c.isalnum() else "-" for c in s.lower()).strip("-")
+
+
+ASSETS = Path(__file__).with_name("assets")
+TOPICS = [
+    ("food-cooking.html", "Food &amp; Cooking"),
+    ("cleaning-care.html", "Cleaning &amp; Care"),
+    ("home-management.html", "Home Management"),
+    ("interiors-decor.html", "Interiors &amp; Decor"),
+    ("smart-kitchen.html", "Appliances"),
+    ("everyday-help.html", "Everyday Help"),
+]
+GUIDE_ART = {
+    "food & cooking": ("food", "Dal, rice and roti on a wooden table"),
+    "cleaning & care": ("cleaning", "Brush and cloth beside a kitchen sink"),
+    "home management": ("pantry", "Glass jars of grains and lentils"),
+    "interiors & decor": ("interiors", "Sunlit living room with a sofa and indoor plants"),
+    "smart kitchen": ("appliances", "Air fryer on a kitchen counter"),
+    "everyday help": ("hosting", "A table set for two"),
+    "kitchen maintenance": ("cabinets", "Sage kitchen cabinets with neatly stacked crockery"),
+    "kitchen planning": ("layout", "Compact galley kitchen with two parallel counters"),
+    "appliance buying": ("chimney", "Black chimney hood above a kitchen hob"),
+}
+MARK = """<svg class="mark" viewBox="0 0 46 46" fill="none" stroke="currentColor"
+ stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M4 23h38c-1 8-6 13-13 15l1 3H16l1-3C10 36 5 31 4 23ZM6 28h34"/>
+ <path d="M23 23C23 13 19 8 8 7c0 9 5 14 15 16ZM23 23C22 11 29 4 40 3c-1 10-6 15-13 16M23 23l11-13M15 14l8 9"/>
+</svg>"""
+SEARCH = """<svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"
+ viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 6 6"/></svg>"""
+ARROW = """<svg width="21" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor"
+ stroke-width="1.5" aria-hidden="true"><path d="M1 10h21m-7-7 7 7-7 7"/></svg>"""
 
 
 class Site:
@@ -420,46 +309,54 @@ class Site:
         ver = (f'<meta name="google-site-verification" content="{E(c["google_site_verification"])}">'
                if c.get("google_site_verification") else "")
         full_title = f"{title} | {c['site_name']}" if title != c["site_name"] else title
-        nav_items = [
-            ("food-cooking.html", "Food &amp; Cooking"),
-            ("cleaning-care.html", "Cleaning"),
-            ("home-management.html", "Home Management"),
-            ("interiors-decor.html", "Interiors"),
-            ("smart-kitchen.html", "Appliances"),
-            ("everyday-help.html", "Everyday Help"),
-            ("tools/", "Tools"),
-        ]
-        nav_links = ""
-        for target, label in nav_items:
+        def nav_link(target, label):
             current = ' aria-current="page"' if path == target else ""
-            nav_links += f'<a href="{self.u(target)}"{current}>{label}</a>'
+            return f'<a href="{self.u(target)}"{current}>{label}</a>'
+
+        topics = "".join(nav_link(*item) for item in TOPICS)
+        search_url = self.u("#guide-search") if path else "#guide-search"
         return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(full_title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(self.abs(path))}"><link rel="stylesheet" href="{self.u('style.css')}">
+<link rel="preload" href="{self.u('assets/newsreader-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="{E(c['site_name'])}" href="{self.u('feed.xml')}">
+<script defer src="{self.u('assets/site.js')}"></script>
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 {ver}{ld}{ads}</head><body>
-<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="{self.u()}">{E(c['site_name'])}</a>
-<nav class="links" aria-label="Explore the site">{nav_links}</nav></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="frame mast-inner">
+<a class="wordmark" href="{self.u()}">{MARK}<span>{E(c['site_name'])}</span></a>
+<nav id="navigation" aria-label="Main">
+{nav_link("", "Home")}
+<details class="topics"><summary>Topics</summary><div>{topics}</div></details>
+<a href="{self.u('#guides')}">Guides</a>
+{nav_link("tools/", "Tools")}{nav_link("journal.html", "Journal")}{nav_link("about.html", "About")}
+</nav>
+<a class="find" href="{search_url}" aria-label="Search guides">{SEARCH}</a>
+<button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h22M1 12h22M1 18h22"/></svg></button>
+</div></header>
 {body}
-<footer><div class="wrap"><a href="{self.u('about.html')}">About</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
+<footer class="site-end"><div class="frame"><div class="signature">{MARK}{E(c["site_name"])}</div>
+<a href="{self.u('collection.html')}">Collection</a><a href="{self.u('philosophy.html')}">Philosophy</a>
+<a href="{self.u('process.html')}">Process</a><a href="{self.u('editorial-policy.html')}">Editorial policy</a><a href="{self.u('privacy.html')}">Privacy</a>
 <a href="{self.u('disclosure.html')}">Disclosure</a><a href="{self.u('contact.html')}">Contact</a><a href="{self.u('feed.xml')}">RSS</a>
 <p>&copy; {datetime.now().year} {E(c['site_name'])}. Guides are general information, not professional advice.</p></div></footer>
 </body></html>"""
 
+    def article_image(self, article):
+        art = GUIDE_ART.get(article["category"].lower())
+        if not art:
+            return ""
+        name, alt = art
+        return f'<img class="article-photo" src="{self.u("assets/" + name + ".webp")}" alt="{E(alt)}">'
+
     def card(self, a):
         d = datetime.fromisoformat(a["date"]).strftime("%d %b %Y")
         category = a.get("category", "").lower()
-        image_by_category = {
-            "food & cooking": ("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82", "Fresh ingredients and a prepared everyday meal"),
-            "cleaning & care": ("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=82", "A clean and organised home interior"),
-            "home management": ("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=82", "An organised household kitchen and living space"),
-            "interiors & decor": ("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=82", "A thoughtfully decorated living room"),
-            "smart kitchen": ("https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1000&q=82", "A practical modern kitchen"),
-            "everyday help": ("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=82", "A warm and welcoming home interior")
-        }
-        photo, alt = image_by_category.get(category, ("https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1000&q=82", "A calm, naturally lit home interior"))
+        image, alt = GUIDE_ART.get(category, ("kitchen", "Sunlit kitchen with sage cabinets"))
+        photo = self.u(f"assets/{image}.webp")
         return (f'<article class="card" data-search="{E((a["title"] + " " + a["category"] + " " + a["meta"]).lower())}"><a class="card-image" href="{self.u("articles/" + a["slug"] + ".html")}" aria-label="{E(a["title"])}"><img loading="lazy" src="{photo}" alt="{alt}"></a><div class="card-copy"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
                 f'<h3><a href="{self.u("articles/" + a["slug"] + ".html")}">{E(a["title"])}</a></h3>'
                 f'<p>{E(a["meta"])}</p><p class="meta" style="margin-top:10px">{d}</p></div></article>')
@@ -506,23 +403,39 @@ class Site:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         arts = sorted(articles, key=lambda x: x["date"], reverse=True)
-        self.write("style.css", CSS)
+        shutil.copytree(ASSETS, self.out / "assets")
+        self.write("style.css", CSS + (ASSETS / "editorial.css").read_text(encoding="utf-8"))
         self.write(".nojekyll", "")
 
         # home
         cats = sorted({a["category"] for a in arts})
-        chips = " ".join(f'<a class="tag" style="margin-right:14px" href="{self.u("category/" + _slug(k) + ".html")}">{E(k)}</a>' for k in cats)
         grid = "".join(self.card(a) for a in arts) or '<p class="meta">New practical guides are being prepared. Explore the topic rooms below.</p>'
-        search_script = """<script>(function(){var q=document.getElementById("guide-search"),cards=Array.from(document.querySelectorAll("#guide-grid .card")),s=document.getElementById("search-status");if(!q)return;q.addEventListener("input",function(){var term=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var match=!term||(card.getAttribute("data-search")||card.textContent.toLowerCase()).indexOf(term)!==-1;card.hidden=!match;if(match)shown++;});s.textContent=term?(shown+" guide"+(shown===1?"":"s")+" found"):"";});})();</script>"""
-        hero_photo = "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1800&q=88"
-        body = (f'<main id="main" class="wrap premium-home"><section class="home-hero"><img class="home-hero-photo" src="{hero_photo}" alt="Light-filled kitchen with pale sage cabinetry, natural wood and soft daylight"><div class="home-hero-shade"></div><div class="home-hero-copy"><span class="eyebrow">A thoughtful home & everyday living journal · India</span><p class="hero-index">ISSUE 01 / THE EVERYDAY KITCHEN</p><h1>Make everyday living feel more considered.</h1><p class="hero-lede">Ideas, guides and tools for cooking, caring for your home, organising daily life and making every room feel more like yours.</p><div class="hero-actions"><a class="hero-button" href="{self.u("kitchen-planning.html")}">Explore the journal <span>↗</span></a><a class="hero-text-link" href="{self.u("about.html")}">Our point of view</a></div></div><div class="hero-caption">01 — A softer, more thoughtful home</div></section>'
-            '<section class="intro-strip"><div><span class="eyebrow">Practical knowledge, quietly presented</span><div class="search premium-search"><label for="guide-search">Find a guide</label><input id="guide-search" type="search" placeholder="Search air fryers, storage, chimneys..." autocomplete="off"><p class="search-status" id="search-status" aria-live="polite"></p></div></div><p>Not another product catalogue. A considered resource for Indian homes — from what is on the table to how every room is cared for.</p></section>'
-            '<section class="editorial-section"><div class="editorial-heading"><div><span class="eyebrow">Explore by intention</span><h2>A better everyday, in every room.</h2></div><p>Start with what you want to cook, clean, organise, improve or create.</p></div>'
-            '<div class="category-mosaic home-discovery"><a class="mosaic-card mosaic-food" href="' + self.u("food-cooking.html") + '"><span>01 / FOOD &amp; COOKING</span><strong>Cook well.<br>Eat happily.</strong><em>Recipes, meal plans &amp; food skills ↗</em></a><a class="mosaic-card mosaic-clean" href="' + self.u("cleaning-care.html") + '"><span>02 / CLEANING &amp; CARE</span><strong>A fresher home,<br>made manageable.</strong><em>Cleaning, laundry &amp; upkeep ↗</em></a><a class="mosaic-card mosaic-manage" href="' + self.u("home-management.html") + '"><span>03 / HOME MANAGEMENT</span><strong>Make everyday<br>life flow.</strong><em>Routines, budgets &amp; organisation ↗</em></a><a class="mosaic-card mosaic-interior" href="' + self.u("interiors-decor.html") + '"><span>04 / INTERIORS &amp; DECOR</span><strong>Make every room<br>feel like yours.</strong><em>Decor, colours &amp; room ideas ↗</em></a><a class="mosaic-card mosaic-smart" href="' + self.u("smart-kitchen.html") + '"><span>05 / SMART KITCHEN</span><strong>Choose tools<br>with confidence.</strong><em>Appliances, buying &amp; calculators ↗</em></a><a class="mosaic-card mosaic-help" href="' + self.u("everyday-help.html") + '"><span>06 / EVERYDAY HELP</span><strong>Find a way<br>through the little things.</strong><em>Checklists, hosting &amp; how-to guides ↗</em></a></div></section>'
-            '<section class="editorial-section latest-section"><div class="editorial-heading"><div><span class="eyebrow">The latest notes</span><h2>Useful things, thoughtfully explained.</h2></div><a class="underlink" href="' + self.u("journal.html") + '">View the journal ↗</a></div>'
-            f'<div class="grid editorial-grid" id="guide-grid">{grid}</div></section>'
-            '<section class="feature-story"><div class="feature-story-image"><img loading="lazy" src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1400&q=85" alt="Warm natural wood kitchen island and soft neutral cabinetry"></div><div class="feature-story-copy"><span class="eyebrow">A useful place to begin</span><h2>A better home begins with thoughtful everyday choices.</h2><p>Food, cleaning, organisation, comfort and thoughtful design all shape how a home feels to live in.</p><a class="underlink" href="{self.u("buying-guides.html")}">Read the buying approach ↗</a></div></section>'
-            '<section class="closing-note"><span class="eyebrow">The Practical Kitchen Lab</span><h2>Less noise. Better choices.</h2><p>Independent explainers, useful tools and practical ideas for everyday Indian homes.</p><a class="hero-button dark" href="' + self.u("tools/") + '">Explore the tools ↗</a></section></main>' + search_script)
+        directory = "".join(
+            f'<a href="{self.u(url)}">{label}{ARROW}</a>' for url, label in TOPICS
+        )
+        body = f"""<main id="main">
+<section class="cover">
+<img src="{self.u('assets/kitchen.webp')}" alt="" fetchpriority="high" width="1942" height="809">
+<div class="frame">
+<p class="rubric">The Indian Home Journal</p>
+<h1>Everyday living,<br><em>made simpler.</em></h1>
+<p class="standfirst">Practical guides and tools for cooking, cleaning and making the most of your home.</p>
+<div class="actions"><a class="primary" href="#guides">Explore guides {ARROW}</a>
+<a class="secondary" href="{self.u('tools/')}">Browse tools {ARROW}</a></div>
+</div></section>
+<section class="frame latest" id="guides">
+<div class="section-top"><h2>Latest guides</h2>
+<label class="filter">{SEARCH}<input id="guide-search" type="search" aria-label="Search guides"
+ placeholder="Search guides" autocomplete="off" aria-controls="guide-grid"></label></div>
+<p class="search-status" id="search-status" role="status"></p>
+<div class="grid" id="guide-grid">{grid}</div>
+</section>
+<section class="directory"><div class="frame"><h2>Explore by topic</h2>
+<div class="index-list">{directory}</div></div></section>
+<section class="frame tool-promo"><div><h2>Tools for the everyday</h2>
+<p>Scale a recipe, plan your monthly budget or compare cooking costs.</p></div>
+<a class="primary" href="{self.u('tools/')}">See all tools {ARROW}</a></section>
+</main>"""
         self.write("index.html", self.shell(c["site_name"], body, c["tagline"], ""))
 
         # categories
@@ -545,7 +458,7 @@ class Site:
                 "publisher": {"@type": "Organization", "name": c["site_name"]}}) + "</script>")
             body = (f'<main id="main" class="article"><a class="tag" href="{self.u("category/" + _slug(a["category"]) + ".html")}">{E(a["category"])}</a>'
                     f'<h1>{E(a["title"])}</h1><p class="meta">Published {d.strftime("%d %B %Y")} &middot; {a["words"]} words &middot; '
-                    f'<a href="{self.u("about.html")}">How we write</a></p>{a["html"]}{self.affiliate_box(a)}{self.tools_box()}'
+                    f'<a href="{self.u("about.html")}">How we write</a></p>{self.article_image(a)}{a["html"]}{self.affiliate_box(a)}{self.tools_box()}'
                     f'<p class="small">This guide is general information compiled with AI assistance and automated editorial checks. '
                     f'Verify specifications, safety guidance and prices with manufacturers before you buy or act.</p></main>'
                     f'<div class="wrap"><h2 style="font-family:system-ui;font-size:20px">More guides</h2><div class="grid">{rel}</div></div>')
@@ -554,11 +467,11 @@ class Site:
         # calculators (original, interactive value)
         from pipeline import tools
         hub = "".join(f'<article class="card"><h3><a href="{self.u("tools/" + t["slug"] + ".html")}">{E(t["title"])}</a></h3><p>{E(t["desc"])}</p></article>' for t in tools.TOOLS)
-        self.write("tools/index.html", self.shell("Kitchen calculators",
-            f'<main id="main" class="wrap"><section class="hero"><h1>Free kitchen calculators</h1><p>Enter your own prices and usage. Nothing is stored or sent anywhere.</p></section><div class="grid">{hub}</div></div>',
-            "Free kitchen cost calculators", "tools/index.html"))
+        self.write("tools/index.html", self.shell("Home and kitchen tools",
+            f'<main id="main" class="wrap"><section class="hero"><h1>Home &amp; kitchen tools</h1><p>Plan a room, scale a recipe or compare costs. The pantry tracker and cleaning checklist save your entries in this browser.</p></section><div class="grid tool-list">{hub}</div></main>',
+            "Free household planners and calculators", "tools/"))
         for t in tools.TOOLS:
-            self.write(f"tools/{t['slug']}.html", self.shell(t["title"], '<main class="article"><h1>' + E(t["title"]) + "</h1><p>" + E(t["desc"]) + "</p>" + t["html"] +
+            self.write(f"tools/{t['slug']}.html", self.shell(t["title"], '<main id="main" class="article"><h1>' + E(t["title"]) + "</h1><p>" + E(t["desc"]) + "</p>" + t["html"] +
                 '<p class="small">Results are estimates from the numbers you enter. Example values are placeholders, so replace them with your own bills, prices and appliance ratings.</p></main>',
                 t["desc"], f"tools/{t['slug']}.html"))
 
@@ -588,79 +501,82 @@ class Site:
         for slug, (t, b) in pages.items():
             self.write(f"{slug}.html", self.shell(t, f'<main id="main" class="article">{b}</main>', t, f"{slug}.html"))
         # topic rooms: original editorial hubs inspired by the visual direction, not copied layouts or assets
+        def guide_or_index(slug):
+            return f"articles/{slug}.html" if any(a["slug"] == slug for a in arts) else "#guides"
+
+        layout = guide_or_index("small-indian-modular-kitchen-layout-guide")
+        cabinets = guide_or_index("how-to-keep-kitchen-cabinets-clean-and-cockroach-free")
+        chimney = guide_or_index("kitchen-chimney-buying-guide-india")
         hub_pages = {
             "kitchen-planning": ("Kitchen planning", "Plan a kitchen that feels calm, works hard and makes everyday tasks easier.",
-                [("Start with the layout", "Map the sink, hob, refrigerator and main preparation surface before choosing cabinet finishes.", "Small-space layout checklist"),
-                 ("Storage that earns its space", "Group daily-use items close to where they are used; reserve high shelves for occasional items.", "Storage planning"),
-                 ("Surfaces and lighting", "Consider cleaning, heat, splash zones and task lighting alongside appearance.", "Material and lighting decisions")]),
+                [("Start with the layout", "Map the sink, hob, refrigerator and main preparation surface before choosing cabinet finishes.", "Read the layout guide", layout),
+                 ("Storage that earns its space", "Group daily-use items close to where they are used; reserve high shelves for occasional items.", "Plan cupboard storage", cabinets),
+                 ("Surfaces and lighting", "Consider cleaning, heat, splash zones and task lighting alongside appearance.", "Explore kitchen colours", "palette.html")]),
             "appliance-guides": ("Appliance guides", "Compare appliances by the work they need to do, the space they occupy and the cost of owning them.",
-                [("Air fryers", "Capacity, basket shape, power use, cleaning and batch planning.", "Air fryer buying decisions"),
-                 ("Chimneys and ventilation", "Understand suction claims, filter types, duct routes, noise and maintenance.", "Kitchen chimney choices"),
-                 ("Mixer grinders and cooktops", "Compare motor or power ratings with the actual tasks, vessels and electrical setup.", "Everyday appliance comparisons")]),
+                [("Air fryers", "Capacity, basket shape, power use, cleaning and batch planning.", "Explore air fryers", "air-fryer-guide.html"),
+                 ("Chimneys and ventilation", "Understand suction claims, filter types, duct routes, noise and maintenance.", "Read the chimney guide", chimney),
+                 ("Mixer grinders and cooktops", "Compare motor or power ratings with the actual tasks, vessels and electrical setup.", "Compare cooking costs", "tools/lpg-vs-induction-cost.html")]),
             "care-guides": ("Care and everyday use", "Practical routines for keeping kitchen equipment clean, safe and ready to use.",
-                [("Cleaning routines", "Follow the maker’s instructions for removable parts, surfaces and cleaning products.", "Cleaning and upkeep"),
-                 ("Safe everyday use", "Check clearances, electrical ratings, ventilation and the appliance manual before use.", "Safety checks"),
-                 ("Longer appliance life", "Keep filters, seals, cords and removable parts in good condition; record service needs.", "Maintenance planning")]),
+                [("Cleaning routines", "Follow the maker’s instructions for removable parts, surfaces and cleaning products.", "Read the cabinet care guide", cabinets),
+                 ("Safe everyday use", "Check clearances, electrical ratings, ventilation and the appliance manual before use.", "Check appliance terms", "kitchen-glossary.html"),
+                 ("Longer appliance life", "Keep filters, seals, cords and removable parts in good condition; record service needs.", "Plan weekly upkeep", "tools/weekly-cleaning-checklist.html")]),
             "buying-guides": ("Buying guides", "A decision-first approach to buying kitchen equipment without getting lost in specifications.",
-                [("Write the job first", "List the foods, batch size, frequency and counter space before comparing models.", "Needs checklist"),
-                 ("Compare like with like", "Check exact model codes, included accessories, warranty and service coverage.", "Specification checklist"),
-                 ("Calculate ownership cost", "Include electricity, consumables, maintenance and replacement parts.", "Cost calculator")]),
+                [("Write the job first", "List the foods, batch size, frequency and counter space before comparing models.", "Review the decision process", "process.html"),
+                 ("Compare like with like", "Check exact model codes, included accessories, warranty and service coverage.", "Understand specifications", "kitchen-glossary.html"),
+                 ("Calculate ownership cost", "Include electricity, consumables, maintenance and replacement parts.", "Estimate ownership costs", "tools/true-cost-of-ownership.html")]),
             "air-fryer-guide": ("Air fryer guide room", "A practical starting point for understanding air-fryer capacity, use and ownership.",
-                [("Capacity and portions", "Do not treat litres and kilograms as interchangeable; verify the exact model specification.", "Capacity planner"),
-                 ("Electricity estimates", "Use rated power and your own tariff for a transparent upper-bound estimate.", "Electricity calculator"),
-                 ("Basket and batch planning", "Consider usable cooking area, food depth and how many batches suit your routine.", "Batch planning")]),
+                [("Capacity and portions", "Do not treat litres and kilograms as interchangeable; verify the exact model specification.", "Plan batch sizes", "tools/air-fryer-capacity-planner.html"),
+                 ("Electricity estimates", "Use rated power and your own tariff for a transparent upper-bound estimate.", "Estimate electricity costs", "tools/air-fryer-electricity-cost.html"),
+                 ("Basket and batch planning", "Consider usable cooking area, food depth and how many batches suit your routine.", "Compare ownership costs", "tools/true-cost-of-ownership.html")]),
             "tools-guide": ("Kitchen tools and calculators", "Small, transparent calculators that use the values you enter in your browser.",
-                [("Electricity cost", "Estimate energy use from rated watts, operating time and your tariff.", "Appliance electricity calculator"),
-                 ("Ownership cost", "Add purchase, running and servicing costs over the years you expect to use an appliance.", "True cost calculator"),
-                 ("Capacity planning", "Estimate batch counts from your own portion size and usable basket capacity.", "Air fryer capacity planner")]),
+                [("Electricity cost", "Estimate energy use from rated watts, operating time and your tariff.", "Calculate electricity costs", "tools/appliance-electricity-cost.html"),
+                 ("Ownership cost", "Add purchase, running and servicing costs over the years you expect to use an appliance.", "Calculate ownership costs", "tools/true-cost-of-ownership.html"),
+                 ("Capacity planning", "Estimate batch counts from your own portion size and usable basket capacity.", "Plan air fryer capacity", "tools/air-fryer-capacity-planner.html")]),
             "kitchen-glossary": ("Kitchen glossary", "Plain-language explanations of common kitchen and appliance terms.",
-                [("Usable capacity", "The space or load the maker identifies for a particular model; it may differ from a headline volume.", "Capacity"),
-                 ("Baffle filter", "A filter design used in some kitchen chimneys; cleaning requirements depend on the model.", "Filter types"),
-                 ("Rated power", "The electrical input rating shown by the manufacturer; actual energy use depends on operating behaviour.", "Power and energy")]),
+                [("Usable capacity", "The space or load the maker identifies for a particular model; it may differ from a headline volume.", "Check batch sizes", "tools/air-fryer-capacity-planner.html"),
+                 ("Baffle filter", "A filter design used in some kitchen chimneys; cleaning requirements depend on the model.", "Read about chimney filters", chimney),
+                 ("Rated power", "The electrical input rating shown by the manufacturer; actual energy use depends on operating behaviour.", "Estimate energy use", "tools/appliance-electricity-cost.html")]),
             "food-cooking": ("Food & cooking", "Everyday recipes, meal planning, ingredient know-how and practical cooking skills for Indian homes.",
-                [("Everyday recipes", "Breakfast, lunch, dinner, snacks and flexible family-meal ideas.", "Browse recipe ideas"),
-                 ("Meal planning & prep", "Plan weekly menus, prepare ingredients safely and make leftovers useful.", "Plan your meals"),
-                 ("Food storage & kitchen skills", "Understand storage, freshness, substitutions, cooking methods and food-waste reduction.", "Learn food basics")]),
+                [("Everyday recipes", "Breakfast, lunch, dinner, snacks and flexible family-meal ideas.", "Scale your recipe", "tools/recipe-serving-scaler.html"),
+                 ("Meal planning & prep", "Plan weekly menus, prepare ingredients safely and make leftovers useful.", "Plan a grocery budget", "tools/monthly-household-budget.html"),
+                 ("Food storage & kitchen skills", "Understand storage, freshness, substitutions, cooking methods and food-waste reduction.", "Track pantry items", "tools/pantry-inventory-tracker.html")]),
             "cleaning-care": ("Cleaning & care", "Practical routines for keeping kitchens, bathrooms, laundry and the rest of the home fresh.",
-                [("Kitchen cleaning", "Care for counters, sinks, hobs, chimneys, appliances and everyday cooking mess.", "Kitchen cleaning routines"),
-                 ("Bathroom, floors & surfaces", "Choose suitable methods for tiles, glass, fixtures and household surfaces.", "Room-by-room cleaning"),
-                 ("Laundry & stain care", "Sort fabrics, understand care labels and approach common stains carefully.", "Laundry basics")]),
+                [("Kitchen cleaning", "Care for counters, sinks, hobs, chimneys, appliances and everyday cooking mess.", "Read the cabinet care guide", cabinets),
+                 ("Bathroom, floors & surfaces", "Choose suitable methods for tiles, glass, fixtures and household surfaces.", "Open the cleaning checklist", "tools/weekly-cleaning-checklist.html"),
+                 ("Appliance care", "Plan regular upkeep for the equipment you use most.", "Explore care routines", "care-guides.html")]),
             "home-management": ("Home management", "Make household routines, shopping, budgets, maintenance and shared responsibilities easier to manage.",
-                [("Daily & weekly routines", "Create realistic cleaning, cooking, laundry and reset routines.", "Build a home routine"),
-                 ("Shopping, pantry & budgets", "Organise grocery lists, pantry inventory and recurring household spending.", "Manage household essentials"),
-                 ("Maintenance & organisation", "Track repairs, seasonal tasks, decluttering and practical storage systems.", "Organise your home")]),
+                [("Daily & weekly routines", "Create realistic cleaning, cooking, laundry and reset routines.", "Plan weekly chores", "tools/weekly-cleaning-checklist.html"),
+                 ("Shopping, pantry & budgets", "Organise grocery lists, pantry inventory and recurring household spending.", "Plan your monthly budget", "tools/monthly-household-budget.html"),
+                 ("Maintenance & organisation", "Track repairs, seasonal tasks, decluttering and practical storage systems.", "Organise your pantry", "tools/pantry-inventory-tracker.html")]),
             "interiors-decor": ("Interiors & room decoration", "Room-by-room ideas for colour, furniture, lighting, curtains, storage and affordable refreshes.",
-                [("Living room & bedroom", "Plan furniture placement, textiles, lighting and comfortable everyday layouts.", "Explore room ideas"),
-                 ("Colour, curtains & lighting", "Build coordinated palettes and choose finishes, window treatments and layered lighting.", "Explore colour & decor"),
-                 ("Small spaces & budget makeovers", "Use scale, storage and multipurpose furniture to improve compact rooms.", "Plan a room refresh")]),
+                [("Living room & bedroom", "Plan furniture placement, textiles, lighting and comfortable everyday layouts.", "Check furniture fit", "tools/room-furniture-footprint.html"),
+                 ("Colour, curtains & lighting", "Build coordinated palettes and choose finishes, window treatments and layered lighting.", "Explore colour palettes", "palette.html"),
+                 ("Small spaces & budget makeovers", "Use scale, storage and multipurpose furniture to improve compact rooms.", "Estimate paint quantities", "tools/wall-paint-estimator.html")]),
             "smart-kitchen": ("Smart kitchen & appliances", "Make informed choices about kitchen layouts, appliances, cookware, energy use and ownership.",
-                [("Appliance buying guides", "Compare exact specifications, capacity, service, warranty and intended use.", "Compare appliance options"),
-                 ("Kitchen planning & equipment", "Bring together layout, ventilation, work zones, storage and cooking tools.", "Plan a practical kitchen"),
-                 ("Calculators & ownership", "Estimate electricity, batch capacity and long-term costs using your own figures.", "Open kitchen calculators")]),
+                [("Appliance buying guides", "Compare exact specifications, capacity, service, warranty and intended use.", "Compare appliances", "appliance-guides.html"),
+                 ("Kitchen planning & equipment", "Bring together layout, ventilation, work zones, storage and cooking tools.", "Plan a kitchen", "kitchen-planning.html"),
+                 ("Calculators & ownership", "Estimate electricity, batch capacity and long-term costs using your own figures.", "Compare kitchen calculators", "tools-guide.html")]),
             "everyday-help": ("Everyday help", "Helpful answers, checklists and simple how-to guides for the small jobs and occasions of home life.",
-                [("Hosting & celebrations", "Plan gatherings, preparation timelines, serving and tidy-up routines.", "Prepare for a gathering"),
-                 ("Seasonal home checklists", "Track weather-related home care, festive preparation and recurring tasks.", "Browse practical checklists"),
-                 ("Quick fixes & how-to guides", "Find clear steps for common household questions and simple projects.", "Find a practical answer")])
+                [("Hosting & celebrations", "Plan gatherings, preparation timelines, serving and tidy-up routines.", "Scale a recipe for guests", "tools/recipe-serving-scaler.html"),
+                 ("Seasonal home checklists", "Track weather-related home care, festive preparation and recurring tasks.", "Use the cleaning checklist", "tools/weekly-cleaning-checklist.html"),
+                 ("Quick fixes & how-to guides", "Find clear steps for common household questions and simple projects.", "Explore home tools", "tools/")])
         }
         hub_sitemap = []
+        hub_images = {
+            "kitchen-planning": "layout", "appliance-guides": "chimney", "care-guides": "cleaning",
+            "buying-guides": "appliances", "air-fryer-guide": "appliances", "tools-guide": "kitchen",
+            "kitchen-glossary": "cabinets", "food-cooking": "food", "cleaning-care": "cleaning",
+            "home-management": "pantry", "interiors-decor": "interiors", "smart-kitchen": "appliances",
+            "everyday-help": "hosting",
+        }
         for slug, (heading, intro, cards) in hub_pages.items():
-            card_html = "".join(f'<article class="feature"><span class="num">0{i+1:02d}</span><h3>{E(title)}</h3><p>{E(desc)}</p><a href="{self.u("tools/" + ("air-fryer-electricity-cost" if "Electricity" in link else "air-fryer-capacity-planner" if "capacity" in link.lower() else "true-cost-of-ownership") + ".html") if "calculator" in link.lower() or "planner" in link.lower() else self.u("tools/") }">{E(link)} →</a></article>' for i, (title, desc, link) in enumerate(cards))
-            hub_images = {
-                "kitchen-planning": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
-                "appliance-guides": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
-                "care-guides": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
-                "buying-guides": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
-                "air-fryer-guide": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&fit=crop&w=1700&q=88",
-                "tools-guide": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
-                "kitchen-glossary": "https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&fit=crop&w=1700&q=88",
-                "food-cooking": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1700&q=88",
-                "cleaning-care": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1700&q=88",
-                "home-management": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1700&q=88",
-                "interiors-decor": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1700&q=88",
-                "smart-kitchen": "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1700&q=88",
-                "everyday-help": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1700&q=88"
-            }
-            page_body = (f'<main id="main" class="wrap topic-room"><section class="topic-hero"><div class="topic-copy"><span class="visual-kicker">PRACTICAL KITCHEN LAB / TOPIC ROOM</span><p class="topic-number">COLLECTION — {list(hub_pages).index(slug)+1:02d}</p><h1>{E(heading)}</h1><p class="lead">{E(intro)}</p><a class="visual-btn" href="#explore">Explore this room ↓</a></div><div class="topic-photo"><img src="{hub_images[slug]}" alt="Natural materials and a thoughtfully arranged kitchen space"><span>Ideas for everyday living</span></div></section><section class="topic-intro"><span class="visual-kicker">A BETTER PLACE TO BEGIN</span><p>Start with the question you are trying to solve. Work through the details at your own pace, then use the practical tools to make the numbers clearer.</p></section><section class="topic-explore" id="explore"><div class="topic-heading"><span class="visual-kicker">IN THIS ROOM</span><h2>Explore the essentials.</h2></div><div class="topic-feature-grid">{card_html}</div></section>'
+            photo = self.u(f"assets/{hub_images[slug]}.webp")
+            card_html = "".join(
+                f'<a class="feature" href="{self.u(target)}"><span class="num">{i:02d}</span>'
+                f'<h3>{E(title)}</h3><p>{E(desc)}</p><span class="destination">{E(link)} →</span></a>'
+                for i, (title, desc, link, target) in enumerate(cards, 1)
+            )
+            page_body = (f'<main id="main" class="wrap topic-room"><section class="topic-hero"><div class="topic-copy"><span class="visual-kicker">PRACTICAL KITCHEN LAB / TOPIC ROOM</span><p class="topic-number">COLLECTION — {list(hub_pages).index(slug)+1:02d}</p><h1>{E(heading)}</h1><p class="lead">{E(intro)}</p><a class="visual-btn" href="#explore">See guides and tools ↓</a></div><a class="topic-photo" href="#explore" aria-label="Explore {E(heading)}"><img src="{photo}" alt=""></a></section><section class="topic-explore" id="explore"><div class="topic-heading"><span class="visual-kicker">IN THIS ROOM</span><h2>Explore the essentials.</h2></div><div class="topic-feature-grid">{card_html}</div></section>'
                          '<section class="topic-tools"><div><span class="visual-kicker">THE PRACTICAL SIDE</span><h2>Bring your own numbers.</h2><p>Use simple browser-based calculators to estimate costs and compare your own assumptions. Results are estimates, not product test results.</p></div><a class="visual-btn" href="' + self.u("tools/") + '">Explore kitchen tools ↗</a></section></main>')
             self.write(slug + ".html", self.shell(heading, page_body, intro, slug + ".html"))
             hub_sitemap.append(self.abs(slug + ".html"))
@@ -672,39 +588,39 @@ class Site:
             self.write(path, self.shell(title, body, title + " — Practical Kitchen Lab", path))
 
         visual_page("About the Lab",
-            '<section class="about-opening"><div class="about-copy"><span class="visual-kicker">A practical point of view · India</span><h1>Make room for a more thoughtful home — one that is <i>understood.</i></h1><p class="lead">The way we cook shapes the spaces we make, the tools we choose and the routines we keep.</p><p>Practical Kitchen Lab is an independent guide to food, home care, household organisation and the spaces we live in. We bring together clear explanations, practical routines, transparent estimates and design-led inspiration for real Indian homes.</p><div class="visual-actions"><a class="visual-btn" href="' + self.u("kitchen-planning.html") + '">Explore the spaces ↗</a><a class="text-link" href="' + self.u("editorial-policy.html") + '">How we work</a></div></div><div class="about-image"><img src="https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&amp;fit=crop&amp;w=1500&amp;q=88" alt="Sunlit kitchen with natural textures and calm green details"><span>01 / A home shaped around everyday rituals</span></div></section>'
+            '<section class="about-opening"><div class="about-copy"><span class="visual-kicker">A practical point of view · India</span><h1>Make room for a more thoughtful home — one that is <i>understood.</i></h1><p class="lead">The way we cook shapes the spaces we make, the tools we choose and the routines we keep.</p><p>Practical Kitchen Lab is an independent guide to food, home care, household organisation and the spaces we live in. We bring together clear explanations, practical routines, transparent estimates and design-led inspiration for real Indian homes.</p><div class="visual-actions"><a class="visual-btn" href="' + self.u("kitchen-planning.html") + '">Explore the spaces ↗</a><a class="text-link" href="' + self.u("editorial-policy.html") + '">How we work</a></div></div><div class="about-image"><img src="' + self.u("assets/kitchen.webp") + '" alt="Sunlit kitchen with natural textures and calm green details"><span>01 / A home shaped around everyday rituals</span></div></section>'
             '<section class="manifesto"><span class="visual-kicker">Our point of view</span><p>We believe useful information should feel as considered as a well-made space: <i>clear, calm, honest and made to last.</i></p></section>'
             '<section class="about-values"><div class="about-values-heading"><span class="visual-kicker">What matters here</span><h2>Less noise.<br><i>More understanding.</i></h2></div><div class="value-list"><article><b>01</b><div><h3>Useful before beautiful</h3><p>Design matters, but it should make daily work easier. We look at flow, reach, cleaning and the way a household actually cooks.</p></div></article><article><b>02</b><div><h3>Evidence before enthusiasm</h3><p>We distinguish manufacturer specifications, estimates and general guidance. We do not invent laboratory tests or personal product experiences.</p></div></article><article><b>03</b><div><h3>Made for Indian homes</h3><p>Our lens is everyday Indian cooking: space, ventilation, electricity, cleaning, budget and long-term ownership.</p></div></article></div></section>'
             '<section class="about-bottom"><div><span class="visual-kicker">A note on trust</span><h2>Honest about what we know — and what we do not.</h2></div><p>Some guides use AI assistance and automated checks. Those tools are fallible. We invite corrections, verify model-specific details and make our editorial limits clear.</p><a class="underlink" href="' + self.u("editorial-policy.html") + '">Read our editorial policy ↗</a></section>', "about.html", "ABOUT THE LAB")
 
         visual_page("The Philosophy",
-            '<section class="philosophy-hero"><div><span class="visual-kicker">The philosophy · 02</span><h1>Less noise. More meaning. Make space for what <i>matters.</i></h1><p class="lead">A kitchen is a working landscape. It should support the rhythm of your day, not ask you to work around it.</p></div><div class="philosophy-image"><img src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&amp;fit=crop&amp;w=1500&amp;q=88" alt="Warm, quiet kitchen interior with natural materials"><span>Function, warmth and room to breathe</span></div></section>'
+            '<section class="philosophy-hero"><div><span class="visual-kicker">The philosophy · 02</span><h1>Less noise. More meaning. Make space for what <i>matters.</i></h1><p class="lead">A kitchen is a working landscape. It should support the rhythm of your day, not ask you to work around it.</p></div><div class="philosophy-image"><img src="' + self.u("assets/layout.webp") + '" alt="Warm, quiet kitchen interior with natural materials"><span>Function, warmth and room to breathe</span></div></section>'
             '<section class="philosophy-columns"><article><span>01 / FUNCTION</span><h2>Let the room work.</h2><p>Plan rooms, routines, storage and everyday tasks around the way your household actually lives.</p></article><article><span>02 / MATERIAL</span><h2>Choose with care.</h2><p>Consider heat, moisture, cleaning, repair and ageing before choosing a finish because it looks beautiful.</p></article><article><span>03 / RITUAL</span><h2>Keep the everyday simple.</h2><p>Put the things you use most within easy reach. Give occasional items a quieter place.</p></article></section>'
             '<section class="philosophy-quote"><p>“The best detail is the one that makes an ordinary day feel a little easier.”</p></section>', "philosophy.html", "OUR PHILOSOPHY")
 
         visual_page("Kitchen Stories",
             '<section class="journal-heading"><div><span class="visual-kicker">The journal · Field notes</span><h1>Notes for a more <i>thoughtful kitchen.</i></h1></div><p>Ideas, practical knowledge and small observations on the spaces and tools that shape everyday cooking.</p></section>'
-            '<section class="journal-feature"><img src="https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&amp;fit=crop&amp;w=1700&amp;q=88" alt="Natural light and quiet materials in a contemporary kitchen"><div><span class="visual-kicker">FIELD NOTE 01 / THE SPACE</span><h2>Start with the way you move.</h2><p>Before choosing a finish or appliance, notice where preparation, washing and cooking happen in your kitchen.</p><a class="underlink" href="' + self.u("kitchen-planning.html") + '">Explore kitchen planning ↗</a></div></section>'
+            '<section class="journal-feature"><img src="' + self.u("assets/kitchen.webp") + '" alt="Natural light and quiet materials in a contemporary kitchen"><div><span class="visual-kicker">FIELD NOTE 01 / THE SPACE</span><h2>Start with the way you move.</h2><p>Before choosing a finish or appliance, notice where preparation, washing and cooking happen in your kitchen.</p><a class="underlink" href="' + self.u("kitchen-planning.html") + '">Explore kitchen planning ↗</a></div></section>'
             '<section class="journal-index"><div class="journal-index-head"><span class="visual-kicker">Explore the journal</span><span>Three ways in</span></div><div class="journal-row"><b>01</b><div><h3>Spaces &amp; planning</h3><p>Layouts, storage, surfaces and the small details that help a room flow.</p></div><a href="' + self.u("kitchen-planning.html") + '">Explore ↗</a></div><div class="journal-row"><b>02</b><div><h3>Tools &amp; appliances</h3><p>Understand specifications and ownership before choosing what comes home.</p></div><a href="' + self.u("appliance-guides.html") + '">Explore ↗</a></div><div class="journal-row"><b>03</b><div><h3>Care &amp; everyday use</h3><p>Thoughtful routines for cleaning, maintenance and safe everyday use.</p></div><a href="' + self.u("care-guides.html") + '">Explore ↗</a></div></section>', "journal.html", "THE JOURNAL")
 
         visual_page("Our Process",
-            '<section class="process-hero"><span class="visual-kicker">A considered process · 04</span><h1>From a small question to a <i>clear decision.</i></h1><p class="lead">We turn confusing specifications and scattered advice into practical checks you can use at home.</p><div class="process-image"><img src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&amp;fit=crop&amp;w=1700&amp;q=88" alt="Warm, naturally lit kitchen workspace"></div></section>'
+            '<section class="process-hero"><span class="visual-kicker">A considered process · 04</span><h1>From a small question to a <i>clear decision.</i></h1><p class="lead">We turn confusing specifications and scattered advice into practical checks you can use at home.</p><div class="process-image"><img src="' + self.u("assets/layout.webp") + '" alt="Warm, naturally lit kitchen workspace"></div></section>'
             '<section class="process-steps"><article><span>01</span><div><h2>Understand the context</h2><p>Start with your cooking habits, available space, budget, electrical setup and the task you need the product or layout to solve.</p></div><em>Begin with the home</em></article><article><span>02</span><div><h2>Separate facts from claims</h2><p>Check exact model codes, official specifications, installation requirements and what a rating or measurement actually means.</p></div><em>Verify the details</em></article><article><span>03</span><div><h2>Compare the trade-offs</h2><p>Consider cleaning, service, noise, running costs, usable space and maintenance — not just the headline feature.</p></div><em>Look beyond the label</em></article><article><span>04</span><div><h2>Make the decision yours</h2><p>Use calculators as estimates, confirm current information with the responsible source and choose what fits your household.</p></div><em>Choose with context</em></article></section>', "process.html", "HOW WE WORK")
 
         visual_page("The Kitchen Palette",
-            '<section class="palette-intro"><div><span class="visual-kicker">Material study · 06</span><h1>A palette drawn from nature — colours that let the <i>room exhale.</i></h1><p class="lead">A quiet palette inspired by leaves, stone, warm linen and the soft light of an everyday home.</p></div><div class="palette-image"><img src="https://images.unsplash.com/photo-1770989231010-c736f3aeffd2?auto=format&amp;fit=crop&amp;w=1200&amp;q=86" alt="Soft green and warm neutral kitchen palette in natural light"></div></section>'
+            '<section class="palette-intro"><div><span class="visual-kicker">Material study · 06</span><h1>A palette drawn from nature — colours that let the <i>room exhale.</i></h1><p class="lead">A quiet palette inspired by leaves, stone, warm linen and the soft light of an everyday home.</p></div><div class="palette-image"><img src="' + self.u("assets/kitchen.webp") + '" alt="Soft green and warm neutral kitchen palette in natural light"></div></section>'
             '<section class="palette-board"><div class="palette-chip sage"><span>SAGE</span><b>#C8D7BD</b><small>Cabinetry · accents</small></div><div class="palette-chip ivory"><span>IVORY</span><b>#F4F0E5</b><small>Walls · larger surfaces</small></div><div class="palette-chip olive"><span>OLIVE</span><b>#75866D</b><small>Details · contrast</small></div><div class="palette-chip linen"><span>LINEN</span><b>#D9C9AD</b><small>Wood · textiles</small></div><div class="palette-chip forest"><span>FOREST</span><b>#333D32</b><small>Hardware · depth</small></div></section>'
             '<section class="palette-notes"><div><span class="visual-kicker">A note on colour</span><h2>Let the light make the final choice.</h2></div><p>Screen colours are only references. Test physical samples in morning and evening light, beside your floor, countertop and existing finishes. The same shade can read very differently in a north-facing room or a darker kitchen.</p></section>', "palette.html", "COLOUR STUDY")
 
         visual_page("Kitchen Collection",
-            '<section class="collection-hero"><div><span class="visual-kicker">The considered collection · 07</span><h1>Everyday living, with a <i>reason behind every choice.</i></h1><p class="lead">A useful home is built around the things you do every day. Explore the essentials by purpose, not by trend.</p><a class="visual-btn" href="' + self.u("buying-guides.html") + '">Explore buying guides ↗</a></div><div class="collection-image"><img src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="Thoughtfully arranged kitchen with warm natural textures"></div></section>'
+            '<section class="collection-hero"><div><span class="visual-kicker">The considered collection · 07</span><h1>Everyday living, with a <i>reason behind every choice.</i></h1><p class="lead">A useful home is built around the things you do every day. Explore the essentials by purpose, not by trend.</p><a class="visual-btn" href="' + self.u("buying-guides.html") + '">Explore buying guides ↗</a></div><div class="collection-image"><img src="' + self.u("assets/layout.webp") + '" alt="Thoughtfully arranged kitchen with warm natural textures"></div></section>'
             '<section class="collection-list"><a href="' + self.u("kitchen-planning.html") + '"><span>01 / PREPARATION</span><h2>Make room to work.</h2><p>Work surfaces, storage, lighting and the everyday layout.</p><b>Explore the space ↗</b></a><a href="' + self.u("appliance-guides.html") + '"><span>02 / COOKING</span><h2>Choose tools with purpose.</h2><p>Appliances, cookware, capacity and running costs.</p><b>Explore appliances ↗</b></a><a href="' + self.u("care-guides.html") + '"><span>03 / CARE</span><h2>Keep what works, working.</h2><p>Cleaning, maintenance and safe everyday routines.</p><b>Explore care ↗</b></a></section>', "collection.html", "THE COLLECTION")
 
         visual_page("Contact the Lab",
-            '<section class="contact-hero"><div><span class="visual-kicker">Contact · 08</span><h1>A good question can make a <i>useful guide.</i></h1><p class="lead">Thoughtful choices for everyday kitchens begin with good questions. Send a correction, suggest a topic or tell us which kitchen decision deserves a clearer explanation.</p></div><div class="contact-panel"><span class="visual-kicker">WRITE TO THE LAB</span><h2>Editorial feedback</h2><p>For corrections, include the page URL, the statement you are questioning and a source or supporting detail where possible.</p><a class="visual-btn" href="https://github.com/thetushardas/kitchen-lab/issues">Send feedback ↗</a><small>We review suggestions and corrections. We do not offer product testing, installation or professional design services.</small></div></section>'
+            '<section class="contact-hero"><div><span class="visual-kicker">Contact · 08</span><h1>A good question can make a <i>useful guide.</i></h1><p class="lead">Thoughtful choices for everyday kitchens begin with good questions. Send a correction, suggest a topic or tell us which kitchen decision deserves a clearer explanation.</p></div><div class="contact-panel"><span class="visual-kicker">WRITE TO THE LAB</span><h2>Editorial feedback</h2><p>For corrections, include the page URL, the statement you are questioning and a source or supporting detail where possible.</p><a class="visual-btn" href="https://github.com/thetushardas/kitchen-lab/issues/new">Send feedback ↗</a><small>We review suggestions and corrections. We do not offer product testing, installation or professional design services.</small></div></section>'
             '<section class="contact-foot"><span>Practical Kitchen Lab</span><span>Independent guides for everyday Indian homes</span><a href="' + self.u("editorial-policy.html") + '">Editorial policy ↗</a></section>', "contact.html", "START A CONVERSATION")
 
-        self.write("404.html", self.shell("Page not found", '<main class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
+        self.write("404.html", self.shell("Page not found", '<main id="main" class="article"><h1>Page not found</h1><p><a href="' + self.u() + '">Back to all guides</a></p></main>', "Not found", "404.html"))
 
         # crawl files
         urls = [self.abs()] + [self.abs(f"articles/{a['slug']}.html") for a in arts] + \
