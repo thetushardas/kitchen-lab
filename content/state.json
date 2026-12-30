@@ -1,4 +1,25 @@
 {
-  "queue": [],
-  "consecutive_empty_runs": 1
+  "queue": [
+    {
+      "question": "How can you safely clean mold and odors from washing machine rubber gaskets and drums?",
+      "category": "Cleaning & Care"
+    },
+    {
+      "question": "How can you set up an efficient laundry and drying routine in a compact Indian apartment?",
+      "category": "Home Management"
+    },
+    {
+      "question": "How do you choose curtain colors and fabrics to make a small, dim room feel brighter?",
+      "category": "Interiors & Decor"
+    },
+    {
+      "question": "How to choose a dishwasher for an Indian kitchen: capacity, cycles, and utensil compatibility guide?",
+      "category": "Smart Kitchen"
+    },
+    {
+      "question": "How do you prepare your flat and balcony for the Indian monsoon season?",
+      "category": "Everyday Help"
+    }
+  ],
+  "consecutive_empty_runs": 0
 }
